@@ -105,6 +105,11 @@
   <header class="sticky top-0 z-40 bg-[#FCF9F6]/95 backdrop-blur-md border-b border-[#E8D8C8] shadow-xs">
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
       <div class="relative flex items-center justify-center">
+        <button type="button" onclick="installRhbApp()" id="topLeftInstallBtn" title="Install RHB Store App"
+          class="hidden absolute left-0 top-0.5 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#3B0918] hover:bg-[#5A0E24] text-[#F3E5AB] border border-[#D4AF37]/50 text-[11px] font-extrabold shadow-2xs transition">
+          <svg class="w-3.5 h-3.5 text-[#F3E5AB]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Install</span>
+        </button>
         <div class="text-center">
           <div class="inline-flex flex-col items-center">
             <span class="brand-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#5A0E24] leading-none">RHB</span>
@@ -2786,6 +2791,68 @@
       closeCart();
       window.open(waUrl, "_blank");
     };
+
+    // ================= SMART LEFT-SIDE INSTALL APP BUTTON (HIDE WHEN INSTALLED) =================
+    let deferredInstallPrompt = null;
+    const INSTALLED_FLAG_KEY = "rhb_app_installed_v1";
+
+    function isRunningAsInstalledApp() {
+      const standaloneDisplay = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+      const iosStandalone = window.navigator.standalone === true;
+      const markedInstalled = localStorage.getItem(INSTALLED_FLAG_KEY) === "1";
+      return Boolean(standaloneDisplay || iosStandalone || markedInstalled);
+    }
+
+    function refreshInstallButtonVisibility() {
+      const btn = document.getElementById("topLeftInstallBtn");
+      if (!btn) return;
+      if (isRunningAsInstalledApp()) {
+        btn.classList.add("hidden");
+        return;
+      }
+      btn.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      refreshInstallButtonVisibility();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      localStorage.setItem(INSTALLED_FLAG_KEY, "1");
+      refreshInstallButtonVisibility();
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia("(display-mode: standalone)").addEventListener("change", (ev) => {
+        if (ev.matches) {
+          localStorage.setItem(INSTALLED_FLAG_KEY, "1");
+        }
+        refreshInstallButtonVisibility();
+      });
+    }
+
+    window.installRhbApp = async function () {
+      if (isRunningAsInstalledApp()) {
+        refreshInstallButtonVisibility();
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice.catch(() => ({ outcome: "dismissed" }));
+        if (choice && choice.outcome === "accepted") {
+          localStorage.setItem(INSTALLED_FLAG_KEY, "1");
+          deferredInstallPrompt = null;
+          refreshInstallButtonVisibility();
+        }
+        return;
+      }
+      alert("App install karne ke liye Chrome ke top-right ⋮ menu se 'Install app' ya 'Add to Home screen' chunein.");
+    };
+
+    refreshInstallButtonVisibility();
 
     // ================= SHARE STORE LINK & SHARE PRODUCT WITH WEBSITE LINK =================
     function getCleanWebsiteUrl() {
