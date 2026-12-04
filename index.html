@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RHB Cosmatic & Bangles | Bhagalpur • Bridal & Beauty Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon-deep: #3B0918;
+      --maroon-rich: #6B142F;
+      --gold-luxe: #D4AF37;
+      --gold-light: #F3E5AB;
+      --ivory-bg: #FCF9F6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory-bg);
+      color: #241016;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F1D37A 50%, #C59B27 100%);
+    }
+    .maroon-gradient {
+      background: linear-gradient(135deg, #3B0918 0%, #6B142F 55%, #8F3A1E 100%);
+    }
+    .royal-plum-gradient {
+      background: linear-gradient(135deg, #2B0A2E 0%, #5B1449 55%, #8A244B 100%);
+    }
+    .bridal-wine-gradient {
+      background: linear-gradient(135deg, #4A0716 0%, #7C152B 55%, #A65E1E 100%);
+    }
+    .heritage-gold-gradient {
+      background: linear-gradient(135deg, #1E070D 0%, #480E1E 60%, #7A5416 100%);
+    }
+    .emerald-luxe-gradient {
+      background: linear-gradient(135deg, #0B2E26 0%, #16594A 55%, #2B7A5E 100%);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="pb-24 min-h-screen flex flex-col">
+
+  <!-- Luxury Centered Header -->
+  <header class="sticky top-0 z-40 bg-[#FCF9F6]/95 backdrop-blur-md border-b border-[#E8D8C8] shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="text-center">
+        <div class="inline-flex flex-col items-center">
+          <span class="brand-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#5A0E24] leading-none">RHB</span>
+          <span id="storeNameDisplay" class="brand-serif text-lg sm:text-xl font-bold text-[#8E6518] leading-tight">Cosmatic &amp; Bangles</span>
+          <span id="storeTaglineDisplay" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-stone-500 mt-0.5">BHAGALPUR • BRIDAL &amp; BEAUTY STORE</span>
+        </div>
+      </div>
+
+      <!-- Search + Action Row -->
+      <div class="mt-2.5 flex items-center gap-2">
+        <div class="relative flex-1">
+          <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search bangles, lipstick, bridal chooda..."
+            class="w-full bg-white border border-[#DFCBB7] rounded-full pl-4 pr-10 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#6B142F] shadow-2xs" />
+          <span class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#6B142F] text-white flex items-center justify-center text-xs">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+        </div>
+        <button onclick="toggleWishlistFilter()" id="wishlistHeaderBtn" title="Wishlist"
+          class="relative w-9 h-9 rounded-full bg-white border border-[#DFCBB7] flex items-center justify-center text-[#6B142F] hover:bg-rose-50 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="wishCountBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D4AF37] text-[#2A0711] text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button onclick="openCart()" class="flex items-center gap-1.5 px-3 h-9 rounded-full bg-white border border-[#DFCBB7] text-[#5A0E24] font-bold text-xs hover:bg-rose-50 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span id="cartCountTop" class="bg-[#6B142F] text-white px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button onclick="openAdminModal()" class="px-3.5 h-9 rounded-full bg-[#241016] text-[#F3E5AB] border border-[#D4AF37]/40 font-bold text-xs tracking-wide hover:bg-[#3B0918] transition shrink-0">
+          Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- One-Tap Horizontal Category Pills -->
+    <div class="border-t border-[#EFE3D6] bg-white/80">
+      <div id="categoryPillsBar" class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <!-- Dynamic Sub-Categories Bar -->
+    <div id="subCategoryBar" class="hidden border-t border-[#D4AF37]/40 bg-[#FBF4E9]">
+      <div id="subCategoryPills" class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <!-- 5-Slide Interactive Hero Carousel -->
+  <section class="max-w-6xl mx-auto w-full px-3.5 pt-4">
+    <div id="heroCarouselCard" class="maroon-gradient rounded-3xl p-5 sm:p-8 text-center text-white relative overflow-hidden shadow-lg border border-[#D4AF37]/35 transition-all duration-500">
+      <button type="button" onclick="prevHeroSlide()" aria-label="Previous Slide"
+        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">
+        ‹
+      </button>
+      <button type="button" onclick="nextHeroSlide()" aria-label="Next Slide"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">
+        ›
+      </button>
+
+      <!-- Slide Content -->
+      <div id="heroSlideContent" class="px-4"></div>
+
+      <!-- Slide Indicator Dots -->
+      <div id="heroDots" class="mt-4 flex items-center justify-center gap-2"></div>
+    </div>
+  </section>
+
+  <!-- Main Catalog -->
+  <main id="catalogSection" class="max-w-6xl mx-auto w-full px-3.5 pt-5 flex-1">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h2 id="activeHeading" class="brand-serif text-2xl sm:text-3xl font-bold text-[#3B0918]">Trending Now</h2>
+        <p id="activeSubHeading" class="text-xs text-stone-500">Showing authentic items</p>
+      </div>
+      <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-[#DFCBB7] rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#3B0918] focus:outline-none">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="discount">Biggest Discount</option>
+      </select>
+    </div>
+
+    <div id="loadingState" class="text-center py-14 text-stone-500 text-sm">Loading live RHB store catalog...</div>
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 hidden"></div>
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-[#E8D8C8]">
+      <p class="brand-serif text-xl font-bold text-[#3B0918]">No items match this filter</p>
+      <p class="text-xs text-stone-500 mt-1">Try another category or reset search.</p>
+      <button onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-full bg-[#6B142F] text-white text-xs font-bold">Show All Items</button>
+    </div>
+  </main>
+
+  <!-- Floating WhatsApp Quick Help Button -->
+  <button onclick="openDirectWhatsApp()" title="Chat on WhatsApp"
+    class="fixed right-4 bottom-20 z-30 w-12 h-12 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 transition">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </button>
+
+  <!-- Fixed Bottom Mobile Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8D8C8] px-2 py-1.5 shadow-lg">
+    <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center">
+      <button onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-[#6B142F]">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Home</span>
+      </button>
+      <button onclick="openCategoryDrawer()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Categories</span>
+      </button>
+      <button onclick="document.getElementById('searchInput').focus(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Search</span>
+      </button>
+      <button onclick="openTrackModal()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Track Order</span>
+      </button>
+      <button onclick="openCart()" class="relative flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
+        <span id="cartCountBottom" class="absolute top-0.5 right-4 bg-[#6B142F] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5">Bag</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Shop Details & Contact Modal -->
+  <div id="shopDetailsModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 id="modalShopTitle" class="brand-serif text-xl font-bold">RHB Cosmatic &amp; Bangles</h3>
+          <p class="text-[11px] text-[#F3E5AB]">Bhagalpur's Trusted Bridal &amp; Beauty Store</p>
+        </div>
+        <button onclick="closeShopDetailsModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs text-stone-700">
+        <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8] space-y-1">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">📍 Store Address</p>
+          <p id="modalShopAddress" class="font-semibold text-sm text-[#241016]">Bhagalpur, Bihar</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">⏰ Shop Timings</p>
+            <p id="modalShopHours" class="font-bold text-[#241016] mt-0.5">10:00 AM – 9:00 PM (All Days)</p>
+          </div>
+          <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">🚚 Delivery Policy</p>
+            <p id="modalDeliveryPolicy" class="font-bold text-emerald-700 mt-0.5">Free Above ₹499</p>
+          </div>
+        </div>
+        <div class="bg-[#FBF4E9] p-3 rounded-2xl border border-[#D4AF37]/40 space-y-1">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5A0E24]">✨ Why Shop With Us?</p>
+          <p class="text-[11px] text-stone-600">100% Genuine Branded Cosmetics, Custom Bridal Chooda Sizing, Same-Day Bhagalpur Dispatch &amp; Direct WhatsApp Support.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a id="modalCallBtn" href="tel:+919876543210" class="py-3 rounded-2xl bg-[#3B0918] text-[#F3E5AB] font-extrabold text-center">
+            📞 Call Store
+          </a>
+          <button onclick="closeShopDetailsModal(); openDirectWhatsApp();" class="py-3 rounded-2xl bg-[#25D366] text-white font-extrabold">
+            💬 WhatsApp Us
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop by Category Drawer Modal -->
+  <div id="categoryDrawerModal" class="fixed inset-0 z-50 bg-black/60 hidden items-end sm:items-center justify-center">
+    <div class="bg-[#FCF9F6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 border-b border-[#E8D8C8] flex items-center justify-between bg-white">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#3B0918]">Shop by Category</h3>
+          <p class="text-xs text-stone-500">Tap any category to explore varieties &amp; shades</p>
+        </div>
+        <button onclick="closeCategoryDrawer()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+      </div>
+      <div id="categoryGridDrawer" class="p-4 overflow-y-auto grid grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Flipkart-Style Product Details & Specifications Modal -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-3.5 border-b border-stone-200 flex items-center justify-between">
+        <span id="detailCatBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#6B142F] bg-rose-50 px-3 py-1 rounded-full">Category</span>
+        <button onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+      </div>
+      <div id="productDetailBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag & Hybrid Checkout Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[93vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 class="brand-serif text-xl font-bold">Your Shopping Bag</h3>
+          <p class="text-[11px] text-[#F3E5AB]">0% Commission • Direct Store Order</p>
+        </div>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Dynamic Free Delivery Progress Bar -->
+      <div id="freeDeliveryBanner" class="px-4 py-2.5 bg-[#FBF4E9] border-b border-[#D4AF37]/40 space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="freeDeliveryText" class="font-bold text-[#3B0918]">Add ₹499 more for FREE Home Delivery!</span>
+          <span id="freeDeliveryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]">₹499 Goal</span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="freeDeliveryProgress" class="h-full bg-[#6B142F] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-4">
+        <div id="cartItems" class="space-y-2.5"></div>
+
+        <!-- Customer Details -->
+        <div class="bg-[#FCF9F6] p-3.5 rounded-2xl border border-[#E8D8C8] space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A0E24]">Delivery / Pickup Details</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="custName" type="text" placeholder="Full Name *" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+            <input id="custPhone" type="tel" maxlength="10" placeholder="10-Digit Mobile Number *" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+          </div>
+          <input id="custAddress" type="text" placeholder="Full Address in Bhagalpur / Pickup from Shop *" class="w-full border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+        </div>
+
+        <!-- Hybrid Payment Choice -->
+        <div class="bg-[#FBF4E9] p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A0E24]">Choose Payment Method</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setPaymentMethod('WhatsApp / COD')" id="payBtnCod"
+              class="p-2.5 rounded-xl border-2 border-[#6B142F] bg-white text-left transition">
+              <p class="text-xs font-extrabold text-[#3B0918]">Order on WhatsApp</p>
+              <p class="text-[10px] text-stone-500 mt-0.5">COD or Pay on Chat</p>
+            </button>
+            <button type="button" onclick="setPaymentMethod('Online UPI')" id="payBtnUpi"
+              class="p-2.5 rounded-xl border border-[#DFCBB7] bg-white/70 text-left transition">
+              <p class="text-xs font-extrabold text-[#3B0918]">Pay Online (UPI)</p>
+              <p class="text-[10px] text-stone-500 mt-0.5">QR Code / GPay / PhonePe</p>
+            </button>
+          </div>
+
+          <!-- Online UPI Panel -->
+          <div id="onlineUpiBox" class="hidden bg-white p-3 rounded-xl border border-[#E8D8C8] space-y-2.5 text-center">
+            <img id="checkoutQrImg" src="" alt="Shop UPI QR" class="w-40 h-40 mx-auto object-contain rounded-xl border border-stone-200 p-1 bg-white" />
+            <div class="flex items-center justify-center gap-2">
+              <span id="checkoutUpiText" class="text-xs font-mono font-bold text-[#3B0918] bg-stone-100 px-2.5 py-1 rounded-lg">rhbcosmatic@upi</span>
+              <button type="button" onclick="copyUpiId()" class="text-[11px] font-bold text-[#6B142F] underline">Copy ID</button>
+            </div>
+            <a id="directUpiAppLink" href="#" class="block w-full gold-gradient text-[#2A0711] font-extrabold text-xs py-2.5 rounded-xl shadow-xs">
+              Open GPay / PhonePe / Paytm App →
+            </a>
+            <div class="text-left pt-1">
+              <label class="text-[11px] font-semibold text-stone-600 block mb-1">Optional: Attach Payment Screenshot</label>
+              <input id="paymentScreenshotInput" type="file" accept="image/*" onchange="handlePaymentScreenshot(event)"
+                class="w-full text-[11px] text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-50 file:text-[#6B142F]" />
+              <p id="screenshotStatus" class="text-[10px] text-emerald-700 font-semibold mt-1 hidden">Screenshot attached ✓</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-stone-200 bg-white space-y-2.5">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-stone-500">
+            <span>Items Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-stone-800">₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-500">
+            <span>Delivery Charge</span>
+            <span id="cartDeliveryFee" class="font-bold text-stone-700">₹30</span>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-stone-100">
+            <span class="text-xs font-bold text-stone-700">Grand Total</span>
+            <span id="cartTotal" class="text-xl font-extrabold text-[#5A0E24]">₹0</span>
+          </div>
+        </div>
+        <button onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">
+          Place Order on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Live Order Tracking Modal -->
+  <div id="trackModal" class="fixed inset-0 z-50 bg-black/65 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 class="brand-serif text-xl font-bold">Track Your Order</h3>
+          <p class="text-[11px] text-[#F3E5AB]">Enter your 10-digit mobile number</p>
+        </div>
+        <button onclick="closeTrackModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="trackPhoneInput" type="tel" maxlength="10" placeholder="Enter Mobile Number..." class="flex-1 border border-[#DFCBB7] rounded-xl px-3.5 py-2 text-sm" />
+          <button onclick="searchCustomerOrders()" class="bg-[#6B142F] text-white font-bold px-4 py-2 rounded-xl text-xs">Check</button>
+        </div>
+        <div id="trackResultsBox" class="max-h-80 overflow-y-auto space-y-2.5 text-xs text-stone-500">
+          <p class="text-center py-6">Enter your registered mobile number to see live packing &amp; delivery status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Admin Panel Modal (Dark Royal Maroon & Gold) -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-[#1F070E] text-[#F8EFE6] w-full max-w-4xl rounded-3xl max-h-[94vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
+      <div class="p-4 bg-[#2E0A15] border-b border-[#D4AF37]/30 flex justify-between items-center">
+        <div>
+          <h3 class="brand-serif text-xl sm:text-2xl font-bold text-[#F3E5AB]">RHB Cosmatic &amp; Bangles — Owner Admin</h3>
+          <p class="text-[11px] text-rose-200/70">Live Firebase Cloud Sync • Catalog, Banners &amp; Orders</p>
+        </div>
+        <button onclick="closeAdminModal()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-[#F3E5AB]">← Back to Store</button>
+      </div>
+
+      <!-- Admin PIN Unlock -->
+      <div id="adminLoginBox" class="p-6 sm:p-10 max-w-sm mx-auto w-full space-y-4 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-xl">RHB</div>
+        <h4 class="brand-serif text-2xl font-bold text-[#F3E5AB]">Owner Security PIN</h4>
+        <p class="text-xs text-rose-200/70">Enter your secret Admin PIN to manage products, home banners, QR code &amp; customer orders.</p>
+        <input id="adminPinInput" type="password" placeholder="Enter PIN (Default: 1234)"
+          class="w-full bg-[#2E0A15] border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-center text-white tracking-widest focus:outline-none" />
+        <button onclick="verifyAdmin()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">Unlock Owner Panel</button>
+      </div>
+
+      <!-- Admin Main Dashboard -->
+      <div id="adminDashboard" class="hidden flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
+            <p class="text-[10px] uppercase text-rose-200/70">Total Revenue</p>
+            <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">₹0</p>
+          </div>
+          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
+            <p class="text-[10px] uppercase text-rose-200/70">Total Orders</p>
+            <p id="statOrders" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</p>
+          </div>
+          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
+            <p class="text-[10px] uppercase text-rose-200/70">Live Items</p>
+            <p id="statProducts" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs (Including Home Banners Editor) -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
+          <button onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎨 Home Banners (5 Pages)</button>
+          <button onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
+          <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
+          <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
+        </div>
+
+        <!-- TAB 1: Upload / Edit Product -->
+        <div id="adminTabUpload" class="space-y-4">
+          <form onsubmit="saveProduct(event)" class="bg-[#2E0A15] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
+            <div class="flex justify-between items-center">
+              <h4 id="formTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Add New Product (Flipkart-Style Catalog)</h4>
+              <button type="button" onclick="resetProductForm()" class="text-xs text-rose-300 underline">Reset Form</button>
+            </div>
+            <input type="hidden" id="editProdId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Product Title *</label>
+                <input id="prodName" required type="text" placeholder="e.g. Velvet Bridal Chooda Set" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Category *</label>
+                <select id="prodCategory" onchange="populateAdminSubTypes()" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Sub-Category / Type *</label>
+                <select id="prodSubType" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Add New Sub-Type to this Category</label>
+                <div class="flex gap-1.5 mt-1">
+                  <input id="newSubTypeInput" type="text" placeholder="e.g. Seep Chooda / Matte" class="flex-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+                  <button type="button" onclick="addNewSubTypeFromForm()" class="gold-gradient text-[#2A0711] font-extrabold px-3 rounded-xl text-xs">+ Add</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (₹) *</label>
+                <input id="prodPrice" required type="number" min="1" placeholder="199 (<=99 auto joins ₹99 Store)" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Original MRP (₹)</label>
+                <input id="prodMrp" type="number" min="1" placeholder="299" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Available Stock *</label>
+                <input id="prodStock" required type="number" min="0" value="15" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Direct Gallery Product Photo Upload</label>
+                <input id="prodImageFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)"
+                  class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              </div>
+            </div>
+
+            <!-- Uploaded Image Preview -->
+            <div id="prodImgPreviewBox" class="hidden flex items-center gap-3 bg-[#1F070E] p-2.5 rounded-xl border border-[#D4AF37]/25">
+              <img id="prodImgPreview" src="" alt="Preview" class="w-14 h-14 rounded-lg object-cover" />
+              <div class="flex-1 text-xs">
+                <p class="font-bold text-[#F3E5AB]">Product Image Ready</p>
+                <p class="text-[10px] text-rose-200/70">Compressed &amp; ready for live store</p>
+              </div>
+              <button type="button" onclick="clearProductImage()" class="text-xs text-rose-400 underline">Remove</button>
+            </div>
+
+            <!-- Shades & Sizes Variants -->
+            <div class="bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2.5">
+              <p class="text-xs font-bold text-[#F3E5AB]">Shades / Color Swatches &amp; Bangle Sizes</p>
+              <div class="flex flex-wrap gap-2 items-center">
+                <input id="shadeColorPicker" type="color" value="#B91C1C" class="w-8 h-8 rounded cursor-pointer bg-transparent" />
+                <input id="shadeNameInput" type="text" placeholder="Shade Name (e.g. Ruby Red)" class="flex-1 min-w-[140px] bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <button type="button" onclick="addAdminShade()" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-bold">+ Add Shade</button>
+              </div>
+              <div id="adminShadesList" class="flex flex-wrap gap-1.5"></div>
+
+              <div class="pt-1">
+                <label class="text-[11px] text-rose-200/80">Sizes (Comma separated, e.g. 2.2, 2.4, 2.6, 2.8)</label>
+                <input id="prodSizesInput" type="text" placeholder="2.2, 2.4, 2.6, 2.8" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-3 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+
+            <!-- Flipkart-Style Specifications -->
+            <div class="bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
+              <p class="text-xs font-bold text-[#F3E5AB]">Product Specifications (Flipkart Style)</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <input id="specBrand" type="text" placeholder="Brand (e.g. RHB Bridal)" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="specMaterial" type="text" placeholder="Material / Finish" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="specQty" type="text" placeholder="Net Qty / Set of" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="specIdealFor" type="text" placeholder="Ideal For / Skin Type" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
+              Save &amp; Publish to Live Store
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB NEW: Visual Home Banners Editor (Same-to-Same Live Preview & Edit for all 5 Slides) -->
+        <div id="adminTabBanners" class="hidden space-y-4">
+          <div class="bg-[#2E0A15] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Home Page 5-Slide Banner Editor</h4>
+                <p class="text-[11px] text-rose-200/70">Select any slide (Page 1 to 5), see live preview &amp; edit title, badge, color or buttons</p>
+              </div>
+              <button type="button" onclick="resetDefaultBanners()" class="text-xs text-rose-300 underline">Reset Default 5 Slides</button>
+            </div>
+
+            <!-- 5 Slide Selector Pills -->
+            <div id="adminSlideSelectorPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Live Same-to-Same Hero Preview Box -->
+            <div class="space-y-1.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Live Home Page Preview (Page <span id="adminPreviewPageNum">1</span> of 5)</p>
+              <div id="adminLiveBannerPreview" class="maroon-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg"></div>
+            </div>
+
+            <!-- Edit Fields for Selected Slide -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1F070E] p-3.5 rounded-2xl border border-[#D4AF37]/25">
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Top Gold Badge Text</label>
+                <input id="editSlideBadge" oninput="updateAdminSlidePreview()" type="text" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Banner Theme Color</label>
+                <select id="editSlideTheme" onchange="updateAdminSlidePreview()" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="maroon-gradient">Royal Maroon &amp; Gold</option>
+                  <option value="royal-plum-gradient">Imperial Plum &amp; Rose</option>
+                  <option value="bridal-wine-gradient">Bridal Wine &amp; Copper</option>
+                  <option value="emerald-luxe-gradient">Emerald Velvet &amp; Gold</option>
+                  <option value="heritage-gold-gradient">Dark Heritage &amp; Gold</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-semibold text-rose-200/80">Main Heading Title *</label>
+                <input id="editSlideTitle" oninput="updateAdminSlidePreview()" type="text" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-semibold text-rose-200/80">Description / Subtitle Line</label>
+                <input id="editSlideSubtitle" oninput="updateAdminSlidePreview()" type="text" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Gold Button Text</label>
+                <input id="editSlideBtnText" oninput="updateAdminSlidePreview()" type="text" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Gold Button Opens Which Section?</label>
+                <select id="editSlideAction" onchange="updateAdminSlidePreview()" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="catalog">All Products Catalog</option>
+                  <option value="99 Store">₹99 &amp; Under Store</option>
+                  <option value="Bridal Special">Bridal Special Collection</option>
+                  <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
+                  <option value="Gifts & Combos">Gifts &amp; Combos</option>
+                  <option value="Lipsticks & Gloss">Lipsticks &amp; Cosmetics</option>
+                  <option value="shopDetails">My Shop Details Card</option>
+                  <option value="trackOrder">Track Customer Order</option>
+                  <option value="whatsapp">Direct WhatsApp Chat</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveHeroBanners()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
+              Save &amp; Update Home Page Banners Live
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: Manage Catalog & Sub-Types -->
+        <div id="adminTabCatalog" class="hidden space-y-4">
+          <div class="bg-[#2E0A15] p-4 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
+            <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Manage Category Sub-Types</h4>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="manageSubCatSelect" onchange="renderSubTypesManager()" class="bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
+              <input id="manageNewSubInput" type="text" placeholder="New variety name..." class="flex-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              <button onclick="addSubTypeFromManager()" class="gold-gradient text-[#2A0711] font-extrabold px-4 py-2 rounded-xl text-xs">+ Add Variety</button>
+            </div>
+            <div id="subTypesBadgeList" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Live Store Inventory (<span id="adminProdCount">0</span>)</h4>
+            <div id="adminProductList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Customer Orders -->
+        <div id="adminTabOrders" class="hidden space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Recent Customer Orders</h4>
+            <span class="text-[11px] text-rose-200/70">Tap any ordered item to view catalog photo</span>
+          </div>
+          <div id="adminOrderList" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 4: Shop, Delivery, Hours & Direct QR Upload Settings -->
+        <div id="adminTabSettings" class="hidden bg-[#2E0A15] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
+          <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Shop Details, Free Delivery &amp; QR Settings</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Shop Display Name</label>
+              <input id="setShopName" type="text" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Owner WhatsApp / Call Number (with 91)</label>
+              <input id="setWhatsapp" type="text" placeholder="919876543210" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Shop UPI ID</label>
+              <input id="setUpiId" type="text" placeholder="rhbcosmatic@upi" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Upload Direct UPI QR Code Photo</label>
+              <input id="setQrFile" type="file" accept="image/*" onchange="handleQrPhotoUpload(event)"
+                class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Free Delivery Above (₹)</label>
+              <input id="setFreeDeliveryMin" type="number" min="0" placeholder="499" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Delivery Charge Below Limit (₹)</label>
+              <input id="setDeliveryFee" type="number" min="0" placeholder="30" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Full Shop Address (Shown in My Details)</label>
+              <input id="setPhysicalAddress" type="text" placeholder="Main Market, Bhagalpur, Bihar" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Shop Timings</label>
+              <input id="setShopHours" type="text" placeholder="10:00 AM – 9:00 PM (All Days)" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Admin Secret PIN</label>
+              <input id="setAdminPin" type="text" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+
+          <div id="settingsQrPreviewBox" class="hidden flex items-center gap-3 bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25">
+            <img id="settingsQrPreview" src="" alt="QR Preview" class="w-16 h-16 rounded-lg object-contain bg-white p-1" />
+            <div class="flex-1 text-xs">
+              <p class="font-bold text-[#F3E5AB]">Custom Shop UPI QR Saved</p>
+              <p class="text-[10px] text-rose-200/70">Customers will see this QR code at checkout</p>
+            </div>
+            <button type="button" onclick="removeCustomQr()" class="text-xs text-rose-400 underline">Remove QR</button>
+          </div>
+
+          <button onclick="saveSettings()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">
+            Save Shop &amp; Delivery Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK & Full Storefront Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-MNbTOsUyG8y5Uwq1DmQJgL24AjRMrBw",
+      authDomain: "rhb-cosmatic-bangles.firebaseapp.com",
+      projectId: "rhb-cosmatic-bangles",
+      storageBucket: "rhb-cosmatic-bangles.firebasestorage.app",
+      messagingSenderId: "730163657179",
+      appId: "1:730163657179:web:d24853addb40dafe024ffe"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CATEGORIES = [
+      { id: "All", name: "All Items", icon: "✨" },
+      { id: "99 Store", name: "₹99 Store", icon: "🏷️" },
+      { id: "Bangles & Chooda", name: "Bangles & Chooda", icon: "⭕" },
+      { id: "Bridal Special", name: "Bridal Special", icon: "👰" },
+      { id: "Lipsticks & Gloss", name: "Lipsticks & Gloss", icon: "💄" },
+      { id: "Face & Foundation", name: "Face & Foundation", icon: "🧴" },
+      { id: "Eye Makeup", name: "Eye Makeup", icon: "👁️" },
+      { id: "Artificial Jewellery", name: "Artificial Jewellery", icon: "📿" },
+      { id: "Earrings & Jhumka", name: "Earrings & Jhumka", icon: "✨" },
+      { id: "Skin Care", name: "Skin Care", icon: "🌿" },
+      { id: "Hair Care", name: "Hair Care", icon: "💇‍♀️" },
+      { id: "Nails & Mehndi", name: "Nails & Mehndi", icon: "💅" },
+      { id: "Perfume & Deo", name: "Perfume & Deo", icon: "🌸" },
+      { id: "Gifts & Combos", name: "Gifts & Combos", icon: "🎁" }
+    ];
+
+    const DEFAULT_SUBTYPES = {
+      "99 Store": ["Under ₹49 Deals", "₹50 – ₹79 Picks", "₹80 – ₹99 Bestsellers"],
+      "Bangles & Chooda": ["Bridal Chooda Set", "Glass Bangles", "Velvet Bangles", "Kundan & Rajwadi Kada", "AD Diamond Bangles", "Lakh & Seep Chooda", "Silk Thread Bangles"],
+      "Bridal Special": ["Dulhan Complete Set", "Bridal Kaleere", "Bridal Nath & Maang Tikka", "Bridal Makeup Kit"],
+      "Lipsticks & Gloss": ["Liquid Matte Lipstick", "Bullet Creamy Lipstick", "Lip Gloss & Tint", "Lip Liner"],
+      "Face & Foundation": ["Liquid Foundation", "Compact Powder", "Primer & Highlighter", "Blush & Contour"],
+      "Eye Makeup": ["Waterproof Kajal", "Eyeliner", "Mascara", "Eyeshadow Palette"],
+      "Artificial Jewellery": ["Kundan Necklace Set", "AD Choker Set", "Mangalsutra", "Payal & Toe Rings"],
+      "Earrings & Jhumka": ["Traditional Jhumka", "Chandbali", "Daily Wear Studs", "Oxidised Earrings"],
+      "Skin Care": ["Face Wash & Scrub", "Moisturizer & Serum", "Sheet Masks", "Sunscreen"],
+      "Hair Care": ["Hair Serum & Oil", "Bridal Hair Gajra & Clips", "Shampoo & Mask"],
+      "Nails & Mehndi": ["Gel Nail Polish", "Bridal Cone Mehndi", "Nail Art Kit"],
+      "Perfume & Deo": ["Long Lasting Perfume", "Body Mist", "Roll-On Deo"],
+      "Gifts & Combos": ["Bridal Gift Hamper", "Makeup Combo Box", "Bangle & Jewellery Combo"]
+    };
+
+    const DEFAULT_BANNERS = [
+      {
+        theme: "maroon-gradient",
+        badge: "FREE DELIVERY ABOVE ₹499 • SAME-DAY DISPATCH",
+        title: "Sparkle & Glow This Season",
+        subtitle: "Free Home Delivery in Bhagalpur on Orders Above ₹499 • Authentic Cosmetics & Bridal Bangles",
+        btnText: "Shop Collection →",
+        action: "catalog",
+        secText: "Track Order",
+        secAction: "trackOrder"
+      },
+      {
+        theme: "royal-plum-gradient",
+        badge: "BUDGET STEALS • ITEMS UNDER ₹99",
+        title: "The ₹99 & Under Store",
+        subtitle: "Jhumkas, Lipsticks, Kajal, Nail Paints & Daily Beauty Essentials at Unbeatable Prices",
+        btnText: "Explore ₹99 Store →",
+        action: "99 Store",
+        secText: "All Items",
+        secAction: "catalog"
+      },
+      {
+        theme: "bridal-wine-gradient",
+        badge: "WEDDING & FESTIVE SPECIAL • CUSTOM SIZES",
+        title: "Royal Bridal Chooda & Combos",
+        subtitle: "Handpicked Rajwadi Kundan Bangles, Dulhan Sets & Luxury Gift Hampers",
+        btnText: "Bridal Collection →",
+        action: "Bridal Special",
+        secText: "Bangles & Chooda",
+        secAction: "Bangles & Chooda"
+      },
+      {
+        theme: "emerald-luxe-gradient",
+        badge: "FESTIVE GIFTING • READY TO GIFT BOXES",
+        title: "Makeup & Jewellery Gift Combos",
+        subtitle: "Curated Beauty & Bangle Hampers for Weddings, Karwa Chauth & Special Occasions",
+        btnText: "View Gift Combos →",
+        action: "Gifts & Combos",
+        secText: "Lipsticks & Gloss",
+        secAction: "Lipsticks & Gloss"
+      },
+      {
+        theme: "heritage-gold-gradient",
+        badge: "ABOUT OUR STORE • DIRECT OWNER SUPPORT",
+        title: "RHB Cosmatic & Bangles",
+        subtitle: "Main Market, Bhagalpur, Bihar • 10:00 AM – 9:00 PM (All Days)",
+        btnText: "My Shop Details →",
+        action: "shopDetails",
+        secText: "Chat on WhatsApp",
+        secAction: "whatsapp"
+      }
+    ];
+
+    const SAMPLE_PRODUCTS = [
+      {
+        id: "demo-1",
+        name: "Royal Maroon Kundan Bridal Chooda Set",
+        category: "Bangles & Chooda",
+        subType: "Bridal Chooda Set",
+        price: 649,
+        mrp: 1199,
+        stock: 12,
+        image: "",
+        sizes: ["2.2", "2.4", "2.6", "2.8"],
+        shades: [{ name: "Royal Maroon", hex: "#6B142F" }, { name: "Bridal Red", hex: "#B91C1C" }],
+        specs: { brand: "RHB Bridal Couture", material: "Seep & Kundan Stone", qty: "Set of 24 Bangles", idealFor: "Bridal & Wedding" }
+      },
+      {
+        id: "demo-2",
+        name: "Rose Gold Butterfly Dangle Jhumka",
+        category: "Earrings & Jhumka",
+        subType: "Traditional Jhumka",
+        price: 69,
+        mrp: 299,
+        stock: 25,
+        image: "",
+        sizes: [],
+        shades: [],
+        specs: { brand: "RHB Luxe", material: "Rose Gold Plated", qty: "1 Pair", idealFor: "Party & Daily Wear" }
+      },
+      {
+        id: "demo-3",
+        name: "Festive Bridal Makeup & Bangles Gift Hamper",
+        category: "Gifts & Combos",
+        subType: "Bridal Gift Hamper",
+        price: 899,
+        mrp: 1499,
+        stock: 8,
+        image: "",
+        sizes: ["2.4", "2.6"],
+        shades: [],
+        specs: { brand: "RHB Exclusive", material: "Gift Box Packed", qty: "5-in-1 Combo", idealFor: "Wedding & Karwa Chauth Gift" }
+      }
+    ];
+
+    let products = [...SAMPLE_PRODUCTS];
+    let orders = [];
+    let cart = JSON.parse(localStorage.getItem("rhb_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("rhb_wishlist") || "[]");
+    let selectedVariants = {};
+    let activeCategory = "All";
+    let activeSubType = "All";
+    let showWishlistOnly = false;
+    let selectedPaymentMethod = "WhatsApp / COD";
+    let uploadedPaymentScreenshot = "";
+    let tempProductImage = "";
+    let tempAdminShades = [];
+    let isAdminUnlocked = false;
+    let currentHeroSlide = 0;
+    let heroAutoTimer = null;
+    let editingSlideIndex = 0;
+
+    let settings = {
+      shopName: "RHB Cosmatic & Bangles",
+      whatsapp: "919876543210",
+      upiId: "rhbcosmatic@upi",
+      qrImage: "",
+      adminPin: "1234",
+      freeDeliveryMin: 499,
+      deliveryFee: 30,
+      physicalAddress: "Main Market, Bhagalpur, Bihar",
+      shopHours: "10:00 AM – 9:00 PM (All Days)",
+      subTypes: structuredClone(DEFAULT_SUBTYPES),
+      banners: structuredClone(DEFAULT_BANNERS)
+    };
+
+    function escAttr(str) {
+      return String(str || "").replace(/'/g, "\'");
+    }
+
+    // ================= 5-SLIDE HERO CAROUSEL & ACTION HANDLER =================
+    window.executeBannerAction = function (action) {
+      if (!action || action === "catalog") {
+        resetAllFilters();
+        document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+      } else if (action === "shopDetails") {
+        openShopDetailsModal();
+      } else if (action === "trackOrder") {
+        openTrackModal();
+      } else if (action === "whatsapp") {
+        openDirectWhatsApp();
+      } else {
+        selectCategory(action);
+        document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    function getActiveBanners() {
+      if (Array.isArray(settings.banners) && settings.banners.length === 5) {
+        return settings.banners;
+      }
+      return DEFAULT_BANNERS;
+    }
+
+    window.renderHeroCarousel = function () {
+      const slides = getActiveBanners();
+      if (currentHeroSlide >= slides.length) currentHeroSlide = 0;
+      const s = slides[currentHeroSlide];
+      const card = document.getElementById("heroCarouselCard");
+      card.className = `${s.theme || "maroon-gradient"} rounded-3xl p-5 sm:p-8 text-center text-white relative overflow-hidden shadow-lg border border-[#D4AF37]/35 transition-all duration-500`;
+
+      document.getElementById("heroSlideContent").innerHTML = `
+        <div class="inline-block bg-white/15 backdrop-blur-xs border border-[#F3E5AB]/30 text-[#F3E5AB] text-[10px] sm:text-xs font-bold tracking-widest uppercase px-3.5 py-1 rounded-full">
+          ${s.badge || ""}
+        </div>
+        <h1 class="brand-serif text-3xl sm:text-5xl font-bold mt-3 leading-tight text-white">
+          ${s.title || ""}
+        </h1>
+        <p class="text-xs sm:text-sm text-rose-100/90 max-w-xl mx-auto mt-1.5">
+          ${s.subtitle || ""}
+        </p>
+        <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
+          <button onclick="executeBannerAction('${escAttr(s.action)}')"
+            class="gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:opacity-95 transition">
+            ${s.btnText || "Shop Now →"}
+          </button>
+          ${s.secText ? `
+            <button onclick="executeBannerAction('${escAttr(s.secAction)}')"
+              class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
+              ${s.secText}
+            </button>` : ""}
+        </div>
+      `;
+
+      document.getElementById("heroDots").innerHTML = slides.map((_, i) => `
+        <button type="button" onclick="goToHeroSlide(${i})" aria-label="Page ${i + 1}"
+          class="h-2 rounded-full transition-all ${i === currentHeroSlide ? "w-6 bg-[#D4AF37]" : "w-2 bg-white/40 hover:bg-white/70"}"></button>
+      `).join("");
+    };
+
+    window.goToHeroSlide = function (idx) {
+      currentHeroSlide = idx;
+      renderHeroCarousel();
+      restartHeroAutoTimer();
+    };
+
+    window.nextHeroSlide = function () {
+      const len = getActiveBanners().length;
+      currentHeroSlide = (currentHeroSlide + 1) % len;
+      renderHeroCarousel();
+      restartHeroAutoTimer();
+    };
+
+    window.prevHeroSlide = function () {
+      const len = getActiveBanners().length;
+      currentHeroSlide = (currentHeroSlide + len - 1) % len;
+      renderHeroCarousel();
+      restartHeroAutoTimer();
+    };
+
+    function restartHeroAutoTimer() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        const len = getActiveBanners().length;
+        currentHeroSlide = (currentHeroSlide + 1) % len;
+        renderHeroCarousel();
+      }, 4500);
+    }
+
+    // ================= ADMIN HOME BANNERS EDITOR =================
+    window.renderAdminBannerEditor = function () {
+      const slides = getActiveBanners();
+      if (editingSlideIndex >= slides.length) editingSlideIndex = 0;
+
+      document.getElementById("adminSlideSelectorPills").innerHTML = slides.map((sl, i) => `
+        <button type="button" onclick="selectAdminSlideToEdit(${i})"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${i === editingSlideIndex ? "gold-gradient text-[#2A0711]" : "bg-[#1F070E] text-rose-200 border border-[#D4AF37]/30"}">
+          Page ${i + 1}: ${(sl.title || "").slice(0, 14)}${(sl.title || "").length > 14 ? "..." : ""}
+        </button>
+      `).join("");
+
+      const cur = slides[editingSlideIndex];
+      document.getElementById("adminPreviewPageNum").textContent = editingSlideIndex + 1;
+      document.getElementById("editSlideBadge").value = cur.badge || "";
+      document.getElementById("editSlideTheme").value = cur.theme || "maroon-gradient";
+      document.getElementById("editSlideTitle").value = cur.title || "";
+      document.getElementById("editSlideSubtitle").value = cur.subtitle || "";
+      document.getElementById("editSlideBtnText").value = cur.btnText || "";
+      document.getElementById("editSlideAction").value = cur.action || "catalog";
+      updateAdminSlidePreview();
+    };
+
+    window.selectAdminSlideToEdit = function (idx) {
+      editingSlideIndex = idx;
+      renderAdminBannerEditor();
+    };
+
+    window.updateAdminSlidePreview = function () {
+      const slides = getActiveBanners();
+      const cur = slides[editingSlideIndex];
+      cur.badge = document.getElementById("editSlideBadge").value;
+      cur.theme = document.getElementById("editSlideTheme").value;
+      cur.title = document.getElementById("editSlideTitle").value;
+      cur.subtitle = document.getElementById("editSlideSubtitle").value;
+      cur.btnText = document.getElementById("editSlideBtnText").value;
+      cur.action = document.getElementById("editSlideAction").value;
+
+      const box = document.getElementById("adminLiveBannerPreview");
+      box.className = `${cur.theme} rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg transition-all`;
+      box.innerHTML = `
+        <div class="inline-block bg-white/15 border border-[#F3E5AB]/30 text-[#F3E5AB] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+          ${cur.badge || "BADGE TEXT"}
+        </div>
+        <h3 class="brand-serif text-2xl sm:text-3xl font-bold mt-2.5 text-white">
+          ${cur.title || "Banner Heading"}
+        </h3>
+        <p class="text-xs text-rose-100/90 max-w-md mx-auto mt-1">
+          ${cur.subtitle || "Subtitle description appears here"}
+        </p>
+        <div class="mt-3.5 inline-block gold-gradient text-[#2A0711] font-extrabold text-xs px-4 py-2 rounded-full">
+          ${cur.btnText || "Button →"}
+        </div>
+      `;
+    };
+
+    window.saveHeroBanners = async function () {
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderHeroCarousel();
+      renderAdminBannerEditor();
+      alert("All 5 Home Banners saved & updated live!");
+    };
+
+    window.resetDefaultBanners = async function () {
+      if (!confirm("Reset all 5 home banners back to default?")) return;
+      settings.banners = structuredClone(DEFAULT_BANNERS);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderHeroCarousel();
+      renderAdminBannerEditor();
+    };
+
+    // Shop Details Modal
+    window.openShopDetailsModal = function () {
+      const minFree = Number(settings.freeDeliveryMin ?? 499);
+      const waClean = (settings.whatsapp || "919876543210").replace(/\D/g, "");
+      document.getElementById("modalShopTitle").textContent = settings.shopName || "RHB Cosmatic & Bangles";
+      document.getElementById("modalShopAddress").textContent = settings.physicalAddress || "Bhagalpur, Bihar";
+      document.getElementById("modalShopHours").textContent = settings.shopHours || "10:00 AM – 9:00 PM (All Days)";
+      document.getElementById("modalDeliveryPolicy").textContent = minFree > 0 ? `Free Above ₹${minFree}` : "Same-Day Bhagalpur Delivery";
+      document.getElementById("modalCallBtn").href = `tel:+${waClean}`;
+      document.getElementById("shopDetailsModal").classList.remove("hidden");
+      document.getElementById("shopDetailsModal").classList.add("flex");
+    };
+
+    window.closeShopDetailsModal = function () {
+      document.getElementById("shopDetailsModal").classList.add("hidden");
+      document.getElementById("shopDetailsModal").classList.remove("flex");
+    };
+
+    function applySettingsUI() {
+      const minFree = Number(settings.freeDeliveryMin ?? 499);
+      document.getElementById("storeNameDisplay").textContent = settings.shopName.replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
+      document.getElementById("checkoutUpiText").textContent = settings.upiId || "rhbcosmatic@upi";
+
+      document.getElementById("setShopName").value = settings.shopName || "";
+      document.getElementById("setWhatsapp").value = settings.whatsapp || "";
+      document.getElementById("setUpiId").value = settings.upiId || "";
+      document.getElementById("setAdminPin").value = settings.adminPin || "1234";
+      document.getElementById("setFreeDeliveryMin").value = minFree;
+      document.getElementById("setDeliveryFee").value = Number(settings.deliveryFee ?? 30);
+      document.getElementById("setPhysicalAddress").value = settings.physicalAddress || "";
+      document.getElementById("setShopHours").value = settings.shopHours || "";
+
+      if (settings.qrImage) {
+        document.getElementById("settingsQrPreview").src = settings.qrImage;
+        document.getElementById("settingsQrPreviewBox").classList.remove("hidden");
+      } else {
+        document.getElementById("settingsQrPreviewBox").classList.add("hidden");
+      }
+      renderHeroCarousel();
+      renderAdminBannerEditor();
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const minFree = Number(settings.freeDeliveryMin ?? 499);
+      const baseFee = Number(settings.deliveryFee ?? 30);
+      const deliveryFee = subtotal === 0 ? 0 : (minFree > 0 && subtotal >= minFree ? 0 : baseFee);
+      const grandTotal = subtotal + deliveryFee;
+      return { subtotal, minFree, deliveryFee, grandTotal };
+    }
+
+    function updateCheckoutQr() {
+      const { grandTotal } = getCartTotals();
+      const upiUri = `upi://pay?pa=${encodeURIComponent(settings.upiId || "rhbcosmatic@upi")}&pn=${encodeURIComponent(settings.shopName)}&am=${grandTotal}&cu=INR`;
+      document.getElementById("directUpiAppLink").href = upiUri;
+      const qrImg = document.getElementById("checkoutQrImg");
+      if (settings.qrImage) {
+        qrImg.src = settings.qrImage;
+      } else {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+      }
+    }
+
+    window.renderCategoryPills = function () {
+      const bar = document.getElementById("categoryPillsBar");
+      bar.innerHTML = CATEGORIES.map(c => {
+        const isActive = activeCategory === c.id && !showWishlistOnly;
+        return `
+          <button onclick="selectCategory('${c.id}')"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 ${isActive ? "bg-[#6B142F] text-white shadow-xs" : "bg-white text-[#3B0918] border border-[#E5D3C1] hover:bg-rose-50"}">
+            <span>${c.icon}</span>
+            <span>${c.name}</span>
+          </button>`;
+      }).join("");
+      renderSubCategoryBar();
+    };
+
+    function renderSubCategoryBar() {
+      const subBar = document.getElementById("subCategoryBar");
+      const subPills = document.getElementById("subCategoryPills");
+      if (activeCategory === "All" || showWishlistOnly) {
+        subBar.classList.add("hidden");
+        return;
+      }
+      const list = (settings.subTypes && settings.subTypes[activeCategory]) || [];
+      if (list.length === 0) {
+        subBar.classList.add("hidden");
+        return;
+      }
+      subBar.classList.remove("hidden");
+      const allSubs = ["All", ...list];
+      subPills.innerHTML = allSubs.map(st => {
+        const active = activeSubType === st;
+        return `
+          <button onclick="selectSubType('${escAttr(st)}')"
+            class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition shrink-0 ${active ? "bg-[#3B0918] text-[#F3E5AB]" : "bg-white text-[#5A0E24] border border-[#D4AF37]/50"}">
+            ${st === "All" ? `All ${activeCategory}` : st}
+          </button>`;
+      }).join("");
+    }
+
+    window.selectCategory = function (catId) {
+      activeCategory = catId;
+      activeSubType = "All";
+      showWishlistOnly = false;
+      renderCategoryPills();
+      renderProducts();
+    };
+
+    window.selectSubType = function (sub) {
+      activeSubType = sub;
+      renderSubCategoryBar();
+      renderProducts();
+    };
+
+    window.resetAllFilters = function () {
+      activeCategory = "All";
+      activeSubType = "All";
+      showWishlistOnly = false;
+      document.getElementById("searchInput").value = "";
+      renderCategoryPills();
+      renderProducts();
+    };
+
+    window.toggleWishlistFilter = function () {
+      showWishlistOnly = !showWishlistOnly;
+      renderCategoryPills();
+      renderProducts();
+    };
+
+    function matchesCategoryAndSub(p) {
+      const price = Number(p.price) || 0;
+      if (activeCategory === "99 Store") {
+        if (price > 99) return false;
+        if (activeSubType === "Under ₹49 Deals") return price <= 49;
+        if (activeSubType === "₹50 – ₹79 Picks") return price >= 50 && price <= 79;
+        if (activeSubType === "₹80 – ₹99 Bestsellers") return price >= 80 && price <= 99;
+        return true;
+      }
+      if (activeCategory !== "All" && p.category !== activeCategory) return false;
+      if (activeSubType !== "All" && (p.subType || "") !== activeSubType) return false;
+      return true;
+    }
+
+    window.openCategoryDrawer = function () {
+      const grid = document.getElementById("categoryGridDrawer");
+      grid.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "All"
+          ? products.length
+          : (c.id === "99 Store"
+              ? products.filter(p => Number(p.price) <= 99).length
+              : products.filter(p => p.category === c.id).length);
+        const active = activeCategory === c.id;
+        return `
+          <button onclick="selectCategory('${c.id}'); closeCategoryDrawer(); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})"
+            class="flex items-center gap-2.5 p-3 rounded-2xl border text-left transition ${active ? "bg-[#6B142F] text-white border-[#6B142F]" : "bg-white text-[#3B0918] border-[#E8D8C8] hover:border-[#6B142F]"}">
+            <span class="w-9 h-9 rounded-xl ${active ? "bg-white/15" : "bg-[#FBF4E9]"} flex items-center justify-center text-base shrink-0">${c.icon}</span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate">${c.name}</p>
+              <p class="text-[10px] ${active ? "text-rose-200" : "text-stone-400"}">${count} items</p>
+            </div>
+          </button>`;
+      }).join("");
+      document.getElementById("categoryDrawerModal").classList.remove("hidden");
+      document.getElementById("categoryDrawerModal").classList.add("flex");
+    };
+
+    window.closeCategoryDrawer = function () {
+      document.getElementById("categoryDrawerModal").classList.add("hidden");
+      document.getElementById("categoryDrawerModal").classList.remove("flex");
+    };
+
+    window.selectCardVariant = function (prodId, type, val) {
+      if (!selectedVariants[prodId]) selectedVariants[prodId] = {};
+      selectedVariants[prodId][type] = val;
+      renderProducts();
+    };
+
+    window.toggleWish = function (id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(w => w !== id);
+      else wishlist.push(id);
+      localStorage.setItem("rhb_wishlist", JSON.stringify(wishlist));
+      updateWishBadge();
+      renderProducts();
+    };
+
+    function updateWishBadge() {
+      const b = document.getElementById("wishCountBadge");
+      if (wishlist.length > 0) {
+        b.textContent = wishlist.length;
+        b.classList.remove("hidden");
+      } else {
+        b.classList.add("hidden");
+      }
+    }
+
+    window.renderProducts = function () {
+      document.getElementById("loadingState").classList.add("hidden");
+      updateWishBadge();
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = products.filter(p => {
+        if (showWishlistOnly && !wishlist.includes(p.id)) return false;
+        if (!matchesCategoryAndSub(p)) return false;
+        if (q) {
+          const hay = `${p.name} ${p.category} ${p.subType || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "low") list.sort((a, b) => Number(a.price) - Number(b.price));
+      if (sort === "high") list.sort((a, b) => Number(b.price) - Number(a.price));
+      if (sort === "discount") {
+        list.sort((a, b) => {
+          const da = a.mrp > a.price ? (a.mrp - a.price) / a.mrp : 0;
+          const db = b.mrp > b.price ? (b.mrp - b.price) / b.mrp : 0;
+          return db - da;
+        });
+      }
+
+      const titleLabel = activeCategory === "99 Store"
+        ? (activeSubType !== "All" ? `₹99 Store • ${activeSubType}` : "₹99 & Under Store")
+        : (activeSubType !== "All" ? activeSubType : (activeCategory === "All" ? "Trending Now" : activeCategory));
+
+      document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : titleLabel;
+      document.getElementById("activeSubHeading").textContent = `Showing ${list.length} authentic item${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      grid.innerHTML = list.map(p => {
+        const outOfStock = Number(p.stock) <= 0;
+        const mrp = Number(p.mrp) || 0;
+        const price = Number(p.price) || 0;
+        const offPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+        const isWished = wishlist.includes(p.id);
+        const isUnder99 = price <= 99;
+
+        const shades = Array.isArray(p.shades) ? p.shades : [];
+        const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+        const chosenShade = (selectedVariants[p.id] && selectedVariants[p.id].shade) || (shades[0] ? shades[0].name : "");
+        const chosenSize = (selectedVariants[p.id] && selectedVariants[p.id].size) || (sizes[0] || "");
+
+        const imgHtml = p.image
+          ? `<img src="${p.image}" alt="${p.name}" class="w-full h-40 sm:h-48 object-cover cursor-pointer" onclick="openProductDetail('${p.id}')" />`
+          : `<div onclick="openProductDetail('${p.id}')" class="w-full h-40 sm:h-48 bg-gradient-to-br from-[#F7E7DC] via-[#FBF3E4] to-[#EED6C4] flex flex-col items-center justify-center p-3 text-center cursor-pointer">
+              <span class="text-2xl mb-1">${(CATEGORIES.find(c => c.id === p.category) || { icon: "✨" }).icon}</span>
+              <span class="text-[11px] font-extrabold text-[#5A0E24] uppercase tracking-wider">${p.subType || p.category}</span>
+            </div>`;
+
+        const shadeHtml = shades.length > 0 ? `
+          <div class="mt-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${shades.map(s => `
+                <button type="button" onclick="selectCardVariant('${p.id}', 'shade', '${escAttr(s.name)}')" title="${s.name}"
+                  style="background:${s.hex}"
+                  class="w-4 h-4 rounded-full border ${chosenShade === s.name ? "ring-2 ring-offset-1 ring-[#6B142F] border-white scale-110" : "border-black/20"} transition"></button>
+              `).join("")}
+            </div>
+            <p class="text-[10px] text-stone-500 mt-0.5 truncate">Shade: <span class="font-semibold text-[#3B0918]">${chosenShade}</span></p>
+          </div>` : "";
+
+        const sizeHtml = sizes.length > 0 ? `
+          <div class="mt-2 flex items-center gap-1 flex-wrap">
+            ${sizes.map(sz => `
+              <button type="button" onclick="selectCardVariant('${p.id}', 'size', '${escAttr(sz)}')"
+                class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${chosenSize === sz ? "bg-[#3B0918] text-[#F3E5AB] border-[#3B0918]" : "bg-stone-50 text-stone-700 border-stone-200"}">
+                ${sz}
+              </button>
+            `).join("")}
+          </div>` : "";
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#E8D8C8] overflow-hidden shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="relative">
+                ${imgHtml}
+                <div class="absolute top-2 left-2 flex flex-col gap-1">
+                  ${offPct > 0 ? `<span class="bg-[#D4AF37] text-[#2A0711] text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">${offPct}% OFF</span>` : ""}
+                  ${isUnder99 ? `<span class="bg-[#3B0918] text-[#F3E5AB] text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">₹99 STORE</span>` : ""}
+                </div>
+                <button type="button" onclick="toggleWish('${p.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-2xs">
+                  <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-3">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518] truncate">${p.subType || p.category}</p>
+                <h3 onclick="openProductDetail('${p.id}')" class="font-bold text-xs sm:text-sm text-[#241016] line-clamp-2 mt-0.5 cursor-pointer hover:text-[#6B142F]">${p.name}</h3>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                  <span class="font-extrabold text-sm sm:text-base text-[#5A0E24]">₹${price}</span>
+                  ${mrp > price ? `<span class="text-[11px] text-stone-400 line-through">₹${mrp}</span>` : ""}
+                </div>
+                ${shadeHtml}
+                ${sizeHtml}
+              </div>
+            </div>
+            <div class="px-3 pb-3">
+              <button ${outOfStock ? "disabled" : ""} onclick="addToCart('${p.id}')"
+                class="w-full py-2 rounded-xl text-xs font-extrabold transition ${outOfStock ? "bg-stone-200 text-stone-400 cursor-not-allowed" : "bg-[#6B142F] hover:bg-[#4F0D22] text-white"}">
+                ${outOfStock ? "Out of Stock" : "Add to Bag"}
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    };
+
+    window.openProductDetail = function (id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("detailCatBadge").textContent = `${p.category}${p.subType ? " • " + p.subType : ""}`;
+      const mrp = Number(p.mrp) || 0;
+      const price = Number(p.price) || 0;
+      const specs = p.specs || {};
+      const shades = Array.isArray(p.shades) ? p.shades : [];
+      const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+
+      document.getElementById("productDetailBody").innerHTML = `
+        <div class="rounded-2xl overflow-hidden bg-[#FCF9F6] border border-[#E8D8C8]">
+          ${p.image
+            ? `<img src="${p.image}" alt="${p.name}" class="w-full max-h-72 object-contain mx-auto" />`
+            : `<div class="h-48 flex flex-col items-center justify-center text-[#5A0E24] font-bold"><span class="text-4xl mb-2">✨</span><span>${p.subType || p.category}</span></div>`}
+        </div>
+        <div>
+          <h3 class="brand-serif text-2xl font-bold text-[#241016]">${p.name}</h3>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="text-2xl font-extrabold text-[#6B142F]">₹${price}</span>
+            ${mrp > price ? `<span class="text-sm text-stone-400 line-through">₹${mrp}</span>` : ""}
+            <span class="text-xs font-bold text-emerald-700 ml-auto">${Number(p.stock) > 0 ? `In Stock (${p.stock})` : "Sold Out"}</span>
+          </div>
+        </div>
+        ${shades.length > 0 ? `
+          <div>
+            <p class="text-xs font-bold text-stone-700 mb-1.5">Available Shades:</p>
+            <div class="flex flex-wrap gap-2">
+              ${shades.map(s => `
+                <button type="button" onclick="selectCardVariant('${p.id}', 'shade', '${escAttr(s.name)}'); openProductDetail('${p.id}')"
+                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${(selectedVariants[p.id]?.shade || shades[0].name) === s.name ? "border-[#6B142F] bg-rose-50 text-[#6B142F]" : "border-stone-200"}">
+                  <span class="w-3 h-3 rounded-full" style="background:${s.hex}"></span>${s.name}
+                </button>
+              `).join("")}
+            </div>
+          </div>` : ""}
+        ${sizes.length > 0 ? `
+          <div>
+            <p class="text-xs font-bold text-stone-700 mb-1.5">Select Size:</p>
+            <div class="flex flex-wrap gap-2">
+              ${sizes.map(sz => `
+                <button type="button" onclick="selectCardVariant('${p.id}', 'size', '${escAttr(sz)}'); openProductDetail('${p.id}')"
+                  class="px-3 py-1 rounded-lg border text-xs font-bold ${(selectedVariants[p.id]?.size || sizes[0]) === sz ? "bg-[#3B0918] text-[#F3E5AB] border-[#3B0918]" : "border-stone-200"}">
+                  ${sz}
+                </button>
+              `).join("")}
+            </div>
+          </div>` : ""}
+        <div class="border border-[#E8D8C8] rounded-2xl overflow-hidden">
+          <div class="bg-[#FBF4E9] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Specifications</div>
+          <table class="w-full text-xs">
+            <tbody class="divide-y divide-[#EFE3D6]">
+              <tr><td class="px-3.5 py-2 text-stone-500 w-1/3">Category</td><td class="px-3.5 py-2 font-semibold">${p.category}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500">Type / Variety</td><td class="px-3.5 py-2 font-semibold">${p.subType || "Standard"}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500">Brand</td><td class="px-3.5 py-2 font-semibold">${specs.brand || "RHB Authentic"}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500">Material / Finish</td><td class="px-3.5 py-2 font-semibold">${specs.material || "Premium Quality"}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500">Net Quantity</td><td class="px-3.5 py-2 font-semibold">${specs.qty || "1 Pack"}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500">Suitable For</td><td class="px-3.5 py-2 font-semibold">${specs.idealFor || "All Occasions"}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); openCart();"
+          class="w-full py-3.5 rounded-2xl bg-[#6B142F] text-white font-extrabold text-sm shadow">
+          ${Number(p.stock) <= 0 ? "Out of Stock" : "Add to Bag & Checkout →"}
+        </button>
+      `;
+      document.getElementById("productDetailModal").classList.remove("hidden");
+      document.getElementById("productDetailModal").classList.add("flex");
+    };
+
+    window.closeProductDetail = function () {
+      document.getElementById("productDetailModal").classList.add("hidden");
+      document.getElementById("productDetailModal").classList.remove("flex");
+    };
+
+    window.addToCart = function (id) {
+      const p = products.find(item => item.id === id);
+      if (!p || Number(p.stock) <= 0) return;
+      const shades = Array.isArray(p.shades) ? p.shades : [];
+      const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+      const shade = (selectedVariants[id] && selectedVariants[id].shade) || (shades[0] ? shades[0].name : "");
+      const size = (selectedVariants[id] && selectedVariants[id].size) || (sizes[0] || "");
+      const variantLabel = [shade, size ? `Size ${size}` : ""].filter(Boolean).join(" • ");
+
+      const existing = cart.find(c => c.id === id && c.variant === variantLabel);
+      if (existing) {
+        if (existing.qty < Number(p.stock)) existing.qty++;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          price: Number(p.price),
+          qty: 1,
+          variant: variantLabel,
+          image: p.image || ""
+        });
+      }
+      saveCartState();
+    };
+
+    function saveCartState() {
+      localStorage.setItem("rhb_cart", JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const { subtotal, minFree, deliveryFee, grandTotal } = getCartTotals();
+
+      document.getElementById("cartCountTop").textContent = count;
+      document.getElementById("cartCountBottom").textContent = count;
+      document.getElementById("cartSubtotal").textContent = `₹${subtotal}`;
+      document.getElementById("cartTotal").textContent = `₹${grandTotal}`;
+
+      const feeEl = document.getElementById("cartDeliveryFee");
+      if (subtotal === 0) {
+        feeEl.textContent = "₹0";
+        feeEl.className = "font-semibold text-stone-500";
+      } else if (deliveryFee === 0) {
+        feeEl.textContent = "FREE ✓";
+        feeEl.className = "font-extrabold text-emerald-700";
+      } else {
+        feeEl.textContent = `₹${deliveryFee}`;
+        feeEl.className = "font-bold text-stone-700";
+      }
+
+      const banner = document.getElementById("freeDeliveryBanner");
+      if (minFree <= 0) {
+        banner.classList.add("hidden");
+      } else {
+        banner.classList.remove("hidden");
+        const pct = Math.min(100, Math.round((subtotal / minFree) * 100));
+        const bar = document.getElementById("freeDeliveryProgress");
+        const txt = document.getElementById("freeDeliveryText");
+        const badge = document.getElementById("freeDeliveryBadge");
+        bar.style.width = `${pct}%`;
+
+        if (subtotal >= minFree) {
+          bar.className = "h-full bg-emerald-600 rounded-full transition-all duration-300";
+          txt.textContent = "🎉 Congratulations! You unlocked FREE Home Delivery!";
+          txt.className = "font-extrabold text-emerald-800";
+          badge.textContent = "FREE Unlocked";
+          badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        } else {
+          const rem = minFree - subtotal;
+          bar.className = "h-full bg-[#6B142F] rounded-full transition-all duration-300";
+          txt.textContent = `Add ₹${rem} more for FREE Home Delivery!`;
+          txt.className = "font-bold text-[#3B0918]";
+          badge.textContent = `₹${minFree} Goal`;
+          badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]";
+        }
+      }
+
+      updateCheckoutQr();
+
+      const box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = `<div class="text-center py-8 text-stone-400 text-xs">Your shopping bag is empty. Add bangles or cosmetics to order!</div>`;
+        return;
+      }
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2.5 bg-[#FCF9F6] p-2.5 rounded-2xl border border-[#E8D8C8]">
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-xs sm:text-sm text-[#241016] truncate">${item.name}</p>
+            ${item.variant ? `<p class="text-[11px] font-semibold text-[#8E6518]">${item.variant}</p>` : ""}
+            <p class="text-xs font-extrabold text-[#6B142F] mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold text-sm">-</button>
+            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold text-sm">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.changeQty = function (idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartState();
+    };
+
+    window.openCart = function () {
+      updateCartUI();
+      document.getElementById("cartModal").classList.remove("hidden");
+      document.getElementById("cartModal").classList.add("flex");
+    };
+
+    window.closeCart = function () {
+      document.getElementById("cartModal").classList.add("hidden");
+      document.getElementById("cartModal").classList.remove("flex");
+    };
+
+    window.setPaymentMethod = function (method) {
+      selectedPaymentMethod = method;
+      const codBtn = document.getElementById("payBtnCod");
+      const upiBtn = document.getElementById("payBtnUpi");
+      const upiBox = document.getElementById("onlineUpiBox");
+      if (method === "Online UPI") {
+        upiBtn.className = "p-2.5 rounded-xl border-2 border-[#6B142F] bg-white text-left transition";
+        codBtn.className = "p-2.5 rounded-xl border border-[#DFCBB7] bg-white/70 text-left transition";
+        upiBox.classList.remove("hidden");
+      } else {
+        codBtn.className = "p-2.5 rounded-xl border-2 border-[#6B142F] bg-white text-left transition";
+        upiBtn.className = "p-2.5 rounded-xl border border-[#DFCBB7] bg-white/70 text-left transition";
+        upiBox.classList.add("hidden");
+      }
+    };
+
+    window.copyUpiId = function () {
+      navigator.clipboard.writeText(settings.upiId || "rhbcosmatic@upi");
+      alert("UPI ID copied: " + (settings.upiId || "rhbcosmatic@upi"));
+    };
+
+    function compressImage(file, maxWidth = 550, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handlePaymentScreenshot = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedPaymentScreenshot = await compressImage(file, 450, 0.65);
+      document.getElementById("screenshotStatus").classList.remove("hidden");
+    };
+
+    window.placeOrder = async function () {
+      if (cart.length === 0) return alert("Please add at least 1 item to your bag.");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      if (!name || phone.length < 10) return alert("Please enter your Full Name and 10-digit Mobile Number.");
+
+      const { subtotal, deliveryFee, grandTotal } = getCartTotals();
+      const orderCode = "RHB-" + Math.floor(1000 + Math.random() * 9000);
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          orderCode,
+          customerName: name,
+          customerPhone: phone,
+          address: address || "Bhagalpur Store Pickup",
+          items: cart,
+          subtotal,
+          deliveryFee,
+          total: grandTotal,
+          paymentMethod: selectedPaymentMethod,
+          paymentScreenshot: uploadedPaymentScreenshot || "",
+          status: "Order Placed",
+          createdAt: serverTimestamp()
+        });
+
+        for (const item of cart) {
+          if (!item.id.startsWith("demo-")) {
+            const prod = products.find(p => p.id === item.id);
+            if (prod) {
+              const newStock = Math.max(0, Number(prod.stock) - item.qty);
+              await updateDoc(doc(db, "products", item.id), { stock: newStock });
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Order save warning:", err);
+      }
+
+      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const deliveryLine = deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`;
+      const msg = [
+        `*New Order — ${settings.shopName}*`,
+        `Order ID: *${orderCode}*`,
+        `Customer: ${name} (${phone})`,
+        `Address: ${address || "Store Pickup"}`,
+        `Payment: *${selectedPaymentMethod}*${uploadedPaymentScreenshot ? " (Screenshot Attached in Admin)" : ""}`,
+        ``,
+        `*Items:*`,
+        itemLines,
+        ``,
+        `Subtotal: ₹${subtotal}`,
+        `Delivery: *${deliveryLine}*`,
+        `*Grand Total: ₹${grandTotal}*`
+      ].join("\n");
+
+      const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+
+      cart = [];
+      uploadedPaymentScreenshot = "";
+      saveCartState();
+      closeCart();
+      window.open(waUrl, "_blank");
+    };
+
+    window.openDirectWhatsApp = function () {
+      const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent("Hello RHB Cosmatic & Bangles! I want to inquire about products.")}`, "_blank");
+    };
+
+    // Customer Order Tracking
+    window.openTrackModal = function () {
+      document.getElementById("trackModal").classList.remove("hidden");
+      document.getElementById("trackModal").classList.add("flex");
+    };
+    window.closeTrackModal = function () {
+      document.getElementById("trackModal").classList.add("hidden");
+      document.getElementById("trackModal").classList.remove("flex");
+    };
+    window.searchCustomerOrders = function () {
+      const phone = document.getElementById("trackPhoneInput").value.trim();
+      const box = document.getElementById("trackResultsBox");
+      if (phone.length < 10) {
+        box.innerHTML = `<p class="text-center text-rose-600 py-4">Please enter a valid 10-digit mobile number.</p>`;
+        return;
+      }
+      const matched = orders.filter(o => (o.customerPhone || "").includes(phone));
+      if (matched.length === 0) {
+        box.innerHTML = `<p class="text-center py-6">No orders found for <b>${phone}</b>.</p>`;
+        return;
+      }
+      box.innerHTML = matched.map(o => `
+        <div class="p-3 rounded-2xl border border-[#E8D8C8] bg-[#FCF9F6] text-stone-800 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-[#5A0E24]">${o.orderCode || "Order"}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D4AF37] text-[#2A0711]">${o.status || "Order Placed"}</span>
+          </div>
+          <p class="text-[11px] text-stone-500">${(o.items || []).map(i => `${i.name} (×${i.qty})`).join(", ")}</p>
+          <p class="font-bold text-xs text-[#3B0918]">Total: ₹${o.total} • ${o.paymentMethod || "WhatsApp"}</p>
+        </div>
+      `).join("");
+    };
+
+    // ================= OWNER ADMIN PANEL =================
+    window.openAdminModal = function () {
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.getElementById("adminModal").classList.add("flex");
+      if (isAdminUnlocked) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        renderAdminBannerEditor();
+      }
+    };
+    window.closeAdminModal = function () {
+      document.getElementById("adminModal").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("flex");
+    };
+    window.verifyAdmin = function () {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === String(settings.adminPin || "1234")) {
+        isAdminUnlocked = true;
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        populateAdminCategoryDropdowns();
+        renderAdminBannerEditor();
+        renderAdminProducts();
+        renderAdminOrders();
+      } else {
+        alert("Incorrect Admin PIN!");
+      }
+    };
+
+    window.switchAdminTab = function (tab) {
+      ["upload", "banners", "catalog", "orders", "settings"].forEach(t => {
+        document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add("hidden");
+        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        btn.className = "px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0";
+      });
+      document.getElementById(`adminTab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove("hidden");
+      document.getElementById(`tabBtn${tab.charAt(0).toUpperCase() + tab.slice(1)}`).className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
+      if (tab === "banners") renderAdminBannerEditor();
+    };
+
+    function populateAdminCategoryDropdowns() {
+      const realCats = CATEGORIES.filter(c => c.id !== "All" && c.id !== "99 Store");
+      const opts = realCats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+      document.getElementById("prodCategory").innerHTML = opts;
+      document.getElementById("manageSubCatSelect").innerHTML = opts;
+      populateAdminSubTypes();
+      renderSubTypesManager();
+    }
+
+    window.populateAdminSubTypes = function () {
+      const cat = document.getElementById("prodCategory").value;
+      const list = (settings.subTypes && settings.subTypes[cat]) || [];
+      document.getElementById("prodSubType").innerHTML = list.length > 0
+        ? list.map(s => `<option value="${s}">${s}</option>`).join("")
+        : `<option value="Standard">Standard</option>`;
+    };
+
+    window.addNewSubTypeFromForm = async function () {
+      const cat = document.getElementById("prodCategory").value;
+      const val = document.getElementById("newSubTypeInput").value.trim();
+      if (!val) return;
+      if (!settings.subTypes[cat]) settings.subTypes[cat] = [];
+      if (!settings.subTypes[cat].includes(val)) settings.subTypes[cat].push(val);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      document.getElementById("newSubTypeInput").value = "";
+      populateAdminSubTypes();
+      document.getElementById("prodSubType").value = val;
+    };
+
+    window.renderSubTypesManager = function () {
+      const cat = document.getElementById("manageSubCatSelect").value;
+      const list = (settings.subTypes && settings.subTypes[cat]) || [];
+      document.getElementById("subTypesBadgeList").innerHTML = list.map(st => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1F070E] border border-[#D4AF37]/30 text-xs text-[#F3E5AB]">
+          ${st}
+          <button type="button" onclick="deleteSubType('${escAttr(cat)}', '${escAttr(st)}')" class="text-rose-400 font-bold">&times;</button>
+        </span>
+      `).join("");
+    };
+
+    window.addSubTypeFromManager = async function () {
+      const cat = document.getElementById("manageSubCatSelect").value;
+      const val = document.getElementById("manageNewSubInput").value.trim();
+      if (!val) return;
+      if (!settings.subTypes[cat]) settings.subTypes[cat] = [];
+      if (!settings.subTypes[cat].includes(val)) settings.subTypes[cat].push(val);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      document.getElementById("manageNewSubInput").value = "";
+      renderSubTypesManager();
+    };
+
+    window.deleteSubType = async function (cat, st) {
+      settings.subTypes[cat] = (settings.subTypes[cat] || []).filter(item => item !== st);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderSubTypesManager();
+    };
+
+    window.handleProductImageUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempProductImage = await compressImage(file, 550, 0.72);
+      document.getElementById("prodImgPreview").src = tempProductImage;
+      document.getElementById("prodImgPreviewBox").classList.remove("hidden");
+    };
+
+    window.clearProductImage = function () {
+      tempProductImage = "";
+      document.getElementById("prodImageFile").value = "";
+      document.getElementById("prodImgPreviewBox").classList.add("hidden");
+    };
+
+    window.addAdminShade = function () {
+      const hex = document.getElementById("shadeColorPicker").value;
+      const name = document.getElementById("shadeNameInput").value.trim();
+      if (!name) return alert("Enter shade name first.");
+      tempAdminShades.push({ name, hex });
+      document.getElementById("shadeNameInput").value = "";
+      renderAdminShades();
+    };
+
+    function renderAdminShades() {
+      document.getElementById("adminShadesList").innerHTML = tempAdminShades.map((s, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2E0A15] border border-[#D4AF37]/30 text-[11px]">
+          <span class="w-3 h-3 rounded-full" style="background:${s.hex}"></span>${s.name}
+          <button type="button" onclick="removeAdminShade(${idx})" class="text-rose-400 font-bold">&times;</button>
+        </span>
+      `).join("");
+    }
+    window.removeAdminShade = function (idx) {
+      tempAdminShades.splice(idx, 1);
+      renderAdminShades();
+    };
+
+    window.saveProduct = async function (e) {
+      e.preventDefault();
+      const editId = document.getElementById("editProdId").value;
+      const sizesRaw = document.getElementById("prodSizesInput").value.trim();
+      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const price = Number(document.getElementById("prodPrice").value);
+
+      const payload = {
+        name: document.getElementById("prodName").value.trim(),
+        category: document.getElementById("prodCategory").value,
+        subType: document.getElementById("prodSubType").value,
+        price,
+        mrp: Number(document.getElementById("prodMrp").value) || 0,
+        stock: Number(document.getElementById("prodStock").value),
+        image: tempProductImage,
+        shades: tempAdminShades,
+        sizes,
+        specs: {
+          brand: document.getElementById("specBrand").value.trim() || "RHB Authentic",
+          material: document.getElementById("specMaterial").value.trim() || "Premium Quality",
+          qty: document.getElementById("specQty").value.trim() || "1 Pack",
+          idealFor: document.getElementById("specIdealFor").value.trim() || "All Occasions"
+        }
+      };
+
+      if (editId && !editId.startsWith("demo-")) {
+        await updateDoc(doc(db, "products", editId), payload);
+      } else {
+        await addDoc(collection(db, "products"), payload);
+      }
+      resetProductForm();
+      alert(price <= 99 ? "Product published & automatically added to ₹99 Store!" : "Product saved & published live!");
+    };
+
+    window.resetProductForm = function () {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("formTitle").textContent = "Add New Product (Flipkart-Style Catalog)";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodMrp").value = "";
+      document.getElementById("prodStock").value = "15";
+      document.getElementById("prodSizesInput").value = "";
+      document.getElementById("specBrand").value = "";
+      document.getElementById("specMaterial").value = "";
+      document.getElementById("specQty").value = "";
+      document.getElementById("specIdealFor").value = "";
+      tempAdminShades = [];
+      renderAdminShades();
+      clearProductImage();
+    };
+
+    window.editProduct = function (id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      switchAdminTab("upload");
+      document.getElementById("editProdId").value = p.id;
+      document.getElementById("formTitle").textContent = "Edit Product";
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCategory").value = p.category;
+      populateAdminSubTypes();
+      if (p.subType) document.getElementById("prodSubType").value = p.subType;
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodMrp").value = p.mrp || "";
+      document.getElementById("prodStock").value = p.stock;
+      document.getElementById("prodSizesInput").value = (p.sizes || []).join(", ");
+      document.getElementById("specBrand").value = p.specs?.brand || "";
+      document.getElementById("specMaterial").value = p.specs?.material || "";
+      document.getElementById("specQty").value = p.specs?.qty || "";
+      document.getElementById("specIdealFor").value = p.specs?.idealFor || "";
+      tempAdminShades = structuredClone(p.shades || []);
+      renderAdminShades();
+      if (p.image) {
+        tempProductImage = p.image;
+        document.getElementById("prodImgPreview").src = p.image;
+        document.getElementById("prodImgPreviewBox").classList.remove("hidden");
+      } else {
+        clearProductImage();
+      }
+    };
+
+    window.deleteProduct = async function (id) {
+      if (id.startsWith("demo-")) return alert("Add your own product to replace demo items.");
+      if (!confirm("Delete this product permanently?")) return;
+      await deleteDoc(doc(db, "products", id));
+    };
+
+    function renderAdminProducts() {
+      document.getElementById("adminProdCount").textContent = products.length;
+      document.getElementById("adminProductList").innerHTML = products.map(p => `
+        <div class="flex items-center justify-between gap-3 bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/20">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${p.image
+              ? `<img src="${p.image}" class="w-11 h-11 rounded-xl object-cover shrink-0" />`
+              : `<div class="w-11 h-11 rounded-xl bg-[#1F070E] flex items-center justify-center text-sm shrink-0">✨</div>`}
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-white truncate">${p.name} ${Number(p.price) <= 99 ? '<span class="text-[9px] bg-[#D4AF37] text-[#2A0711] px-1.5 py-0.5 rounded font-extrabold ml-1">₹99 STORE</span>' : ''}</p>
+              <p class="text-[10px] text-rose-200/70">${p.category} • ₹${p.price} • Stock: ${p.stock}</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[11px] font-bold">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Del</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById("adminOrderList");
+      if (orders.length === 0) {
+        box.innerHTML = `<p class="text-xs text-rose-200/60 py-6 text-center">No customer orders yet.</p>`;
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="bg-[#2E0A15] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-[#F3E5AB]">${o.orderCode || "Order"} — ${o.customerName}</span>
+              <p class="text-[11px] text-rose-200/80">📞 ${o.customerPhone} • 📍 ${o.address || ""}</p>
+            </div>
+            <span class="font-extrabold text-sm text-emerald-400">₹${o.total} (${o.paymentMethod || "WhatsApp"})</span>
+          </div>
+
+          <div class="space-y-1.5 bg-[#1F070E] p-2.5 rounded-xl">
+            ${(o.items || []).map(item => `
+              <div onclick="openProductDetail('${item.id}')" class="flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-white/5 p-1 rounded-lg">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${item.image ? `<img src="${item.image}" class="w-8 h-8 rounded object-cover" />` : `<span class="w-8 h-8 rounded bg-[#2E0A15] flex items-center justify-center">🛍️</span>`}
+                  <div class="truncate">
+                    <p class="font-bold text-white truncate">${item.name} × ${item.qty}</p>
+                    ${item.variant ? `<p class="text-[10px] text-[#F3E5AB]">${item.variant}</p>` : ""}
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold text-[#D4AF37] shrink-0">View →</span>
+              </div>
+            `).join("")}
+          </div>
+
+          ${o.paymentScreenshot ? `
+            <div class="flex items-center gap-2 text-[11px] text-emerald-300">
+              <img src="${o.paymentScreenshot}" class="w-10 h-10 rounded object-cover border border-emerald-400/40" />
+              <span>Customer Payment Screenshot Attached</span>
+            </div>` : ""}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-[#1F070E] border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 text-xs text-white">
+              ${["Order Placed", "Packed", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
+                `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+            <button onclick="sendWhatsAppStatusUpdate('${o.id}')" class="bg-[#25D366] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">
+              Send WhatsApp Update
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.updateOrderStatus = async function (orderId, newStatus) {
+      await updateDoc(doc(db, "orders", orderId), { status: newStatus });
+    };
+
+    window.sendWhatsAppStatusUpdate = function (orderId) {
+      const o = orders.find(item => item.id === orderId);
+      if (!o) return;
+      const phone = "91" + (o.customerPhone || "").replace(/\D/g, "").slice(-10);
+      const text = `Hello ${o.customerName}! Your order *${o.orderCode || ""}* from *${settings.shopName}* is now *${o.status}*. Thank you for shopping with us!`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
+    };
+
+    function updateAdminStats() {
+      const rev = orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById("statRevenue").textContent = `₹${rev}`;
+      document.getElementById("statOrders").textContent = orders.length;
+      document.getElementById("statProducts").textContent = products.length;
+    }
+
+    window.handleQrPhotoUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      settings.qrImage = await compressImage(file, 450, 0.75);
+      document.getElementById("settingsQrPreview").src = settings.qrImage;
+      document.getElementById("settingsQrPreviewBox").classList.remove("hidden");
+    };
+
+    window.removeCustomQr = function () {
+      settings.qrImage = "";
+      document.getElementById("setQrFile").value = "";
+      document.getElementById("settingsQrPreviewBox").classList.add("hidden");
+    };
+
+    window.saveSettings = async function () {
+      settings.shopName = document.getElementById("setShopName").value.trim() || "RHB Cosmatic & Bangles";
+      settings.whatsapp = document.getElementById("setWhatsapp").value.trim() || "919876543210";
+      settings.upiId = document.getElementById("setUpiId").value.trim() || "rhbcosmatic@upi";
+      settings.adminPin = document.getElementById("setAdminPin").value.trim() || "1234";
+      settings.freeDeliveryMin = Number(document.getElementById("setFreeDeliveryMin").value) || 0;
+      settings.deliveryFee = Number(document.getElementById("setDeliveryFee").value) || 0;
+      settings.physicalAddress = document.getElementById("setPhysicalAddress").value.trim() || "Main Market, Bhagalpur, Bihar";
+      settings.shopHours = document.getElementById("setShopHours").value.trim() || "10:00 AM – 9:00 PM (All Days)";
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      applySettingsUI();
+      alert("Shop & Delivery Settings saved to live cloud!");
+    };
+
+    // Instant UI Render before Firebase completes
+    applySettingsUI();
+    renderCategoryPills();
+    renderProducts();
+    updateCartUI();
+    populateAdminCategoryDropdowns();
+    restartHeroAutoTimer();
+
+    // Real-time Firestore Listeners
+    onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        settings = {
+          ...settings,
+          ...data,
+          subTypes: { ...structuredClone(DEFAULT_SUBTYPES), ...(data.subTypes || {}) },
+          banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS)
+        };
+      } else {
+        setDoc(doc(db, "config", "storeSettings"), settings).catch(() => {});
+      }
+      applySettingsUI();
+      renderCategoryPills();
+      populateAdminCategoryDropdowns();
+    }, (err) => console.error("Settings sync:", err));
+
+    onSnapshot(collection(db, "products"), (snapshot) => {
+      const liveItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      products = liveItems.length > 0 ? liveItems : SAMPLE_PRODUCTS;
+      renderProducts();
+      renderAdminProducts();
+      renderHeroCarousel();
+      updateAdminStats();
+    }, (err) => {
+      console.error("Products sync:", err);
+      renderProducts();
+    });
+
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snapshot) => {
+      orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminOrders();
+      updateAdminStats();
+    }, (err) => console.error("Orders sync:", err));
+  </script>
+</body>
+</html>
