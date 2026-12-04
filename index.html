@@ -231,7 +231,7 @@
   </div>
 
   <!-- Flipkart-Style Product Details & Specifications Modal -->
-  <div id="productDetailModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="productDetailModal" class="fixed inset-0 z-[60] bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
       <div class="p-3.5 border-b border-stone-200 flex items-center justify-between">
         <span id="detailCatBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#6B142F] bg-rose-50 px-3 py-1 rounded-full">Category</span>
@@ -831,8 +831,8 @@
       banners: structuredClone(DEFAULT_BANNERS)
     };
 
-        function escAttr(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
-      return String(str || "").replace(/'/g, "\'");
+    function escAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     // ================= 5-SLIDE HERO CAROUSEL & ACTION HANDLER =================
@@ -1945,7 +1945,7 @@
         box.innerHTML = `<p class="text-xs text-rose-200/60 py-6 text-center">No customer orders yet.</p>`;
         return;
       }
-      box.innerHTML = orders.map(o => `
+      box.innerHTML = orders.map((o, oIdx) => `
         <div class="bg-[#2E0A15] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
@@ -1956,8 +1956,8 @@
           </div>
 
           <div class="space-y-1.5 bg-[#1F070E] p-2.5 rounded-xl">
-            ${(o.items || []).map(item => `
-              <div onclick="openOrderItemDetails('${escAttr(o.id)}', '${escAttr(item.id || "")}', '${escAttr(item.name || "")}')" class="flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-white/5 p-1.5 rounded-lg">
+            ${(o.items || []).map((item, iIdx) => `
+              <div data-order-idx="${oIdx}" data-item-idx="${iIdx}" class="order-item-view-btn flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-white/10 active:bg-white/15 p-1.5 rounded-lg">
                 <div class="flex items-center gap-2 min-w-0">
                   ${item.image ? `<img src="${item.image}" class="w-8 h-8 rounded object-cover" />` : `<span class="w-8 h-8 rounded bg-[#2E0A15] flex items-center justify-center">🛍️</span>`}
                   <div class="truncate">
@@ -1990,6 +1990,17 @@
       `).join("");
     }
 
+      box.querySelectorAll(".order-item-view-btn").forEach(el => {
+        el.addEventListener("click", () => {
+          const oIdx = Number(el.getAttribute("data-order-idx"));
+          const iIdx = Number(el.getAttribute("data-item-idx"));
+          const ord = orders[oIdx];
+          const itm = ord && Array.isArray(ord.items) ? ord.items[iIdx] : null;
+          if (ord && itm) {
+            window.openOrderItemDetails(ord.id, itm.id || "", itm.name || "");
+          }
+        });
+      });
     window.updateOrderStatus = async function (orderId, newStatus) {
       await updateDoc(doc(db, "orders", orderId), { status: newStatus });
     };
