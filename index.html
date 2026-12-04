@@ -831,7 +831,7 @@
       banners: structuredClone(DEFAULT_BANNERS)
     };
 
-    function escAttr(str) {
+        function escAttr(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
       return String(str || "").replace(/'/g, "\'");
     }
 
