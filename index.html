@@ -55,12 +55,19 @@
   <!-- Luxury Centered Header -->
   <header class="sticky top-0 z-40 bg-[#FCF9F6]/95 backdrop-blur-md border-b border-[#E8D8C8] shadow-xs">
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
-      <div class="text-center">
-        <div class="inline-flex flex-col items-center">
-          <span class="brand-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#5A0E24] leading-none">RHB</span>
-          <span id="storeNameDisplay" class="brand-serif text-lg sm:text-xl font-bold text-[#8E6518] leading-tight">Cosmatic &amp; Bangles</span>
-          <span id="storeTaglineDisplay" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-stone-500 mt-0.5">BHAGALPUR • BRIDAL &amp; BEAUTY STORE</span>
+      <div class="relative flex items-center justify-center">
+        <div class="text-center">
+          <div class="inline-flex flex-col items-center">
+            <span class="brand-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#5A0E24] leading-none">RHB</span>
+            <span id="storeNameDisplay" class="brand-serif text-lg sm:text-xl font-bold text-[#8E6518] leading-tight">Cosmatic &amp; Bangles</span>
+            <span id="storeTaglineDisplay" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-stone-500 mt-0.5">BHAGALPUR • BRIDAL &amp; BEAUTY STORE</span>
+          </div>
         </div>
+        <button type="button" onclick="shareStoreLink()" id="topRightShareBtn" title="Share Store Link"
+          class="absolute right-0 top-0.5 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[#DFCBB7] hover:border-[#6B142F] text-[#5A0E24] text-[11px] font-extrabold shadow-2xs transition">
+          <svg class="w-3.5 h-3.5 text-[#6B142F]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          <span>Share</span>
+        </button>
       </div>
 
       <!-- Search + Action Row -->
@@ -118,19 +125,67 @@
     </div>
   </section>
 
+  <!-- Shop by Brand Horizontal Section (With Brand Photo) -->
+  <section id="brandShowcaseSection" class="max-w-6xl mx-auto w-full px-3.5 pt-4">
+    <div class="flex items-center justify-between mb-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">🏷️ Shop by Brand</span>
+        <span id="activeBrandChip" class="hidden text-[10px] font-bold bg-[#6B142F] text-white px-2.5 py-0.5 rounded-full"></span>
+      </div>
+      <button id="clearBrandBtn" onclick="selectBrand('All')" class="hidden text-[11px] font-bold text-[#6B142F] underline">All Brands</button>
+    </div>
+    <div id="brandStripBar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+  </section>
+
   <!-- Main Catalog -->
-  <main id="catalogSection" class="max-w-6xl mx-auto w-full px-3.5 pt-5 flex-1">
-    <div class="flex items-center justify-between mb-3">
-      <div>
-        <h2 id="activeHeading" class="brand-serif text-2xl sm:text-3xl font-bold text-[#3B0918]">Trending Now</h2>
+  <main id="catalogSection" class="max-w-6xl mx-auto w-full px-3.5 pt-4 flex-1">
+    <div class="flex items-center justify-between gap-2 mb-2.5">
+      <div class="min-w-0">
+        <h2 id="activeHeading" class="brand-serif text-2xl sm:text-3xl font-bold text-[#3B0918] truncate">Trending Now</h2>
         <p id="activeSubHeading" class="text-xs text-stone-500">Showing authentic items</p>
       </div>
-      <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-[#DFCBB7] rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#3B0918] focus:outline-none">
-        <option value="featured">Sort: Featured</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-        <option value="discount">Biggest Discount</option>
-      </select>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openFilterDrawer()"
+          class="relative flex items-center gap-1.5 bg-white border border-[#DFCBB7] hover:border-[#6B142F] rounded-full px-3 py-1.5 text-xs font-extrabold text-[#3B0918] shadow-2xs transition">
+          <svg class="w-3.5 h-3.5 text-[#6B142F]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12m-9 6h6"/></svg>
+          <span>Filters</span>
+          <span id="activeFilterCountBadge" class="hidden w-4 h-4 rounded-full bg-[#6B142F] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-[#DFCBB7] rounded-full px-3 py-1.5 text-xs font-semibold text-[#3B0918] focus:outline-none">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Flipkart-Style Quick Filter Bar (Works Inside Any Brand or Category) -->
+    <div id="quickFilterStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+      <button type="button" onclick="openFilterDrawer('brand')" id="qfBrandBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        Brand ▾
+      </button>
+      <button type="button" onclick="openFilterDrawer('category')" id="qfCatBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        Category ▾
+      </button>
+      <button type="button" onclick="openFilterDrawer('price')" id="qfPriceBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        Price ▾
+      </button>
+      <button type="button" onclick="toggleQuickFilter('inStock')" id="qfStockBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        In Stock Only
+      </button>
+      <button type="button" onclick="toggleQuickFilter('discount30')" id="qfDiscountBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        30%+ Off
+      </button>
+      <button type="button" onclick="resetAllFilters()" id="qfClearAllBtn"
+        class="hidden px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-[#6B142F] whitespace-nowrap shrink-0">
+        Clear All ×
+      </button>
     </div>
 
     <div id="loadingState" class="text-center py-14 text-stone-500 text-sm">Loading live RHB store catalog...</div>
@@ -174,6 +229,42 @@
       </button>
     </div>
   </nav>
+
+  <!-- Flipkart-Style Product-Driven Multi-Filter Drawer Modal -->
+  <div id="filterDrawerModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl h-[82vh] sm:h-[76vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-3.5 border-b border-[#E8D8C8] flex items-center justify-between bg-[#FCF9F6]">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#3B0918]">Filters</h3>
+          <p id="filterDrawerSubTitle" class="text-[11px] text-stone-500">Showing filters available for your current products</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="resetDrawerFilters()" class="text-xs font-extrabold text-[#6B142F] underline">Clear Filters</button>
+          <button type="button" onclick="closeFilterDrawer()" class="w-8 h-8 rounded-full bg-stone-200/80 text-stone-700 font-bold text-lg">&times;</button>
+        </div>
+      </div>
+
+      <!-- Two-Column Flipkart Filter Body (Dynamic Facets Based on Live Products) -->
+      <div class="flex flex-1 min-h-0">
+        <!-- Left Facet Tabs (Generated dynamically from available products) -->
+        <div id="filterFacetTabs" class="w-36 sm:w-44 bg-[#FBF4E9] border-r border-[#E8D8C8] overflow-y-auto divide-y divide-[#EFE3D6] text-xs"></div>
+
+        <!-- Right Facet Options Panel -->
+        <div id="filterFacetOptions" class="flex-1 p-4 overflow-y-auto space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Bottom Apply Bar -->
+      <div class="p-3.5 border-t border-[#E8D8C8] bg-white flex items-center justify-between gap-3">
+        <div>
+          <p id="filterLiveMatchCount" class="text-sm font-extrabold text-[#3B0918]">0 products</p>
+          <p class="text-[10px] text-stone-500">found matching your filters</p>
+        </div>
+        <button type="button" onclick="closeFilterDrawer()" class="px-7 py-3 rounded-2xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">
+          Apply Filters →
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Shop Details & Contact Modal -->
   <div id="shopDetailsModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
@@ -233,9 +324,16 @@
   <!-- Flipkart-Style Product Details & Specifications Modal -->
   <div id="productDetailModal" class="fixed inset-0 z-[60] bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
-      <div class="p-3.5 border-b border-stone-200 flex items-center justify-between">
-        <span id="detailCatBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#6B142F] bg-rose-50 px-3 py-1 rounded-full">Category</span>
-        <button onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+      <div class="p-3.5 border-b border-stone-200 flex items-center justify-between gap-2">
+        <span id="detailCatBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#6B142F] bg-rose-50 px-3 py-1 rounded-full truncate">Category</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="detailModalShareBtn" onclick=""
+            class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBF4E9] hover:bg-amber-100 border border-[#D4AF37]/50 text-[#5A0E24] text-[11px] font-extrabold transition">
+            <svg class="w-3.5 h-3.5 text-[#6B142F]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span>Share</span>
+          </button>
+          <button onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+        </div>
       </div>
       <div id="productDetailBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
     </div>
@@ -379,25 +477,49 @@
 
       <!-- Admin Main Dashboard -->
       <div id="adminDashboard" class="hidden flex-1 overflow-y-auto p-4 space-y-5">
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
-            <p class="text-[10px] uppercase text-rose-200/70">Total Revenue</p>
-            <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">₹0</p>
+        <!-- Quick Stats + Order Status Summary Boxes -->
+        <div class="space-y-2">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
+              <p class="text-[10px] uppercase text-rose-200/70">Total Revenue</p>
+              <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">₹0</p>
+            </div>
+            <button type="button" onclick="openOrdersWithFilter('All')"
+              class="text-left bg-[#2E0A15] hover:bg-[#3A0D1B] p-3 rounded-2xl border border-[#D4AF37]/35 transition">
+              <p class="text-[10px] uppercase text-rose-200/70">Total Orders ↗</p>
+              <p id="statOrders" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</p>
+            </button>
+            <button type="button" onclick="switchAdminTab('catalog')"
+              class="text-left bg-[#2E0A15] hover:bg-[#3A0D1B] p-3 rounded-2xl border border-[#D4AF37]/25 transition">
+              <p class="text-[10px] uppercase text-rose-200/70">Live Items ↗</p>
+              <p id="statProducts" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
+            </button>
           </div>
-          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
-            <p class="text-[10px] uppercase text-rose-200/70">Total Orders</p>
-            <p id="statOrders" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</p>
-          </div>
-          <div class="bg-[#2E0A15] p-3 rounded-2xl border border-[#D4AF37]/25">
-            <p class="text-[10px] uppercase text-rose-200/70">Live Items</p>
-            <p id="statProducts" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
+
+          <!-- Order Status Breakdown Strip (New / Packed & Out / Delivered / Cancelled) -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="openOrdersWithFilter('Pending')"
+              class="text-left bg-[#2E0A15]/90 hover:bg-[#3A0D1B] px-3 py-2 rounded-xl border border-amber-400/30 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-amber-200">⏳ New / Pending</span>
+              <span id="statOrdersPending" class="text-xs font-extrabold text-amber-300">0</span>
+            </button>
+            <button type="button" onclick="openOrdersWithFilter('Delivered')"
+              class="text-left bg-[#2E0A15]/90 hover:bg-[#3A0D1B] px-3 py-2 rounded-xl border border-emerald-400/30 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-emerald-200">✅ Delivered</span>
+              <span id="statOrdersDelivered" class="text-xs font-extrabold text-emerald-300">0</span>
+            </button>
+            <button type="button" onclick="openOrdersWithFilter('Cancelled')"
+              class="text-left bg-[#2E0A15]/90 hover:bg-[#3A0D1B] px-3 py-2 rounded-xl border border-rose-400/30 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-rose-200">❌ Cancelled</span>
+              <span id="statOrdersCancelled" class="text-xs font-extrabold text-rose-300">0</span>
+            </button>
           </div>
         </div>
 
         <!-- Admin Navigation Tabs (Including Home Banners Editor) -->
         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           <button onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
+          <button onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">🏷️ Brands &amp; Logos</button>
           <button onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎨 Home Banners (5 Pages)</button>
           <button onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
           <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
@@ -424,7 +546,7 @@
               </div>
               <div>
                 <label class="text-[11px] font-semibold text-rose-200/80">Sub-Category / Type *</label>
-                <select id="prodSubType" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
+                <select id="prodSubType" onchange="renderDynamicProductFields()" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
               </div>
               <div>
                 <label class="text-[11px] font-semibold text-rose-200/80">Add New Sub-Type to this Category</label>
@@ -462,30 +584,70 @@
               <button type="button" onclick="clearProductImage()" class="text-xs text-rose-400 underline">Remove</button>
             </div>
 
-            <!-- Shades & Sizes Variants -->
-            <div class="bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2.5">
-              <p class="text-xs font-bold text-[#F3E5AB]">Shades / Color Swatches &amp; Bangle Sizes</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <input id="shadeColorPicker" type="color" value="#B91C1C" class="w-8 h-8 rounded cursor-pointer bg-transparent" />
-                <input id="shadeNameInput" type="text" placeholder="Shade Name (e.g. Ruby Red)" class="flex-1 min-w-[140px] bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <button type="button" onclick="addAdminShade()" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-bold">+ Add Shade</button>
+            <!-- Smart Category-Driven Variants Box (Automatically shows Sizes for Bangles, Shades for Makeup, etc.) -->
+            <div id="dynamicVariantSection" class="bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p id="dynamicVariantTitle" class="text-xs font-bold text-[#F3E5AB]">Variants (Sizes &amp; Shades)</p>
+                <span id="dynamicVariantHint" class="text-[10px] text-rose-200/70">Auto-adapted for selected category</span>
               </div>
-              <div id="adminShadesList" class="flex flex-wrap gap-1.5"></div>
 
-              <div class="pt-1">
-                <label class="text-[11px] text-rose-200/80">Sizes (Comma separated, e.g. 2.2, 2.4, 2.6, 2.8)</label>
-                <input id="prodSizesInput" type="text" placeholder="2.2, 2.4, 2.6, 2.8" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-3 py-1.5 text-xs text-white" />
+              <!-- Bangle / Chooda Sizes Block -->
+              <div id="adminSizeVariantBox" class="space-y-1.5">
+                <label id="prodSizesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Bangle / Chooda Sizes (Tap quick sizes or type comma separated)</label>
+                <div class="flex flex-wrap gap-1.5 pb-1">
+                  <button type="button" onclick="toggleQuickSizeChip('2.2')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.2</button>
+                  <button type="button" onclick="toggleQuickSizeChip('2.4')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.4</button>
+                  <button type="button" onclick="toggleQuickSizeChip('2.6')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.6</button>
+                  <button type="button" onclick="toggleQuickSizeChip('2.8')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.8</button>
+                  <button type="button" onclick="toggleQuickSizeChip('2.10')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.10</button>
+                  <button type="button" onclick="toggleQuickSizeChip('Free Size')" class="px-2.5 py-1 rounded-lg bg-[#2E0A15] hover:bg-[#3F101E] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ Free Size</button>
+                </div>
+                <input id="prodSizesInput" type="text" placeholder="2.2, 2.4, 2.6, 2.8" class="w-full bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-3 py-1.5 text-xs text-white" />
+              </div>
+
+              <!-- Makeup / Bangle Shades Block -->
+              <div id="adminShadeVariantBox" class="space-y-1.5">
+                <label id="prodShadesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Color / Shade Swatches (e.g. Ruby Red, Nude Pink, Maroon)</label>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <input id="shadeColorPicker" type="color" value="#B91C1C" class="w-8 h-8 rounded cursor-pointer bg-transparent" />
+                  <input id="shadeNameInput" type="text" placeholder="Shade Name (e.g. Ruby Red)" class="flex-1 min-w-[140px] bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                  <button type="button" onclick="addAdminShade()" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-bold">+ Add Shade</button>
+                </div>
+                <div id="adminShadesList" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
-            <!-- Flipkart-Style Specifications -->
-            <div class="bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
-              <p class="text-xs font-bold text-[#F3E5AB]">Product Specifications (Flipkart Style)</p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <input id="specBrand" type="text" placeholder="Brand (e.g. RHB Bridal)" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <input id="specMaterial" type="text" placeholder="Material / Finish" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <input id="specQty" type="text" placeholder="Net Qty / Set of" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <input id="specIdealFor" type="text" placeholder="Ideal For / Skin Type" class="bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+            <!-- Flipkart-Style Dynamic Product Specifications (Auto-Changes by Category & Type!) -->
+            <div class="bg-[#1F070E] p-3.5 rounded-xl border border-[#D4AF37]/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <p id="dynamicSpecHeader" class="text-xs font-bold text-[#F3E5AB]">Flipkart-Style Product Details &amp; Specifications</p>
+                <span id="dynamicSpecBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E0A15] text-[#D4AF37] border border-[#D4AF37]/30">Category Fields</span>
+              </div>
+
+              <!-- Brand Selector Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-semibold text-rose-200/75">Select Brand *</label>
+                  <select id="specBrandSelect" onchange="syncBrandInputFromSelect()" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white"></select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold text-rose-200/75">Or Type Brand Name</label>
+                  <input id="specBrand" type="text" placeholder="e.g. Lakmé, RHB Bridal" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                </div>
+              </div>
+
+              <!-- Dynamic Category-Specific Specification Inputs -->
+              <div id="dynamicCategorySpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+              <!-- Custom Extra Specification Row (Add any custom key-value like Flipkart) -->
+              <div class="pt-1 border-t border-[#D4AF37]/15 space-y-1.5">
+                <p class="text-[10px] font-bold text-rose-200/75">+ Add Custom Specification (Optional, e.g. Shelf Life, Box Contents)</p>
+                <div class="flex gap-1.5">
+                  <input id="customSpecKeyInput" type="text" placeholder="Detail Name (e.g. Shelf Life)" class="w-2/5 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                  <input id="customSpecValInput" type="text" placeholder="Value (e.g. 24 Months)" class="flex-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                  <button type="button" onclick="addCustomSpecPair()" class="px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#2A0711] text-xs font-extrabold shrink-0">+ Add</button>
+                </div>
+                <div id="customSpecsList" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
@@ -493,6 +655,49 @@
               Save &amp; Publish to Live Store
             </button>
           </form>
+        </div>
+
+        <!-- TAB BRANDS: Add / Edit / Delete Brands with Brand Pic -->
+        <div id="adminTabBrands" class="hidden space-y-4">
+          <div class="bg-[#2E0A15] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Manage Brands &amp; Brand Photos</h4>
+                <p class="text-[11px] text-rose-200/70">Add cosmetic &amp; bangle brands with logo/photo — customers can tap any brand on Home page</p>
+              </div>
+              <button type="button" onclick="resetDefaultBrands()" class="text-xs text-rose-300 underline">Reset Default Brands</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1F070E] p-3.5 rounded-2xl border border-[#D4AF37]/25">
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Brand Name *</label>
+                <input id="newBrandNameInput" type="text" placeholder="e.g. Lakme, Maybelline, Swiss Beauty, RHB Bridal" class="w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-rose-200/80">Upload Brand Logo / Pic *</label>
+                <input id="newBrandPicFile" type="file" accept="image/*" onchange="handleBrandPicUpload(event)"
+                  class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              </div>
+              <div id="brandPicPreviewBox" class="hidden sm:col-span-2 flex items-center gap-3 bg-[#2E0A15] p-2.5 rounded-xl border border-[#D4AF37]/25">
+                <img id="brandPicPreview" src="" alt="Brand Pic" class="w-12 h-12 rounded-full object-cover border border-[#D4AF37]" />
+                <div class="flex-1 text-xs">
+                  <p class="font-bold text-[#F3E5AB]">Brand Photo Ready</p>
+                  <p class="text-[10px] text-rose-200/70">Will show in circular luxury frame on Home &amp; Product cards</p>
+                </div>
+                <button type="button" onclick="clearBrandPicUpload()" class="text-xs text-rose-400 underline">Remove</button>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="button" onclick="addNewBrand()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+                  + Save Brand to Store
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-bold text-[#F3E5AB]">Active Store Brands (<span id="adminBrandCount">0</span>)</p>
+              <div id="adminBrandsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB NEW: Visual Home Banners Editor (Same-to-Same Live Preview & Edit for all 5 Slides) -->
@@ -585,10 +790,14 @@
 
         <!-- TAB 3: Customer Orders -->
         <div id="adminTabOrders" class="hidden space-y-3">
-          <div class="flex justify-between items-center">
-            <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Recent Customer Orders</h4>
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Customer Orders by Status</h4>
             <span class="text-[11px] text-rose-200/70">Tap any ordered item to view catalog photo</span>
           </div>
+
+          <!-- Order Status Section Pills -->
+          <div id="adminOrderStatusTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
           <div id="adminOrderList" class="space-y-3"></div>
         </div>
 
@@ -758,6 +967,17 @@
       }
     ];
 
+    const DEFAULT_BRANDS = [
+      { name: "RHB Bridal", logo: "", icon: "👑" },
+      { name: "Lakmé", logo: "", icon: "💄" },
+      { name: "Maybelline", logo: "", icon: "✨" },
+      { name: "Swiss Beauty", logo: "", icon: "🌸" },
+      { name: "Mamaearth", logo: "", icon: "🌿" },
+      { name: "SUGAR", logo: "", icon: "💋" },
+      { name: "FACES CANADA", logo: "", icon: "💎" },
+      { name: "Blue Heaven", logo: "", icon: "🦋" }
+    ];
+
     const SAMPLE_PRODUCTS = [
       {
         id: "demo-1",
@@ -802,16 +1022,204 @@
 
     let products = [...SAMPLE_PRODUCTS];
     let orders = [];
+    let adminOrderStatusFilter = "All";
     let cart = JSON.parse(localStorage.getItem("rhb_cart") || "[]");
     let wishlist = JSON.parse(localStorage.getItem("rhb_wishlist") || "[]");
     let selectedVariants = {};
     let activeCategory = "All";
     let activeSubType = "All";
+    let activeBrand = "All";
+    let filterPriceRange = "all"; // all | under99 | 100to299 | 300to599 | 600plus
+    let filterSize = "All";
+    let filterShade = "All";
+    let filterMinDiscount = 0; // 0 | 10 | 20 | 30 | 50
+    let filterInStockOnly = false;
+    let activeFilterFacet = "brand";
+    let tempBrandImage = "";
     let showWishlistOnly = false;
     let selectedPaymentMethod = "WhatsApp / COD";
     let uploadedPaymentScreenshot = "";
     let tempProductImage = "";
     let tempAdminShades = [];
+    let tempCustomSpecs = [];
+
+    // Flipkart-style category-driven specification templates
+    const CATEGORY_SPEC_SCHEMAS = {
+      "Bangles & Chooda": {
+        showSizes: true,
+        sizeLabel: "Bangle / Chooda Sizes (Tap quick sizes or type comma separated)",
+        showShades: true,
+        shadeLabel: "Bangle / Chooda Color Variants (e.g. Royal Maroon, Bridal Red, Rani Pink)",
+        fields: [
+          { key: "material", label: "Base Material *", placeholder: "e.g. Seep, Lakh, Brass, Glass, Velvet" },
+          { key: "stoneWork", label: "Stone / Work Type", placeholder: "e.g. Kundan, AD Diamond, Pearl, Meenakari" },
+          { key: "qty", label: "Set / Pack Quantity *", placeholder: "e.g. Set of 24 Bangles / 1 Pair Kada" },
+          { key: "plating", label: "Plating / Finish", placeholder: "e.g. Gold Plated, Matte Velvet, Glossy" },
+          { key: "occasion", label: "Occasion / Ideal For", placeholder: "e.g. Bridal, Wedding, Karwa Chauth, Daily" },
+          { key: "closure", label: "Type / Closure", placeholder: "e.g. Slip-On Bangle / Screw Openable Kada" }
+        ]
+      },
+      "Bridal Special": {
+        showSizes: true,
+        sizeLabel: "Bridal Set / Chooda Sizes (Leave blank if Free Size)",
+        showShades: true,
+        shadeLabel: "Bridal Color Options (e.g. Dulhan Red, Deep Maroon, Peach Gold)",
+        fields: [
+          { key: "material", label: "Craft & Material *", placeholder: "e.g. Rajwadi Kundan, Seep, Velvet & Alloy" },
+          { key: "qty", label: "Combo / Set Contents *", placeholder: "e.g. Chooda + Kaleere + Nath + Tikka" },
+          { key: "plating", label: "Polish / Finish", placeholder: "e.g. Antique Gold Polish / Rose Gold" },
+          { key: "occasion", label: "Ideal For", placeholder: "e.g. Bridal Wedding, Engagement, Reception" }
+        ]
+      },
+      "Lipsticks & Gloss": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Lipstick / Gloss Shades (Add color swatches with shade names)",
+        fields: [
+          { key: "finish", label: "Lip Finish *", placeholder: "e.g. Super Matte, Creamy Satin, High Gloss" },
+          { key: "stayPower", label: "Stay / Waterproof", placeholder: "e.g. 12-Hr Smudge-Proof & Waterproof" },
+          { key: "qty", label: "Net Weight / Volume *", placeholder: "e.g. 4.2 ml / 3.8 g" },
+          { key: "skinTone", label: "Suitable Skin Tone", placeholder: "e.g. All Indian Skin Tones (Fair to Dusky)" },
+          { key: "ingredients", label: "Key Ingredients", placeholder: "e.g. Vitamin E, Shea Butter, Jojoba Oil" },
+          { key: "shelfLife", label: "Shelf Life", placeholder: "e.g. 24 Months" }
+        ]
+      },
+      "Face & Foundation": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Foundation / Compact Shades (e.g. Ivory, Warm Beige, Natural Honey)",
+        fields: [
+          { key: "skinType", label: "Suitable Skin Type *", placeholder: "e.g. Oily, Dry, Combination, All Skin Types" },
+          { key: "coverage", label: "Coverage & Finish *", placeholder: "e.g. Full Coverage Matte / Dewy Natural" },
+          { key: "spf", label: "SPF Protection", placeholder: "e.g. SPF 25 PA++ / No SPF" },
+          { key: "qty", label: "Net Quantity *", placeholder: "e.g. 30 ml / 9 g Compact" },
+          { key: "stayPower", label: "Oil Control / Stay", placeholder: "e.g. 16-Hr Oil Control, Sweat-Resistant" },
+          { key: "shelfLife", label: "Shelf Life", placeholder: "e.g. 24 Months" }
+        ]
+      },
+      "Eye Makeup": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Eye Shades (e.g. Jet Black, Espresso Brown, Emerald Green)",
+        fields: [
+          { key: "waterproof", label: "Waterproof / Smudge-Proof *", placeholder: "e.g. 24-Hr Waterproof & Smudge-Proof" },
+          { key: "tipType", label: "Applicator / Tip Type", placeholder: "e.g. Felt Tip Pen, Twist-Up Pencil, Brush" },
+          { key: "finish", label: "Finish", placeholder: "e.g. Intense Matte Black / Shimmer" },
+          { key: "qty", label: "Net Weight / Volume *", placeholder: "e.g. 0.35 g Kajal / 3.5 ml Liner" },
+          { key: "safeFor", label: "Eye Safety", placeholder: "e.g. Ophthalmologist Tested, Contact Lens Safe" }
+        ]
+      },
+      "Skin Care": {
+        showSizes: false,
+        showShades: false,
+        fields: [
+          { key: "skinType", label: "Suitable Skin Type *", placeholder: "e.g. All Skin Types, Oily & Acne-Prone, Dry" },
+          { key: "concern", label: "Target Skin Concern *", placeholder: "e.g. Tan Removal, Glowing Skin, Dark Spots" },
+          { key: "ingredients", label: "Active Key Ingredients *", placeholder: "e.g. Vitamin C, Niacinamide, Aloe Vera, Haldi" },
+          { key: "qty", label: "Net Volume / Weight *", placeholder: "e.g. 100 ml / 50 g / Pack of 3 Sheets" },
+          { key: "spf", label: "SPF / Formulation", placeholder: "e.g. Paraben & Sulphate Free / SPF 50" },
+          { key: "shelfLife", label: "Shelf Life", placeholder: "e.g. 24 Months" }
+        ]
+      },
+      "Hair Care": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Color Variants (Optional — e.g. Natural Black, Dark Brown, Red Gajra)",
+        fields: [
+          { key: "hairType", label: "Suitable Hair Type *", placeholder: "e.g. Frizzy, Dry, Chemically Treated, All Hair" },
+          { key: "concern", label: "Key Benefit *", placeholder: "e.g. Hair Fall Control, Smooth Shine, Bridal Styling" },
+          { key: "ingredients", label: "Key Ingredients / Material", placeholder: "e.g. Argan Oil, Onion & Biotin / Artificial Flowers" },
+          { key: "qty", label: "Net Quantity *", placeholder: "e.g. 100 ml / 200 ml / Set of 2 Gajra" }
+        ]
+      },
+      "Artificial Jewellery": {
+        showSizes: true,
+        sizeLabel: "Chain / Ring / Payal Sizes (Optional — e.g. 18 inch, Adjustable, 10.5 inch)",
+        showShades: true,
+        shadeLabel: "Stone / Polish Color Options (e.g. Ruby Gold, Emerald Green, White AD)",
+        fields: [
+          { key: "material", label: "Base Metal *", placeholder: "e.g. Brass, Copper Alloy, German Silver" },
+          { key: "plating", label: "Plating / Polish *", placeholder: "e.g. 22K Gold Plated, Rose Gold, Oxidised Silver" },
+          { key: "stoneWork", label: "Stone / Gem Type", placeholder: "e.g. American Diamond (AD), Kundan, Pearl" },
+          { key: "qty", label: "Package Contents *", placeholder: "e.g. 1 Necklace + 1 Pair Earrings + Mangalsutra" },
+          { key: "occasion", label: "Occasion", placeholder: "e.g. Wedding, Festive, Party, Daily Wear" }
+        ]
+      },
+      "Earrings & Jhumka": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Earring Color Options (e.g. Antique Gold, Rose Gold, Oxidised, Maroon)",
+        fields: [
+          { key: "material", label: "Base Material *", placeholder: "e.g. Alloy, Brass, Oxidised Metal" },
+          { key: "plating", label: "Plating / Finish", placeholder: "e.g. Gold Plated, Rose Gold, Silver Oxidised" },
+          { key: "closure", label: "Closure / Back Type *", placeholder: "e.g. Push Back, Fish Hook, Screw Back" },
+          { key: "weight", label: "Weight Feel", placeholder: "e.g. Ultra Lightweight (Daily & Party Comfort)" },
+          { key: "qty", label: "Net Quantity *", placeholder: "e.g. 1 Pair of Earrings" }
+        ]
+      },
+      "Nails & Mehndi": {
+        showSizes: false,
+        showShades: true,
+        shadeLabel: "Nail Polish / Mehndi Shades (Add color swatches for customers)",
+        fields: [
+          { key: "finish", label: "Finish / Stain Type *", placeholder: "e.g. High-Gloss Gel, Matte, Dark Bridal Stain" },
+          { key: "dryTime", label: "Drying Time / Chemical Free", placeholder: "e.g. Quick Dry 60 Sec, 100% Herbal Henna" },
+          { key: "qty", label: "Net Volume / Pack *", placeholder: "e.g. 9 ml Bottle / Box of 12 Cones" },
+          { key: "shelfLife", label: "Shelf Life", placeholder: "e.g. 24 Months" }
+        ]
+      },
+      "Perfume & Deo": {
+        showSizes: false,
+        showShades: false,
+        fields: [
+          { key: "fragranceType", label: "Fragrance Family / Notes *", placeholder: "e.g. Floral & Vanilla, Woody Musk, Rose & Oud" },
+          { key: "concentration", label: "Type *", placeholder: "e.g. Eau De Parfum (EDP), Body Mist, Deo Spray" },
+          { key: "stayPower", label: "Longevity *", placeholder: "e.g. Long Lasting 8–12 Hours" },
+          { key: "qty", label: "Net Volume *", placeholder: "e.g. 50 ml / 100 ml / 150 ml" },
+          { key: "idealFor", label: "Ideal For", placeholder: "e.g. Women, Men, Unisex" }
+        ]
+      },
+      "Gifts & Combos": {
+        showSizes: true,
+        sizeLabel: "Bangle / Ring Size inside Combo (Optional)",
+        showShades: true,
+        shadeLabel: "Combo Theme Colors (Optional)",
+        fields: [
+          { key: "qty", label: "Items Included in Box *", placeholder: "e.g. 5-in-1 (Lipstick + Kajal + Perfume + Bangles)" },
+          { key: "packaging", label: "Gift Packaging *", placeholder: "e.g. Luxury Velvet Gift Box with Ribbon" },
+          { key: "occasion", label: "Best Gift For *", placeholder: "e.g. Bridal Gift, Karwa Chauth, Birthday, Anniversary" },
+          { key: "material", label: "Quality / Authenticity", placeholder: "e.g. 100% Original Branded Items" }
+        ]
+      }
+    };
+
+    const SPEC_LABEL_MAP = {
+      material: "Material / Base",
+      stoneWork: "Stone / Work",
+      qty: "Net Quantity / Pack",
+      plating: "Plating / Polish",
+      occasion: "Occasion",
+      closure: "Closure / Type",
+      finish: "Finish",
+      stayPower: "Stay / Longevity",
+      skinTone: "Suitable Skin Tone",
+      ingredients: "Key Ingredients",
+      shelfLife: "Shelf Life",
+      skinType: "Skin Type",
+      coverage: "Coverage",
+      spf: "SPF / Formulation",
+      waterproof: "Waterproof / Smudge-Proof",
+      tipType: "Applicator / Tip",
+      safeFor: "Eye Safety",
+      concern: "Key Benefit / Concern",
+      hairType: "Hair Type",
+      weight: "Weight Feel",
+      dryTime: "Drying / Formula",
+      fragranceType: "Fragrance Notes",
+      concentration: "Perfume Type",
+      packaging: "Gift Packaging",
+      idealFor: "Ideal For"
+    };
     let isAdminUnlocked = false;
     let currentHeroSlide = 0;
     let heroAutoTimer = null;
@@ -828,7 +1236,8 @@
       physicalAddress: "Main Market, Bhagalpur, Bihar",
       shopHours: "10:00 AM – 9:00 PM (All Days)",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
-      banners: structuredClone(DEFAULT_BANNERS)
+      banners: structuredClone(DEFAULT_BANNERS),
+      brands: structuredClone(DEFAULT_BRANDS)
     };
 
     function escAttr(str) {
@@ -1034,6 +1443,9 @@
         document.getElementById("settingsQrPreviewBox").classList.add("hidden");
       }
       renderHeroCarousel();
+      renderBrandSection();
+      renderAdminBrands();
+      populateAdminBrandDropdown();
       renderAdminBannerEditor();
       updateCartUI();
     }
@@ -1058,6 +1470,641 @@
         qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
       }
     }
+
+    // ================= SHOP BY BRAND SECTION & ADMIN MANAGER =================
+    function getStoreBrands() {
+      const list = Array.isArray(settings.brands) && settings.brands.length > 0
+        ? settings.brands
+        : DEFAULT_BRANDS;
+      return list;
+    }
+
+    window.renderBrandSection = function () {
+      const strip = document.getElementById("brandStripBar");
+      if (!strip) return;
+      const brands = getStoreBrands();
+      const chip = document.getElementById("activeBrandChip");
+      const clearBtn = document.getElementById("clearBrandBtn");
+
+      if (activeBrand !== "All") {
+        chip.textContent = activeBrand;
+        chip.classList.remove("hidden");
+        clearBtn.classList.remove("hidden");
+      } else {
+        chip.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+      }
+
+      const allCard = `
+        <button type="button" onclick="selectBrand('All')"
+          class="flex flex-col items-center gap-1.5 min-w-[74px] max-w-[82px] p-2 rounded-2xl border transition shrink-0 ${activeBrand === "All" ? "bg-[#6B142F] text-white border-[#6B142F] shadow-xs" : "bg-white text-[#3B0918] border-[#E8D8C8] hover:border-[#6B142F]"}">
+          <div class="w-12 h-12 rounded-full ${activeBrand === "All" ? "bg-white/15 text-[#F3E5AB]" : "bg-[#FBF4E9] text-[#6B142F]"} border border-[#D4AF37]/50 flex items-center justify-center text-lg font-extrabold">
+            ✨
+          </div>
+          <span class="text-[10px] font-extrabold truncate w-full text-center">All Brands</span>
+        </button>`;
+
+      const brandCards = brands.map(b => {
+        const isAct = activeBrand.toLowerCase() === (b.name || "").toLowerCase();
+        const initials = (b.name || "B").slice(0, 2).toUpperCase();
+        const avatar = b.logo
+          ? `<img src="${b.logo}" alt="${b.name}" class="w-12 h-12 rounded-full object-cover border-2 ${isAct ? "border-[#F3E5AB]" : "border-[#D4AF37]/60"} bg-white" />`
+          : `<div class="w-12 h-12 rounded-full ${isAct ? "bg-white/15 text-[#F3E5AB]" : "bg-gradient-to-br from-[#FBF4E9] to-[#F3E2CC] text-[#5A0E24]"} border border-[#D4AF37]/60 flex items-center justify-center text-sm font-extrabold">
+              ${b.icon || initials}
+            </div>`;
+        return `
+          <button type="button" onclick="selectBrand('${escAttr(b.name)}')"
+            class="flex flex-col items-center gap-1.5 min-w-[76px] max-w-[86px] p-2 rounded-2xl border transition shrink-0 ${isAct ? "bg-[#6B142F] text-white border-[#6B142F] shadow-xs" : "bg-white text-[#3B0918] border-[#E8D8C8] hover:border-[#6B142F]"}">
+            ${avatar}
+            <span class="text-[10px] font-bold truncate w-full text-center">${b.name}</span>
+          </button>`;
+      }).join("");
+
+      strip.innerHTML = allCard + brandCards;
+    };
+
+    window.selectBrand = function (brandName) {
+      activeBrand = brandName || "All";
+      showWishlistOnly = false;
+      renderBrandSection();
+      renderProducts();
+    };
+
+    // ================= FLIPKART-STYLE PRODUCT-AWARE MULTI-FACET FILTER DRAWER =================
+    function getBaseScopeProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return products.filter(p => {
+        if (showWishlistOnly && !wishlist.includes(p.id)) return false;
+        if (q) {
+          const pBrand = (p.specs && p.specs.brand ? p.specs.brand : "").trim();
+          const hay = `${p.name} ${p.category} ${p.subType || ""} ${pBrand}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getProductsMatchingExcept(excludeFacet) {
+      return getBaseScopeProducts().filter(p => {
+        const pBrand = (p.specs && p.specs.brand ? p.specs.brand : "").trim();
+        const price = Number(p.price) || 0;
+        const mrp = Number(p.mrp) || 0;
+        const offPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+
+        if (excludeFacet !== "brand" && activeBrand !== "All" && pBrand.toLowerCase() !== activeBrand.toLowerCase()) return false;
+        if (excludeFacet !== "category" && !matchesCategoryAndSub(p)) return false;
+        if (excludeFacet === "category" && excludeFacet !== "subType" && activeSubType !== "All" && (p.subType || "") !== activeSubType) return false;
+
+        if (excludeFacet !== "price") {
+          if (filterPriceRange === "under99" && price > 99) return false;
+          if (filterPriceRange === "100to299" && (price < 100 || price > 299)) return false;
+          if (filterPriceRange === "300to599" && (price < 300 || price > 599)) return false;
+          if (filterPriceRange === "600plus" && price < 600) return false;
+        }
+
+        if (excludeFacet !== "size" && filterSize !== "All") {
+          const sizes = Array.isArray(p.sizes) ? p.sizes.map(String) : [];
+          if (!sizes.includes(String(filterSize))) return false;
+        }
+
+        if (excludeFacet !== "shade" && typeof filterShade !== "undefined" && filterShade !== "All") {
+          const shades = Array.isArray(p.shades) ? p.shades.map(s => (s.name || "").toLowerCase()) : [];
+          if (!shades.includes(filterShade.toLowerCase())) return false;
+        }
+
+        if (excludeFacet !== "discount" && filterMinDiscount > 0 && offPct < filterMinDiscount) return false;
+        if (excludeFacet !== "availability" && filterInStockOnly && Number(p.stock) <= 0) return false;
+
+        return true;
+      });
+    }
+
+    function getFilteredProductsList() {
+      return getProductsMatchingExcept(null);
+    }
+
+    function buildAvailableFacetsForCurrentProducts() {
+      const scope = getBaseScopeProducts();
+      const brandScope = activeBrand !== "All"
+        ? scope.filter(p => ((p.specs && p.specs.brand) || "").trim().toLowerCase() === activeBrand.toLowerCase())
+        : scope;
+      const catScope = activeCategory !== "All"
+        ? brandScope.filter(p => activeCategory === "99 Store" ? (Number(p.price) || 0) <= 99 : p.category === activeCategory)
+        : brandScope;
+
+      const facets = [];
+
+      // 1. Brand facet (show brands that actually have products in current category/search)
+      const brandNamesInProducts = new Set(
+        scope.map(p => ((p.specs && p.specs.brand) || "").trim()).filter(Boolean)
+      );
+      if (brandNamesInProducts.size > 0 || activeBrand !== "All") {
+        facets.push({ key: "brand", label: "Brand", active: activeBrand !== "All" });
+      }
+
+      // 2. Category facet (only categories that have products in current brand/search)
+      const catsInProducts = new Set(brandScope.map(p => p.category).filter(Boolean));
+      const has99Items = brandScope.some(p => (Number(p.price) || 0) <= 99);
+      if (catsInProducts.size > 0 || has99Items || activeCategory !== "All") {
+        facets.push({ key: "category", label: "Category", active: activeCategory !== "All" });
+      }
+
+      // 3. Type / Variety facet (only if products in current brand/category have subTypes)
+      const subTypesInScope = new Set(catScope.map(p => (p.subType || "").trim()).filter(Boolean));
+      if (subTypesInScope.size > 0 || activeSubType !== "All") {
+        facets.push({ key: "subType", label: "Type / Variety", active: activeSubType !== "All" });
+      }
+
+      // 4. Price Range facet (always relevant when products exist)
+      if (catScope.length > 0) {
+        facets.push({ key: "price", label: "Price", active: filterPriceRange !== "all" });
+      }
+
+      // 5. Size facet (ONLY show if products in current brand/category actually have sizes like bangles/chooda!)
+      const sizesInScope = new Set();
+      catScope.forEach(p => {
+        if (Array.isArray(p.sizes)) p.sizes.forEach(sz => { if (String(sz).trim()) sizesInScope.add(String(sz).trim()); });
+      });
+      if (sizesInScope.size > 0 || filterSize !== "All") {
+        facets.push({ key: "size", label: "Size", active: filterSize !== "All" });
+      }
+
+      // 6. Color / Shade facet (ONLY show if products in current brand/category actually have shades!)
+      const shadesInScope = new Map();
+      catScope.forEach(p => {
+        if (Array.isArray(p.shades)) {
+          p.shades.forEach(sh => {
+            if (sh && sh.name) shadesInScope.set(sh.name.trim(), sh.hex || "#6B142F");
+          });
+        }
+      });
+      if (shadesInScope.size > 0 || (typeof filterShade !== "undefined" && filterShade !== "All")) {
+        facets.push({ key: "shade", label: "Shade / Color", active: typeof filterShade !== "undefined" && filterShade !== "All" });
+      }
+
+      // 7. Discount facet (ONLY show if any product in scope has a discount > 0)
+      const hasDiscounts = catScope.some(p => (Number(p.mrp) || 0) > (Number(p.price) || 0));
+      if (hasDiscounts || filterMinDiscount > 0) {
+        facets.push({ key: "discount", label: "Discount", active: filterMinDiscount > 0 });
+      }
+
+      // 8. Availability facet (ONLY show if there are out-of-stock items or filter is active)
+      const hasOutOfStock = catScope.some(p => Number(p.stock) <= 0);
+      if (hasOutOfStock || filterInStockOnly) {
+        facets.push({ key: "availability", label: "Availability", active: filterInStockOnly });
+      }
+
+      return facets;
+    }
+
+    function updateQuickFilterBarUI() {
+      let count = 0;
+      if (activeBrand !== "All") count++;
+      if (activeCategory !== "All") count++;
+      if (activeSubType !== "All") count++;
+      if (filterPriceRange !== "all") count++;
+      if (filterSize !== "All") count++;
+      if (typeof filterShade !== "undefined" && filterShade !== "All") count++;
+      if (filterMinDiscount > 0) count++;
+      if (filterInStockOnly) count++;
+
+      const badge = document.getElementById("activeFilterCountBadge");
+      const clearAll = document.getElementById("qfClearAllBtn");
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      if (clearAll) {
+        clearAll.classList.toggle("hidden", count === 0);
+      }
+
+      const brandBtn = document.getElementById("qfBrandBtn");
+      if (brandBtn) {
+        brandBtn.textContent = activeBrand !== "All" ? `Brand: ${activeBrand} ▾` : "Brand ▾";
+        brandBtn.className = activeBrand !== "All"
+          ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
+          : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
+      }
+
+      const catBtn = document.getElementById("qfCatBtn");
+      if (catBtn) {
+        catBtn.textContent = activeCategory !== "All" ? `${activeCategory} ▾` : "Category ▾";
+        catBtn.className = activeCategory !== "All"
+          ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
+          : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
+      }
+
+      const priceLabels = { under99: "Under ₹99", "100to299": "₹100–₹299", "300to599": "₹300–₹599", "600plus": "₹600+" };
+      const priceBtn = document.getElementById("qfPriceBtn");
+      if (priceBtn) {
+        priceBtn.textContent = filterPriceRange !== "all" ? `${priceLabels[filterPriceRange]} ▾` : "Price ▾";
+        priceBtn.className = filterPriceRange !== "all"
+          ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
+          : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
+      }
+
+      const stockBtn = document.getElementById("qfStockBtn");
+      if (stockBtn) {
+        const hasOut = getBaseScopeProducts().some(p => Number(p.stock) <= 0);
+        stockBtn.classList.toggle("hidden", !hasOut && !filterInStockOnly);
+        stockBtn.className = (!hasOut && !filterInStockOnly)
+          ? "hidden"
+          : (filterInStockOnly
+              ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#3B0918] text-[#F3E5AB] whitespace-nowrap shrink-0"
+              : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0");
+      }
+
+      const discBtn = document.getElementById("qfDiscountBtn");
+      if (discBtn) {
+        discBtn.className = filterMinDiscount >= 30
+          ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#3B0918] text-[#F3E5AB] whitespace-nowrap shrink-0"
+          : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
+      }
+    }
+
+    window.toggleQuickFilter = function (type) {
+      if (type === "inStock") filterInStockOnly = !filterInStockOnly;
+      if (type === "discount30") filterMinDiscount = filterMinDiscount >= 30 ? 0 : 30;
+      renderProducts();
+    };
+
+    window.openFilterDrawer = function (initialFacet) {
+      const availableFacets = buildAvailableFacetsForCurrentProducts();
+      if (initialFacet && availableFacets.some(f => f.key === initialFacet)) {
+        activeFilterFacet = initialFacet;
+      } else if (!availableFacets.some(f => f.key === activeFilterFacet)) {
+        activeFilterFacet = availableFacets[0] ? availableFacets[0].key : "price";
+      }
+      document.getElementById("filterDrawerModal").classList.remove("hidden");
+      document.getElementById("filterDrawerModal").classList.add("flex");
+      switchFilterFacet(activeFilterFacet);
+    };
+
+    window.closeFilterDrawer = function () {
+      document.getElementById("filterDrawerModal").classList.add("hidden");
+      document.getElementById("filterDrawerModal").classList.remove("flex");
+      renderProducts();
+    };
+
+    window.resetDrawerFilters = function () {
+      resetAllFilters();
+      const availableFacets = buildAvailableFacetsForCurrentProducts();
+      activeFilterFacet = availableFacets[0] ? availableFacets[0].key : "brand";
+      switchFilterFacet(activeFilterFacet);
+    };
+
+    window.switchFilterFacet = function (facet) {
+      const availableFacets = buildAvailableFacetsForCurrentProducts();
+      if (!availableFacets.some(f => f.key === facet) && availableFacets.length > 0) {
+        facet = availableFacets[0].key;
+      }
+      activeFilterFacet = facet;
+
+      // Render left facet tabs dynamically based on current products
+      const tabsContainer = document.getElementById("filterFacetTabs");
+      tabsContainer.innerHTML = availableFacets.map(f => {
+        const isAct = f.key === facet;
+        return `
+          <button type="button" onclick="switchFilterFacet('${f.key}')" data-facet="${f.key}"
+            class="filter-facet-tab w-full text-left px-3.5 py-3.5 flex items-center justify-between gap-1 ${isAct ? "font-extrabold bg-white text-[#6B142F] border-l-4 border-[#6B142F]" : "font-semibold text-stone-700 hover:bg-white/60"}">
+            <span class="truncate">${f.label}</span>
+            ${f.active ? `<span class="w-1.5 h-1.5 rounded-full bg-[#6B142F] shrink-0"></span>` : ""}
+          </button>`;
+      }).join("");
+
+      const box = document.getElementById("filterFacetOptions");
+      const matchedCount = getFilteredProductsList().length;
+      document.getElementById("filterLiveMatchCount").textContent = `${matchedCount} product${matchedCount === 1 ? "" : "s"}`;
+
+      const scopeForFacet = getProductsMatchingExcept(facet);
+
+      if (facet === "brand") {
+        // Count products per brand inside current category/filters
+        const brandCounts = new Map();
+        scopeForFacet.forEach(p => {
+          const bName = ((p.specs && p.specs.brand) || "").trim();
+          if (bName) brandCounts.set(bName, (brandCounts.get(bName) || 0) + 1);
+        });
+        const storeBrands = getStoreBrands();
+        const brandList = Array.from(brandCounts.entries()).map(([name, cnt]) => {
+          const found = storeBrands.find(sb => (sb.name || "").toLowerCase() === name.toLowerCase());
+          return { name, count: cnt, logo: found ? found.logo : "", icon: found ? found.icon : "🏷️" };
+        });
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Brands (${brandList.length})</p>` +
+          `<label onclick="applyFacetChoice('brand', 'All')"
+            class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${activeBrand === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+            <span>✨ All Brands <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeBrand === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeBrand === "All" ? "✓" : ""}</span>
+          </label>` +
+          brandList.map(b => {
+            const checked = activeBrand.toLowerCase() === b.name.toLowerCase();
+            return `
+              <label onclick="applyFacetChoice('brand', '${escAttr(b.name)}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${b.logo ? `<img src="${b.logo}" class="w-6 h-6 rounded-full object-cover border border-[#D4AF37]" />` : `<span>${b.icon}</span>`}
+                  <span class="truncate">${b.name} <span class="text-[10px] text-stone-400">(${b.count})</span></span>
+                </div>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "category") {
+        // Only show categories that actually have >0 products in current brand/filters
+        const validCats = CATEGORIES.filter(c => {
+          if (c.id === "All") return true;
+          if (c.id === "99 Store") return scopeForFacet.some(p => (Number(p.price) || 0) <= 99);
+          return scopeForFacet.some(p => p.category === c.id);
+        });
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">${activeBrand !== "All" ? `Categories in ${activeBrand}` : "Categories in Store"}</p>` +
+          validCats.map(c => {
+            const checked = activeCategory === c.id;
+            const cnt = c.id === "All"
+              ? scopeForFacet.length
+              : (c.id === "99 Store"
+                  ? scopeForFacet.filter(p => (Number(p.price) || 0) <= 99).length
+                  : scopeForFacet.filter(p => p.category === c.id).length);
+            return `
+              <label onclick="applyFacetChoice('category', '${escAttr(c.id)}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <span class="truncate">${c.icon} ${c.name} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "subType") {
+        // Only show subTypes that exist on actual products in current brand/category!
+        const subCounts = new Map();
+        scopeForFacet.forEach(p => {
+          const st = (p.subType || "").trim();
+          if (st) subCounts.set(st, (subCounts.get(st) || 0) + 1);
+        });
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Types / Varieties</p>` +
+          `<label onclick="applyFacetChoice('subType', 'All')"
+            class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${activeSubType === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+            <span>All Types <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeSubType === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeSubType === "All" ? "✓" : ""}</span>
+          </label>` +
+          Array.from(subCounts.entries()).map(([st, cnt]) => {
+            const checked = activeSubType === st;
+            return `
+              <label onclick="applyFacetChoice('subType', '${escAttr(st)}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <span class="truncate">${st} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "price") {
+        // Only show price brackets that actually have matching products!
+        const allRanges = [
+          { id: "all", label: "All Prices", test: () => true },
+          { id: "under99", label: "₹99 & Under", test: p => (Number(p.price) || 0) <= 99 },
+          { id: "100to299", label: "₹100 – ₹299", test: p => { const pr = Number(p.price) || 0; return pr >= 100 && pr <= 299; } },
+          { id: "300to599", label: "₹300 – ₹599", test: p => { const pr = Number(p.price) || 0; return pr >= 300 && pr <= 599; } },
+          { id: "600plus", label: "₹600 & Above", test: p => (Number(p.price) || 0) >= 600 }
+        ];
+        const validRanges = allRanges.filter(r => r.id === "all" || filterPriceRange === r.id || scopeForFacet.some(r.test));
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Price Range</p>` +
+          validRanges.map(r => {
+            const checked = filterPriceRange === r.id;
+            const cnt = scopeForFacet.filter(r.test).length;
+            return `
+              <label onclick="applyFacetChoice('price', '${r.id}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <span>${r.label} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "size") {
+        // Dynamically extract ONLY the sizes present on current products
+        const sizeCounts = new Map();
+        scopeForFacet.forEach(p => {
+          if (Array.isArray(p.sizes)) {
+            p.sizes.forEach(sz => {
+              const s = String(sz).trim();
+              if (s) sizeCounts.set(s, (sizeCounts.get(s) || 0) + 1);
+            });
+          }
+        });
+        const sortedSizes = Array.from(sizeCounts.entries()).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Sizes</p>` +
+          `<label onclick="applyFacetChoice('size', 'All')"
+            class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${filterSize === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+            <span>All Sizes <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${filterSize === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterSize === "All" ? "✓" : ""}</span>
+          </label>` +
+          sortedSizes.map(([sz, cnt]) => {
+            const checked = filterSize === sz;
+            return `
+              <label onclick="applyFacetChoice('size', '${escAttr(sz)}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <span>Size ${sz} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "shade") {
+        const shadeMap = new Map();
+        scopeForFacet.forEach(p => {
+          if (Array.isArray(p.shades)) {
+            p.shades.forEach(sh => {
+              if (sh && sh.name) {
+                const prev = shadeMap.get(sh.name.trim()) || { hex: sh.hex || "#6B142F", count: 0 };
+                prev.count += 1;
+                shadeMap.set(sh.name.trim(), prev);
+              }
+            });
+          }
+        });
+        const currentShade = typeof filterShade !== "undefined" ? filterShade : "All";
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Shades / Colors</p>` +
+          `<label onclick="applyFacetChoice('shade', 'All')"
+            class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${currentShade === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+            <span>All Shades</span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${currentShade === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${currentShade === "All" ? "✓" : ""}</span>
+          </label>` +
+          Array.from(shadeMap.entries()).map(([sName, info]) => {
+            const checked = currentShade.toLowerCase() === sName.toLowerCase();
+            return `
+              <label onclick="applyFacetChoice('shade', '${escAttr(sName)}')"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-4 h-4 rounded-full border border-black/20 shrink-0" style="background:${info.hex}"></span>
+                  <span class="truncate">${sName} <span class="text-[10px] text-stone-400">(${info.count})</span></span>
+                </div>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "discount") {
+        const allDiscs = [
+          { val: 0, label: "All Offers" },
+          { val: 10, label: "10% or more" },
+          { val: 20, label: "20% or more" },
+          { val: 30, label: "30% or more" },
+          { val: 50, label: "50% or more" }
+        ];
+        const validDiscs = allDiscs.filter(d => {
+          if (d.val === 0 || filterMinDiscount === d.val) return true;
+          return scopeForFacet.some(p => {
+            const pr = Number(p.price) || 0;
+            const mrp = Number(p.mrp) || 0;
+            const off = mrp > pr ? Math.round(((mrp - pr) / mrp) * 100) : 0;
+            return off >= d.val;
+          });
+        });
+
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Discount</p>` +
+          validDiscs.map(d => {
+            const checked = filterMinDiscount === d.val;
+            const cnt = scopeForFacet.filter(p => {
+              if (d.val === 0) return true;
+              const pr = Number(p.price) || 0;
+              const mrp = Number(p.mrp) || 0;
+              const off = mrp > pr ? Math.round(((mrp - pr) / mrp) * 100) : 0;
+              return off >= d.val;
+            }).length;
+            return `
+              <label onclick="applyFacetChoice('discount', ${d.val})"
+                class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+                <span>${d.label} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+              </label>`;
+          }).join("");
+
+      } else if (facet === "availability") {
+        const inStockCnt = scopeForFacet.filter(p => Number(p.stock) > 0).length;
+        box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Availability</p>
+          <label onclick="applyFacetChoice('availability', ${!filterInStockOnly})"
+            class="flex items-center justify-between gap-2 p-3 rounded-xl border cursor-pointer ${filterInStockOnly ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
+            <span>Exclude Out of Stock <span class="text-[10px] text-stone-400">(${inStockCnt})</span></span>
+            <span class="w-4 h-4 rounded border flex items-center justify-center ${filterInStockOnly ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterInStockOnly ? "✓" : ""}</span>
+          </label>`;
+      }
+    };
+
+    window.applyFacetChoice = function (facet, val) {
+      if (facet === "brand") {
+        activeBrand = val;
+        renderBrandSection();
+      } else if (facet === "category") {
+        activeCategory = val;
+        activeSubType = "All";
+        renderCategoryPills();
+      } else if (facet === "subType") {
+        activeSubType = val;
+        renderSubCategoryBar();
+      } else if (facet === "price") {
+        filterPriceRange = val;
+      } else if (facet === "size") {
+        filterSize = val;
+      } else if (facet === "shade") {
+        filterShade = val;
+      } else if (facet === "discount") {
+        filterMinDiscount = Number(val);
+      } else if (facet === "availability") {
+        filterInStockOnly = Boolean(val);
+      }
+      switchFilterFacet(facet);
+      renderProducts();
+    };
+
+    window.populateAdminBrandDropdown = function () {
+      const sel = document.getElementById("specBrandSelect");
+      if (!sel) return;
+      const brands = getStoreBrands();
+      sel.innerHTML = `<option value="">-- Choose Saved Brand --</option>` +
+        brands.map(b => `<option value="${escAttr(b.name)}">${b.name}</option>`).join("");
+    };
+
+    window.syncBrandInputFromSelect = function () {
+      const val = document.getElementById("specBrandSelect").value;
+      if (val) document.getElementById("specBrand").value = val;
+    };
+
+    window.handleBrandPicUpload = async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempBrandImage = await compressImage(file, 300, 0.75);
+      document.getElementById("brandPicPreview").src = tempBrandImage;
+      document.getElementById("brandPicPreviewBox").classList.remove("hidden");
+    };
+
+    window.clearBrandPicUpload = function () {
+      tempBrandImage = "";
+      document.getElementById("newBrandPicFile").value = "";
+      document.getElementById("brandPicPreviewBox").classList.add("hidden");
+    };
+
+    window.addNewBrand = async function () {
+      const name = document.getElementById("newBrandNameInput").value.trim();
+      if (!name) return alert("Please enter Brand Name first.");
+      if (!Array.isArray(settings.brands)) settings.brands = structuredClone(DEFAULT_BRANDS);
+      const existingIdx = settings.brands.findIndex(b => (b.name || "").toLowerCase() === name.toLowerCase());
+      if (existingIdx >= 0) {
+        if (tempBrandImage) settings.brands[existingIdx].logo = tempBrandImage;
+        settings.brands[existingIdx].name = name;
+      } else {
+        settings.brands.push({ name, logo: tempBrandImage || "", icon: "🏷️" });
+      }
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      document.getElementById("newBrandNameInput").value = "";
+      clearBrandPicUpload();
+      renderBrandSection();
+      renderAdminBrands();
+      populateAdminBrandDropdown();
+      alert(`Brand "${name}" saved with photo!`);
+    };
+
+    window.deleteBrand = async function (idx) {
+      if (!confirm("Remove this brand from the list?")) return;
+      settings.brands.splice(idx, 1);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderBrandSection();
+      renderAdminBrands();
+      populateAdminBrandDropdown();
+    };
+
+    window.resetDefaultBrands = async function () {
+      if (!confirm("Reset brands list back to default?")) return;
+      settings.brands = structuredClone(DEFAULT_BRANDS);
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderBrandSection();
+      renderAdminBrands();
+      populateAdminBrandDropdown();
+    };
+
+    window.renderAdminBrands = function () {
+      const grid = document.getElementById("adminBrandsGrid");
+      if (!grid) return;
+      const brands = getStoreBrands();
+      document.getElementById("adminBrandCount").textContent = brands.length;
+      grid.innerHTML = brands.map((b, idx) => `
+        <div class="flex items-center justify-between gap-2.5 bg-[#1F070E] p-2.5 rounded-2xl border border-[#D4AF37]/25">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${b.logo
+              ? `<img src="${b.logo}" alt="${b.name}" class="w-10 h-10 rounded-full object-cover border border-[#D4AF37] shrink-0 bg-white" />`
+              : `<div class="w-10 h-10 rounded-full bg-[#2E0A15] border border-[#D4AF37]/40 flex items-center justify-center text-sm shrink-0">${b.icon || "🏷️"}</div>`}
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-white truncate">${b.name}</p>
+              <p class="text-[10px] text-rose-200/60">${b.logo ? "Custom Brand Pic ✓" : "Default Icon"}</p>
+            </div>
+          </div>
+          <button type="button" onclick="deleteBrand(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold shrink-0">Remove</button>
+        </div>
+      `).join("");
+    };
 
     window.renderCategoryPills = function () {
       const bar = document.getElementById("categoryPillsBar");
@@ -1114,8 +2161,15 @@
     window.resetAllFilters = function () {
       activeCategory = "All";
       activeSubType = "All";
+      activeBrand = "All";
+      filterPriceRange = "all";
+      filterSize = "All";
+      filterShade = "All";
+      filterMinDiscount = 0;
+      filterInStockOnly = false;
       showWishlistOnly = false;
       document.getElementById("searchInput").value = "";
+      renderBrandSection();
       renderCategoryPills();
       renderProducts();
     };
@@ -1197,18 +2251,9 @@
       updateWishBadge();
       const grid = document.getElementById("productGrid");
       const empty = document.getElementById("emptyState");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      updateQuickFilterBarUI();
       const sort = document.getElementById("sortSelect").value;
-
-      let list = products.filter(p => {
-        if (showWishlistOnly && !wishlist.includes(p.id)) return false;
-        if (!matchesCategoryAndSub(p)) return false;
-        if (q) {
-          const hay = `${p.name} ${p.category} ${p.subType || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      let list = getFilteredProductsList();
 
       if (sort === "low") list.sort((a, b) => Number(a.price) - Number(b.price));
       if (sort === "high") list.sort((a, b) => Number(b.price) - Number(a.price));
@@ -1220,9 +2265,12 @@
         });
       }
 
-      const titleLabel = activeCategory === "99 Store"
+      const baseTitle = activeCategory === "99 Store"
         ? (activeSubType !== "All" ? `₹99 Store • ${activeSubType}` : "₹99 & Under Store")
         : (activeSubType !== "All" ? activeSubType : (activeCategory === "All" ? "Trending Now" : activeCategory));
+      const titleLabel = activeBrand !== "All"
+        ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} • ${baseTitle}`)
+        : baseTitle;
 
       document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : titleLabel;
       document.getElementById("activeSubHeading").textContent = `Showing ${list.length} authentic item${list.length === 1 ? "" : "s"}`;
@@ -1287,12 +2335,26 @@
                   ${offPct > 0 ? `<span class="bg-[#D4AF37] text-[#2A0711] text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">${offPct}% OFF</span>` : ""}
                   ${isUnder99 ? `<span class="bg-[#3B0918] text-[#F3E5AB] text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">₹99 STORE</span>` : ""}
                 </div>
-                <button type="button" onclick="toggleWish('${p.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-2xs">
-                  <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
+                <div class="absolute top-2 right-2 flex flex-col gap-1.5">
+                  <button type="button" onclick="toggleWish('${p.id}')" title="Wishlist" class="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-2xs">
+                    <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <button type="button" onclick="shareProductWithStore('${p.id}')" title="Share Product" class="w-7 h-7 rounded-full bg-white/90 hover:bg-rose-50 text-[#5A0E24] flex items-center justify-center shadow-2xs">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="p-3">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518] truncate">${p.subType || p.category}</p>
+                ${(() => {
+                  const bName = (p.specs && p.specs.brand) ? p.specs.brand.trim() : "";
+                  const bObj = getStoreBrands().find(b => (b.name || "").toLowerCase() === bName.toLowerCase());
+                  if (!bName) return `<p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518] truncate">${p.subType || p.category}</p>`;
+                  return `<div class="flex items-center gap-1.5 mb-0.5">
+                    ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-4 h-4 rounded-full object-cover border border-[#D4AF37]/60 shrink-0 bg-white" />` : ""}
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6B142F] truncate">${bName}</span>
+                    <span class="text-[9px] text-stone-400 truncate">• ${p.subType || p.category}</span>
+                  </div>`;
+                })()}
                 <h3 onclick="openProductDetail('${p.id}')" class="font-bold text-xs sm:text-sm text-[#241016] line-clamp-2 mt-0.5 cursor-pointer hover:text-[#6B142F]">${p.name}</h3>
                 <div class="mt-1.5 flex items-baseline gap-1.5">
                   <span class="font-extrabold text-sm sm:text-base text-[#5A0E24]">₹${price}</span>
@@ -1358,6 +2420,8 @@
       const p = products.find(item => item.id === id);
       if (!p) return;
       document.getElementById("detailCatBadge").textContent = `${p.category}${p.subType ? " • " + p.subType : ""}`;
+      const detailShareBtn = document.getElementById("detailModalShareBtn");
+      if (detailShareBtn) detailShareBtn.setAttribute("onclick", `shareProductWithStore('${escAttr(p.id)}')`);
       const mrp = Number(p.mrp) || 0;
       const price = Number(p.price) || 0;
       const specs = p.specs || {};
@@ -1371,6 +2435,15 @@
             : `<div class="h-48 flex flex-col items-center justify-center text-[#5A0E24] font-bold"><span class="text-4xl mb-2">✨</span><span>${p.subType || p.category}</span></div>`}
         </div>
         <div>
+          ${(() => {
+            const bName = (specs.brand || "").trim();
+            const bObj = getStoreBrands().find(b => (b.name || "").toLowerCase() === bName.toLowerCase());
+            if (!bName) return "";
+            return `<div class="inline-flex items-center gap-2 bg-[#FBF4E9] border border-[#D4AF37]/50 px-2.5 py-1 rounded-full mb-1.5">
+              ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-5 h-5 rounded-full object-cover bg-white" />` : `<span class="text-xs">🏷️</span>`}
+              <span class="text-[11px] font-extrabold text-[#5A0E24]">${bName}</span>
+            </div>`;
+          })()}
           <h3 class="brand-serif text-2xl font-bold text-[#241016]">${p.name}</h3>
           <div class="flex items-baseline gap-2 mt-1">
             <span class="text-2xl font-extrabold text-[#6B142F]">₹${price}</span>
@@ -1406,12 +2479,16 @@
           <div class="bg-[#FBF4E9] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Specifications</div>
           <table class="w-full text-xs">
             <tbody class="divide-y divide-[#EFE3D6]">
-              <tr><td class="px-3.5 py-2 text-stone-500 w-1/3">Category</td><td class="px-3.5 py-2 font-semibold">${p.category}</td></tr>
+              <tr><td class="px-3.5 py-2 text-stone-500 w-2/5">Category</td><td class="px-3.5 py-2 font-semibold">${p.category}</td></tr>
               <tr><td class="px-3.5 py-2 text-stone-500">Type / Variety</td><td class="px-3.5 py-2 font-semibold">${p.subType || "Standard"}</td></tr>
               <tr><td class="px-3.5 py-2 text-stone-500">Brand</td><td class="px-3.5 py-2 font-semibold">${specs.brand || "RHB Authentic"}</td></tr>
-              <tr><td class="px-3.5 py-2 text-stone-500">Material / Finish</td><td class="px-3.5 py-2 font-semibold">${specs.material || "Premium Quality"}</td></tr>
-              <tr><td class="px-3.5 py-2 text-stone-500">Net Quantity</td><td class="px-3.5 py-2 font-semibold">${specs.qty || "1 Pack"}</td></tr>
-              <tr><td class="px-3.5 py-2 text-stone-500">Suitable For</td><td class="px-3.5 py-2 font-semibold">${specs.idealFor || "All Occasions"}</td></tr>
+              ${Object.entries(specs)
+                .filter(([k, v]) => k !== "brand" && k !== "custom" && v && typeof v === "string")
+                .map(([k, v]) => `<tr><td class="px-3.5 py-2 text-stone-500">${SPEC_LABEL_MAP[k] || k}</td><td class="px-3.5 py-2 font-semibold">${v}</td></tr>`)
+                .join("")}
+              ${Array.isArray(specs.custom)
+                ? specs.custom.map(c => `<tr><td class="px-3.5 py-2 text-stone-500">${c.key}</td><td class="px-3.5 py-2 font-semibold">${c.val}</td></tr>`).join("")
+                : ""}
             </tbody>
           </table>
         </div>
@@ -1661,6 +2738,69 @@
       window.open(waUrl, "_blank");
     };
 
+    // ================= SHARE STORE LINK & SHARE PRODUCT WITH WEBSITE LINK =================
+    function getCleanWebsiteUrl() {
+      try {
+        const u = new URL(window.location.href);
+        return u.origin + u.pathname;
+      } catch (_) {
+        return window.location.href.split("?")[0].split("#")[0];
+      }
+    }
+
+    async function triggerNativeOrFallbackShare({ title, text, url }) {
+      const sharePayload = { title, text, url };
+      if (navigator.share) {
+        try {
+          await navigator.share(sharePayload);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const fullCopy = `${text}
+${url}`;
+      try {
+        await navigator.clipboard.writeText(fullCopy);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = fullCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const waFallback = `https://wa.me/?text=${encodeURIComponent(fullCopy)}`;
+      if (confirm("Link copied! Open WhatsApp to share now?")) {
+        window.open(waFallback, "_blank");
+      }
+    }
+
+    window.shareStoreLink = async function () {
+      const siteUrl = getCleanWebsiteUrl();
+      const shopTitle = settings.shopName || "RHB Cosmatic & Bangles";
+      await triggerNativeOrFallbackShare({
+        title: shopTitle,
+        text: `${shopTitle} — Bridal Bangles, Cosmetics & Beauty Store`,
+        url: siteUrl
+      });
+    };
+
+    window.shareProductWithStore = async function (prodId) {
+      const p = products.find(item => item.id === prodId);
+      if (!p) return;
+      const siteUrl = getCleanWebsiteUrl();
+      const shopTitle = settings.shopName || "RHB Cosmatic & Bangles";
+      const brandLabel = p.specs && p.specs.brand ? ` (${p.specs.brand})` : "";
+      const priceLabel = Number(p.price) ? ` — ₹${Number(p.price)}` : "";
+      const text = `${p.name}${brandLabel}${priceLabel} | ${shopTitle}`;
+      await triggerNativeOrFallbackShare({
+        title: `${p.name} | ${shopTitle}`,
+        text,
+        url: siteUrl
+      });
+    };
+
     window.openDirectWhatsApp = function () {
       const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
       window.open(`https://wa.me/${waNum}?text=${encodeURIComponent("Hello RHB Cosmatic & Bangles! I want to inquire about products.")}`, "_blank");
@@ -1744,7 +2884,7 @@
     };
 
     window.switchAdminTab = function (tab) {
-      ["upload", "banners", "catalog", "orders", "settings"].forEach(t => {
+      ["upload", "brands", "banners", "catalog", "orders", "settings"].forEach(t => {
         document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add("hidden");
         const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
         btn.className = "px-4 py-2 rounded-full text-xs font-bold bg-[#2E0A15] text-rose-100 border border-[#D4AF37]/25 shrink-0";
@@ -1752,6 +2892,7 @@
       document.getElementById(`adminTab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove("hidden");
       document.getElementById(`tabBtn${tab.charAt(0).toUpperCase() + tab.slice(1)}`).className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
       if (tab === "banners") renderAdminBannerEditor();
+      if (tab === "brands") renderAdminBrands();
     };
 
     function populateAdminCategoryDropdowns() {
@@ -1769,7 +2910,92 @@
       document.getElementById("prodSubType").innerHTML = list.length > 0
         ? list.map(s => `<option value="${s}">${s}</option>`).join("")
         : `<option value="Standard">Standard</option>`;
+      renderDynamicProductFields();
     };
+
+    window.renderDynamicProductFields = function (existingSpecs = {}) {
+      const cat = document.getElementById("prodCategory").value || "Bangles & Chooda";
+      const subType = document.getElementById("prodSubType").value || "";
+      const schema = CATEGORY_SPEC_SCHEMAS[cat] || {
+        showSizes: false,
+        showShades: true,
+        fields: [
+          { key: "material", label: "Material / Finish", placeholder: "e.g. Premium Quality" },
+          { key: "qty", label: "Net Quantity", placeholder: "e.g. 1 Pack" },
+          { key: "idealFor", label: "Ideal For", placeholder: "e.g. Daily & Festive Use" }
+        ]
+      };
+
+      // Update header badge
+      const badge = document.getElementById("dynamicSpecBadge");
+      if (badge) badge.textContent = subType ? `${cat} • ${subType}` : cat;
+
+      // Show/Hide Sizes & Shades based on category
+      const variantSec = document.getElementById("dynamicVariantSection");
+      const sizeBox = document.getElementById("adminSizeVariantBox");
+      const shadeBox = document.getElementById("adminShadeVariantBox");
+      if (variantSec && sizeBox && shadeBox) {
+        sizeBox.classList.toggle("hidden", !schema.showSizes);
+        shadeBox.classList.toggle("hidden", !schema.showShades);
+        variantSec.classList.toggle("hidden", !schema.showSizes && !schema.showShades);
+        if (schema.sizeLabel) document.getElementById("prodSizesLabel").textContent = schema.sizeLabel;
+        if (schema.shadeLabel) document.getElementById("prodShadesLabel").textContent = schema.shadeLabel;
+      }
+
+      // Preserve any already-typed values in current dynamic inputs before re-rendering
+      const currentValues = { ...existingSpecs };
+      document.querySelectorAll(".dyn-spec-input").forEach(inp => {
+        const k = inp.getAttribute("data-spec-key");
+        if (k && inp.value.trim()) currentValues[k] = inp.value;
+      });
+
+      const grid = document.getElementById("dynamicCategorySpecsGrid");
+      if (grid) {
+        grid.innerHTML = schema.fields.map(f => `
+          <div>
+            <label class="text-[10px] font-semibold text-rose-200/80">${f.label}</label>
+            <input type="text" data-spec-key="${f.key}" value="${(currentValues[f.key] || "").replace(/"/g, "&quot;")}"
+              placeholder="${f.placeholder}"
+              class="dyn-spec-input w-full mt-1 bg-[#2E0A15] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          </div>
+        `).join("");
+      }
+    };
+
+    window.toggleQuickSizeChip = function (sz) {
+      const inp = document.getElementById("prodSizesInput");
+      const cur = inp.value.split(",").map(s => s.trim()).filter(Boolean);
+      const idx = cur.indexOf(sz);
+      if (idx >= 0) cur.splice(idx, 1);
+      else cur.push(sz);
+      inp.value = cur.join(", ");
+    };
+
+    window.addCustomSpecPair = function () {
+      const k = document.getElementById("customSpecKeyInput").value.trim();
+      const v = document.getElementById("customSpecValInput").value.trim();
+      if (!k || !v) return alert("Enter both Detail Name and Value.");
+      tempCustomSpecs.push({ key: k, val: v });
+      document.getElementById("customSpecKeyInput").value = "";
+      document.getElementById("customSpecValInput").value = "";
+      renderCustomSpecsList();
+    };
+
+    window.removeCustomSpecPair = function (idx) {
+      tempCustomSpecs.splice(idx, 1);
+      renderCustomSpecsList();
+    };
+
+    function renderCustomSpecsList() {
+      const box = document.getElementById("customSpecsList");
+      if (!box) return;
+      box.innerHTML = tempCustomSpecs.map((item, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2E0A15] border border-[#D4AF37]/30 text-[11px] text-[#F3E5AB]">
+          <b>${item.key}:</b> ${item.val}
+          <button type="button" onclick="removeCustomSpecPair(${idx})" class="text-rose-400 font-bold">&times;</button>
+        </span>
+      `).join("");
+    }
 
     window.addNewSubTypeFromForm = async function () {
       const cat = document.getElementById("prodCategory").value;
@@ -1850,26 +3076,35 @@
     window.saveProduct = async function (e) {
       e.preventDefault();
       const editId = document.getElementById("editProdId").value;
+      const cat = document.getElementById("prodCategory").value;
+      const schema = CATEGORY_SPEC_SCHEMAS[cat] || { showSizes: true, showShades: true };
       const sizesRaw = document.getElementById("prodSizesInput").value.trim();
-      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const sizes = (schema.showSizes && sizesRaw) ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
       const price = Number(document.getElementById("prodPrice").value);
+
+      const dynamicSpecs = {
+        brand: document.getElementById("specBrand").value.trim() || "RHB Authentic"
+      };
+      document.querySelectorAll(".dyn-spec-input").forEach(inp => {
+        const k = inp.getAttribute("data-spec-key");
+        const v = inp.value.trim();
+        if (k && v) dynamicSpecs[k] = v;
+      });
+      if (tempCustomSpecs.length > 0) {
+        dynamicSpecs.custom = structuredClone(tempCustomSpecs);
+      }
 
       const payload = {
         name: document.getElementById("prodName").value.trim(),
-        category: document.getElementById("prodCategory").value,
+        category: cat,
         subType: document.getElementById("prodSubType").value,
         price,
         mrp: Number(document.getElementById("prodMrp").value) || 0,
         stock: Number(document.getElementById("prodStock").value),
         image: tempProductImage,
-        shades: tempAdminShades,
+        shades: schema.showShades ? tempAdminShades : [],
         sizes,
-        specs: {
-          brand: document.getElementById("specBrand").value.trim() || "RHB Authentic",
-          material: document.getElementById("specMaterial").value.trim() || "Premium Quality",
-          qty: document.getElementById("specQty").value.trim() || "1 Pack",
-          idealFor: document.getElementById("specIdealFor").value.trim() || "All Occasions"
-        }
+        specs: dynamicSpecs
       };
 
       if (editId && !editId.startsWith("demo-")) {
@@ -1890,12 +3125,13 @@
       document.getElementById("prodStock").value = "15";
       document.getElementById("prodSizesInput").value = "";
       document.getElementById("specBrand").value = "";
-      document.getElementById("specMaterial").value = "";
-      document.getElementById("specQty").value = "";
-      document.getElementById("specIdealFor").value = "";
+      if (document.getElementById("specBrandSelect")) document.getElementById("specBrandSelect").value = "";
       tempAdminShades = [];
+      tempCustomSpecs = [];
       renderAdminShades();
+      renderCustomSpecsList();
       clearProductImage();
+      renderDynamicProductFields({});
     };
 
     window.editProduct = function (id) {
@@ -1913,9 +3149,9 @@
       document.getElementById("prodStock").value = p.stock;
       document.getElementById("prodSizesInput").value = (p.sizes || []).join(", ");
       document.getElementById("specBrand").value = p.specs?.brand || "";
-      document.getElementById("specMaterial").value = p.specs?.material || "";
-      document.getElementById("specQty").value = p.specs?.qty || "";
-      document.getElementById("specIdealFor").value = p.specs?.idealFor || "";
+      tempCustomSpecs = Array.isArray(p.specs?.custom) ? structuredClone(p.specs.custom) : [];
+      renderCustomSpecsList();
+      renderDynamicProductFields(p.specs || {});
       tempAdminShades = structuredClone(p.shades || []);
       renderAdminShades();
       if (p.image) {
@@ -1954,13 +3190,55 @@
       `).join("");
     }
 
+    window.openOrdersWithFilter = function (statusKey) {
+      adminOrderStatusFilter = statusKey || "All";
+      switchAdminTab("orders");
+      renderAdminOrders();
+    };
+
+    window.setAdminOrderStatusFilter = function (statusKey) {
+      adminOrderStatusFilter = statusKey;
+      renderAdminOrders();
+    };
+
+    function matchesAdminOrderStatus(o, filterKey) {
+      const st = (o.status || "Order Placed").trim();
+      if (filterKey === "All") return true;
+      if (filterKey === "Pending") return st === "Order Placed" || st === "New";
+      if (filterKey === "InProgress") return st === "Packed" || st === "Out for Delivery";
+      if (filterKey === "Delivered") return st === "Delivered";
+      if (filterKey === "Cancelled") return st === "Cancelled";
+      return st === filterKey;
+    }
+
     function renderAdminOrders() {
+      const tabsBar = document.getElementById("adminOrderStatusTabs");
+      if (tabsBar) {
+        const statusSections = [
+          { key: "All", label: "All Orders", count: orders.length },
+          { key: "Pending", label: "⏳ New / Placed", count: orders.filter(o => matchesAdminOrderStatus(o, "Pending")).length },
+          { key: "InProgress", label: "📦 Packed & Out", count: orders.filter(o => matchesAdminOrderStatus(o, "InProgress")).length },
+          { key: "Delivered", label: "✅ Delivered", count: orders.filter(o => matchesAdminOrderStatus(o, "Delivered")).length },
+          { key: "Cancelled", label: "❌ Cancelled", count: orders.filter(o => matchesAdminOrderStatus(o, "Cancelled")).length }
+        ];
+        tabsBar.innerHTML = statusSections.map(sec => {
+          const active = adminOrderStatusFilter === sec.key;
+          return `<button type="button" onclick="setAdminOrderStatusFilter('${sec.key}')"
+            class="px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 transition ${active ? "gold-gradient text-[#2A0711]" : "bg-[#1F070E] text-rose-100 border border-[#D4AF37]/30"}">
+            ${sec.label} (${sec.count})
+          </button>`;
+        }).join("");
+      }
+
       const box = document.getElementById("adminOrderList");
-      if (orders.length === 0) {
-        box.innerHTML = `<p class="text-xs text-rose-200/60 py-6 text-center">No customer orders yet.</p>`;
+      const filteredOrders = orders.filter(o => matchesAdminOrderStatus(o, adminOrderStatusFilter));
+      if (filteredOrders.length === 0) {
+        box.innerHTML = `<p class="text-xs text-rose-200/60 py-6 text-center">No orders in this status section.</p>`;
         return;
       }
-      box.innerHTML = orders.map((o, oIdx) => `
+      box.innerHTML = filteredOrders.map((o) => {
+        const oIdx = orders.indexOf(o);
+        return `
         <div class="bg-[#2E0A15] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
@@ -2002,7 +3280,8 @@
             </button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       box.querySelectorAll(".order-item-view-btn").forEach(el => {
         el.addEventListener("click", () => {
@@ -2031,9 +3310,22 @@
 
     function updateAdminStats() {
       const rev = orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
+      const pendingCount = orders.filter(o => {
+        const st = (o.status || "Order Placed").trim();
+        return st !== "Delivered" && st !== "Cancelled";
+      }).length;
+      const deliveredCount = orders.filter(o => (o.status || "").trim() === "Delivered").length;
+      const cancelledCount = orders.filter(o => (o.status || "").trim() === "Cancelled").length;
+
       document.getElementById("statRevenue").textContent = `₹${rev}`;
       document.getElementById("statOrders").textContent = orders.length;
       document.getElementById("statProducts").textContent = products.length;
+      const pEl = document.getElementById("statOrdersPending");
+      const dEl = document.getElementById("statOrdersDelivered");
+      const cEl = document.getElementById("statOrdersCancelled");
+      if (pEl) pEl.textContent = pendingCount;
+      if (dEl) dEl.textContent = deliveredCount;
+      if (cEl) cEl.textContent = cancelledCount;
     }
 
     window.handleQrPhotoUpload = async function (e) {
@@ -2097,7 +3389,8 @@
           ...settings,
           ...data,
           subTypes: { ...structuredClone(DEFAULT_SUBTYPES), ...(data.subTypes || {}) },
-          banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS)
+          banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS),
+          brands: (Array.isArray(data.brands) && data.brands.length > 0) ? data.brands : structuredClone(DEFAULT_BRANDS)
         };
       } else {
         setDoc(doc(db, "config", "storeSettings"), settings).catch(() => {});
