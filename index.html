@@ -1988,7 +1988,6 @@
           </div>
         </div>
       `).join("");
-    }
 
       box.querySelectorAll(".order-item-view-btn").forEach(el => {
         el.addEventListener("click", () => {
@@ -2001,6 +2000,8 @@
           }
         });
       });
+    }
+
     window.updateOrderStatus = async function (orderId, newStatus) {
       await updateDoc(doc(db, "orders", orderId), { status: newStatus });
     };
@@ -2047,6 +2048,18 @@
       applySettingsUI();
       alert("Shop & Delivery Settings saved to live cloud!");
     };
+
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".order-item-view-btn");
+      if (!btn) return;
+      const oIdx = Number(btn.getAttribute("data-order-idx"));
+      const iIdx = Number(btn.getAttribute("data-item-idx"));
+      const ord = orders[oIdx];
+      const itm = ord && Array.isArray(ord.items) ? ord.items[iIdx] : null;
+      if (ord && itm) {
+        window.openOrderItemDetails(ord.id, itm.id || "", itm.name || "");
+      }
+    });
 
     // Instant UI Render before Firebase completes
     applySettingsUI();
