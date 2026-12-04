@@ -6,6 +6,55 @@
   <title>RHB Cosmatic & Bangles | Bhagalpur • Bridal & Beauty Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" id="pwaManifestLink" />
+  <meta name="theme-color" content="#6B142F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RHB Store" />
+  <script>
+    (function setupPwaManifestAndSw() {
+      const svgIcon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#3B0918"/><circle cx="96" cy="96" r="74" fill="none" stroke="#D4AF37" stroke-width="5"/><text x="96" y="108" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#F3E5AB" text-anchor="middle">RHB</text></svg>');
+      const iconDataUrl = "data:image/svg+xml," + svgIcon;
+      const manifestObj = {
+        name: "RHB Cosmatic & Bangles",
+        short_name: "RHB Store",
+        description: "Bhagalpur Bridal Bangles, Cosmetics & Beauty Store",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#FCF9F6",
+        theme_color: "#6B142F",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById("pwaManifestLink");
+        if (linkEl) linkEl.href = manifestUrl;
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          const swCode = `
+            self.addEventListener("install", (e) => self.skipWaiting());
+            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener("fetch", (e) => {
+              if (e.request.method !== "GET") return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (_) {}
+        });
+      }
+    })();
+  </script>
   <style>
     :root {
       --maroon-deep: #3B0918;
@@ -2749,28 +2798,26 @@
     }
 
     async function triggerNativeOrFallbackShare({ title, text, url }) {
-      const sharePayload = { title, text, url };
+      const fullShareText = `${text}\n${url}`;
       if (navigator.share) {
         try {
-          await navigator.share(sharePayload);
+          await navigator.share({ title, text: fullShareText, url });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
       }
-      const fullCopy = `${text}
-${url}`;
       try {
-        await navigator.clipboard.writeText(fullCopy);
+        await navigator.clipboard.writeText(fullShareText);
       } catch (_) {
         const ta = document.createElement("textarea");
-        ta.value = fullCopy;
+        ta.value = fullShareText;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      const waFallback = `https://wa.me/?text=${encodeURIComponent(fullCopy)}`;
+      const waFallback = `https://wa.me/?text=${encodeURIComponent(fullShareText)}`;
       if (confirm("Link copied! Open WhatsApp to share now?")) {
         window.open(waFallback, "_blank");
       }
