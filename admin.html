@@ -124,17 +124,30 @@
     <div id="adminDashboard" class="hidden space-y-5">
       <div class="space-y-2">
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/25">
-            <p class="text-[10px] uppercase text-rose-200/70">Total Revenue</p>
+          <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/25 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-[10px] uppercase text-rose-200/70">Total Revenue</p>
+              <button type="button" onclick="openStatsAdjustModal('revenue')" title="Edit Revenue Adjustment"
+                class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-extrabold text-[#F3E5AB] border border-[#D4AF37]/30">Edit</button>
+            </div>
             <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">₹0</p>
+            <p id="statRevenueSub" class="hidden text-[9px] text-amber-200/80 truncate mt-0.5"></p>
           </div>
-          <button type="button" onclick="openOrdersWithFilter('All')"
-            class="text-left bg-[#240710] hover:bg-[#320A17] p-3 rounded-2xl border border-[#D4AF37]/35 transition">
-            <p class="text-[10px] uppercase text-rose-200/70">Total Orders ↗</p>
-            <p id="statOrders" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</p>
-          </button>
+          <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/35 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <button type="button" onclick="openOrdersWithFilter('All')" class="text-left text-[10px] uppercase text-rose-200/70 hover:text-white">
+                Total Orders ↗
+              </button>
+              <button type="button" onclick="openStatsAdjustModal('orders')" title="Edit Order Count Adjustment"
+                class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-extrabold text-[#F3E5AB] border border-[#D4AF37]/30">Edit</button>
+            </div>
+            <button type="button" onclick="openOrdersWithFilter('All')" class="text-left mt-0.5">
+              <p id="statOrders" class="text-lg sm:text-xl font-extrabold text-white">0</p>
+            </button>
+            <p id="statOrdersSub" class="hidden text-[9px] text-amber-200/80 truncate mt-0.5"></p>
+          </div>
           <button type="button" onclick="switchAdminTab('catalog')"
-            class="text-left bg-[#240710] hover:bg-[#320A17] p-3 rounded-2xl border border-[#D4AF37]/25 transition">
+            class="text-left bg-[#240710] hover:bg-[#320A17] p-3 rounded-2xl border border-[#D4AF37]/25 transition flex flex-col justify-between">
             <p class="text-[10px] uppercase text-rose-200/70">Live Items ↗</p>
             <p id="statProducts" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
           </button>
@@ -490,6 +503,163 @@
   </main>
 
   
+
+  <!-- Edit Total Revenue / Total Orders Modal -->
+  <div id="statsAdjustModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
+      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="statsAdjustTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Edit Revenue &amp; Orders</h3>
+          <p class="text-[11px] text-rose-200/75">Adjust counters, add manual offline/shop order, or edit existing orders</p>
+        </div>
+        <button type="button" onclick="closeStatsAdjustModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="switchStatsMode('adjust')" id="statsModeBtnAdjust"
+            class="py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs">✏️ Adjust Totals (+/- or Set)</button>
+          <button type="button" onclick="switchStatsMode('manualOrder')" id="statsModeBtnManual"
+            class="py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/30 font-bold text-xs">➕ Add Manual Order</button>
+        </div>
+
+        <div id="statsModeAdjustPanel" class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+              <p class="text-[10px] text-rose-200/70">Live Firestore Revenue</p>
+              <p id="rawFirestoreRevenueText" class="text-sm font-extrabold text-emerald-400 mt-0.5">₹0</p>
+            </div>
+            <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+              <p class="text-[10px] text-rose-200/70">Live Firestore Orders</p>
+              <p id="rawFirestoreOrdersText" class="text-sm font-extrabold text-sky-300 mt-0.5">0</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold text-rose-200/85">Revenue Adjustment (₹) — Positive adds, Negative subtracts</label>
+            <input id="adjRevenueOffsetInput" type="number" step="1" placeholder="e.g. 500 or -100"
+              class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" onclick="setTargetRevenueTotal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3E5AB]">Set Exact Revenue Total</button>
+              <button type="button" onclick="document.getElementById('adjRevenueOffsetInput').value = '0';" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-200">Reset Offset (0)</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-semibold text-rose-200/85">Orders Count Adjustment — Positive adds, Negative subtracts</label>
+            <input id="adjOrdersOffsetInput" type="number" step="1" placeholder="e.g. 2 or -1"
+              class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" onclick="setTargetOrdersTotal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3E5AB]">Set Exact Orders Count</button>
+              <button type="button" onclick="document.getElementById('adjOrdersOffsetInput').value = '0';" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-200">Reset Offset (0)</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveStatsAdjustments()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+            Save Revenue &amp; Orders Adjustment
+          </button>
+        </div>
+
+        <div id="statsModeManualPanel" class="hidden bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
+          <p class="font-bold text-[#F3E5AB] text-xs">Add Offline / Shop / WhatsApp Order to Firestore</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-rose-200/75">Customer Name *</label>
+              <input id="manOrdName" type="text" placeholder="e.g. Priya Kumari" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-rose-200/75">10-Digit Mobile *</label>
+              <input id="manOrdPhone" type="tel" maxlength="10" placeholder="9876543210" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-rose-200/75">Product / Item Name *</label>
+              <input id="manOrdItemName" type="text" placeholder="e.g. Bridal Chooda Set" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-rose-200/75">Amount (₹) *</label>
+              <input id="manOrdTotal" type="number" min="1" placeholder="499" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-rose-200/75">Status</label>
+              <select id="manOrdStatus" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Delivered">Delivered</option>
+                <option value="Order Placed">Order Placed</option>
+                <option value="Packed">Packed</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-rose-200/75">Address / Note</label>
+              <input id="manOrdAddress" type="text" placeholder="Bhagalpur Shop / Address" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="createManualAdminOrder()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+            + Create Order &amp; Update Totals
+          </button>
+        </div>
+
+        <div class="pt-1 flex justify-between items-center text-[11px]">
+          <span class="text-rose-200/70">Want to edit or delete individual orders?</span>
+          <button type="button" onclick="closeStatsAdjustModal(); openOrdersWithFilter('All');" class="text-[#F3E5AB] font-extrabold underline">
+            Open Customer Orders →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Existing Customer Order Modal -->
+  <div id="editOrderModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
+      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#F3E5AB]">Edit Customer Order</h3>
+          <p id="editOrdCodeSub" class="text-[11px] text-rose-200/75">Update order amount, customer info or status</p>
+        </div>
+        <button type="button" onclick="closeEditOrderModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs">
+        <input type="hidden" id="editOrdDocId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[10px] text-rose-200/80">Customer Name *</label>
+            <input id="editOrdName" type="text" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-rose-200/80">Mobile Number *</label>
+            <input id="editOrdPhone" type="tel" maxlength="10" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-[10px] text-rose-200/80">Address</label>
+            <input id="editOrdAddress" type="text" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-rose-200/80">Order Total Amount (₹) *</label>
+            <input id="editOrdTotal" type="number" min="0" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-rose-200/80">Order Status</label>
+            <select id="editOrdStatus" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="Order Placed">Order Placed</option>
+              <option value="Packed">Packed</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="deleteSingleOrderFromModal()" class="py-2.5 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-500/40 font-extrabold text-xs">
+            🗑 Delete Order
+          </button>
+          <button type="button" onclick="saveEditedOrder()" class="py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">
+            💾 Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Ordered Product Detail Modal inside Admin -->
   <div id="orderItemDetailModal" class="fixed inset-0 z-50 bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
@@ -1532,9 +1702,14 @@
                 `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
               ).join("")}
             </select>
-            <button type="button" onclick="sendWhatsAppStatusUpdate('${o.id}')" class="bg-[#25D366] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">
-              Send WhatsApp Update
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditOrderModal('${escAttr(o.id)}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F3E5AB] border border-[#D4AF37]/30 font-bold text-xs">
+                Edit Order
+              </button>
+              <button type="button" onclick="sendWhatsAppStatusUpdate('${o.id}')" class="bg-[#25D366] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">
+                Send WhatsApp Update
+              </button>
+            </div>
           </div>
         </div>
       `).join("");
@@ -1870,8 +2045,18 @@
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
     };
 
+    function getRawFirestoreRevenue() {
+      return orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
+    }
+
     function updateAdminStats() {
-      const rev = orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
+      const rawRev = getRawFirestoreRevenue();
+      const rawOrdCount = orders.length;
+      const revOffset = Number(settings.revenueAdjustment || 0);
+      const ordOffset = Number(settings.ordersAdjustment || 0);
+      const rev = Math.max(0, rawRev + revOffset);
+      const totalOrdDisplay = Math.max(0, rawOrdCount + ordOffset);
+
       const pendingCount = orders.filter(o => {
         const st = (o.status || "Order Placed").trim();
         return st !== "Delivered" && st !== "Cancelled";
@@ -1885,13 +2070,196 @@
       const penEl = document.getElementById("statOrdersPending");
       const delEl = document.getElementById("statOrdersDelivered");
       const canEl = document.getElementById("statOrdersCancelled");
+      const rSub = document.getElementById("statRevenueSub");
+      const oSub = document.getElementById("statOrdersSub");
+
       if (rEl) rEl.textContent = `₹${rev}`;
-      if (oEl) oEl.textContent = orders.length;
+      if (oEl) oEl.textContent = totalOrdDisplay;
       if (pEl) pEl.textContent = products.length;
       if (penEl) penEl.textContent = pendingCount;
       if (delEl) delEl.textContent = deliveredCount;
       if (canEl) canEl.textContent = cancelledCount;
+
+      if (rSub) {
+        if (revOffset !== 0) {
+          rSub.textContent = `${revOffset > 0 ? "+" : ""}₹${revOffset} adj`;
+          rSub.classList.remove("hidden");
+        } else {
+          rSub.classList.add("hidden");
+        }
+      }
+      if (oSub) {
+        if (ordOffset !== 0) {
+          oSub.textContent = `${ordOffset > 0 ? "+" : ""}${ordOffset} adj`;
+          oSub.classList.remove("hidden");
+        } else {
+          oSub.classList.add("hidden");
+        }
+      }
     }
+
+    window.openStatsAdjustModal = function (focusField) {
+      const rawRev = getRawFirestoreRevenue();
+      const rawOrd = orders.length;
+      const revOff = Number(settings.revenueAdjustment || 0);
+      const ordOff = Number(settings.ordersAdjustment || 0);
+
+      document.getElementById("rawFirestoreRevenueText").textContent = `₹${rawRev}`;
+      document.getElementById("rawFirestoreOrdersText").textContent = String(rawOrd);
+      document.getElementById("adjRevenueOffsetInput").value = String(revOff);
+      document.getElementById("adjOrdersOffsetInput").value = String(ordOff);
+      document.getElementById("statsAdjustTitle").textContent =
+        focusField === "orders" ? "Edit Total Orders" : "Edit Total Revenue";
+
+      switchStatsMode("adjust");
+      const modal = document.getElementById("statsAdjustModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeStatsAdjustModal = function () {
+      const modal = document.getElementById("statsAdjustModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    };
+
+    window.switchStatsMode = function (mode) {
+      const adjPanel = document.getElementById("statsModeAdjustPanel");
+      const manPanel = document.getElementById("statsModeManualPanel");
+      const adjBtn = document.getElementById("statsModeBtnAdjust");
+      const manBtn = document.getElementById("statsModeBtnManual");
+      if (mode === "manualOrder") {
+        adjPanel.classList.add("hidden");
+        manPanel.classList.remove("hidden");
+        manBtn.className = "py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs";
+        adjBtn.className = "py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/30 font-bold text-xs";
+      } else {
+        manPanel.classList.add("hidden");
+        adjPanel.classList.remove("hidden");
+        adjBtn.className = "py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs";
+        manBtn.className = "py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/30 font-bold text-xs";
+      }
+    };
+
+    window.setTargetRevenueTotal = function () {
+      const target = prompt("Enter desired Total Revenue (₹):", String(Math.max(0, getRawFirestoreRevenue() + Number(settings.revenueAdjustment || 0))));
+      if (target === null) return;
+      const numTarget = Number(target);
+      if (isNaN(numTarget) || numTarget < 0) return alert("Enter a valid amount.");
+      document.getElementById("adjRevenueOffsetInput").value = String(numTarget - getRawFirestoreRevenue());
+    };
+
+    window.setTargetOrdersTotal = function () {
+      const target = prompt("Enter desired Total Orders count:", String(Math.max(0, orders.length + Number(settings.ordersAdjustment || 0))));
+      if (target === null) return;
+      const numTarget = parseInt(target, 10);
+      if (isNaN(numTarget) || numTarget < 0) return alert("Enter a valid number.");
+      document.getElementById("adjOrdersOffsetInput").value = String(numTarget - orders.length);
+    };
+
+    window.saveStatsAdjustments = async function () {
+      const revOff = Number(document.getElementById("adjRevenueOffsetInput").value || 0);
+      const ordOff = Number(document.getElementById("adjOrdersOffsetInput").value || 0);
+      if (isNaN(revOff) || isNaN(ordOff)) return alert("Please enter valid numbers.");
+      settings.revenueAdjustment = revOff;
+      settings.ordersAdjustment = ordOff;
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      updateAdminStats();
+      closeStatsAdjustModal();
+      alert("Revenue & Orders totals updated!");
+    };
+
+    window.createManualAdminOrder = async function () {
+      const name = document.getElementById("manOrdName").value.trim();
+      const phone = document.getElementById("manOrdPhone").value.replace(/\D/g, "").slice(-10);
+      const itemName = document.getElementById("manOrdItemName").value.trim();
+      const total = Number(document.getElementById("manOrdTotal").value || 0);
+      const status = document.getElementById("manOrdStatus").value || "Delivered";
+      const address = document.getElementById("manOrdAddress").value.trim() || "Bhagalpur Store";
+
+      if (!name || phone.length < 10 || !itemName || total <= 0) {
+        return alert("Please fill Customer Name, 10-digit Mobile, Item Name and valid Amount.");
+      }
+
+      const orderCode = "RHB-" + Math.floor(1000 + Math.random() * 9000);
+      await addDoc(collection(db, "orders"), {
+        orderCode,
+        customerName: name,
+        customerPhone: phone,
+        address,
+        items: [{ id: "manual", name: itemName, price: total, qty: 1, variant: "", image: "" }],
+        subtotal: total,
+        deliveryFee: 0,
+        total,
+        paymentMethod: "Store / Manual",
+        status,
+        createdAt: new Date()
+      });
+
+      document.getElementById("manOrdName").value = "";
+      document.getElementById("manOrdPhone").value = "";
+      document.getElementById("manOrdItemName").value = "";
+      document.getElementById("manOrdTotal").value = "";
+      document.getElementById("manOrdAddress").value = "";
+      closeStatsAdjustModal();
+      switchAdminTab("orders");
+      alert("Manual order added!");
+    };
+
+    window.openEditOrderModal = function (orderId) {
+      const ord = orders.find(o => o.id === orderId);
+      if (!ord) return;
+      document.getElementById("editOrdDocId").value = ord.id;
+      document.getElementById("editOrdCodeSub").textContent = `${ord.orderCode || "Order"} • Edit Details`;
+      document.getElementById("editOrdName").value = ord.customerName || "";
+      document.getElementById("editOrdPhone").value = ord.customerPhone || "";
+      document.getElementById("editOrdAddress").value = ord.address || "";
+      document.getElementById("editOrdTotal").value = Number(ord.total || 0);
+      document.getElementById("editOrdStatus").value = ord.status || "Order Placed";
+
+      const modal = document.getElementById("editOrderModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeEditOrderModal = function () {
+      const modal = document.getElementById("editOrderModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    };
+
+    window.saveEditedOrder = async function () {
+      const docId = document.getElementById("editOrdDocId").value;
+      if (!docId) return;
+      const name = document.getElementById("editOrdName").value.trim();
+      const phone = document.getElementById("editOrdPhone").value.trim();
+      const address = document.getElementById("editOrdAddress").value.trim();
+      const total = Number(document.getElementById("editOrdTotal").value || 0);
+      const status = document.getElementById("editOrdStatus").value || "Order Placed";
+      if (!name || phone.length < 10) return alert("Enter valid Customer Name and Mobile Number.");
+
+      await updateDoc(doc(db, "orders", docId), {
+        customerName: name,
+        customerPhone: phone,
+        address,
+        total,
+        status
+      });
+      closeEditOrderModal();
+      alert("Order updated!");
+    };
+
+    window.deleteSingleOrderFromModal = async function () {
+      const docId = document.getElementById("editOrdDocId").value;
+      if (!docId) return;
+      if (!confirm("Are you sure you want to delete this order permanently?")) return;
+      await deleteDoc(doc(db, "orders", docId));
+      closeEditOrderModal();
+    };
 
     window.handleQrPhotoUpload = async function (e) {
       const file = e.target.files[0];
