@@ -192,12 +192,12 @@
   </section>
 
   <!-- Main Catalog -->
-  <main id="catalogSection" class="max-w-6xl mx-auto w-full px-3.5 pt-4 flex-1">
+  <main id="catalogSection" class="max-w-6xl mx-auto w-full px-3.5 pt-3 flex-1">
+    <div class="text-center mb-2.5">
+      <h2 id="activeHeading" class="brand-serif text-xl sm:text-3xl font-bold text-[#3B0918] leading-snug whitespace-nowrap overflow-x-auto no-scrollbar">Trending Now</h2>
+      <p id="activeSubHeading" class="text-xs text-stone-500 whitespace-nowrap">Showing authentic items</p>
+    </div>
     <div class="flex items-center justify-between gap-2 mb-2.5">
-      <div class="min-w-0">
-        <h2 id="activeHeading" class="brand-serif text-2xl sm:text-3xl font-bold text-[#3B0918] truncate">Trending Now</h2>
-        <p id="activeSubHeading" class="text-xs text-stone-500">Showing authentic items</p>
-      </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button type="button" onclick="openFilterDrawer()"
           class="relative flex items-center gap-1.5 bg-white border border-[#DFCBB7] hover:border-[#6B142F] rounded-full px-3 py-1.5 text-xs font-extrabold text-[#3B0918] shadow-2xs transition">
@@ -223,6 +223,10 @@
       <button type="button" onclick="openFilterDrawer('category')" id="qfCatBtn"
         class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
         Category ▾
+      </button>
+      <button type="button" onclick="openFilterDrawer('subType')" id="qfSubTypeBtn"
+        class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
+        Type ▾
       </button>
       <button type="button" onclick="openFilterDrawer('price')" id="qfPriceBtn"
         class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
@@ -257,29 +261,30 @@
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
   </button>
 
-  <!-- Fixed Bottom Mobile Navigation -->
+  <!-- Fixed Bottom Mobile Navigation (With Flipkart-Style Customer Account) -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8D8C8] px-2 py-1.5 shadow-lg">
     <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center">
       <button onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-[#6B142F]">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg>
-        <span class="text-[10px] font-bold mt-0.5">Home</span>
+        <span data-i18n="navHome" class="text-[10px] font-bold mt-0.5">Home</span>
       </button>
       <button onclick="openCategoryDrawer()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Categories</span>
+        <span data-i18n="navCategories" class="text-[10px] font-semibold mt-0.5">Categories</span>
       </button>
-      <button onclick="document.getElementById('searchInput').focus(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Search</span>
+      <button onclick="openAccountModal()" class="relative flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
+        <span id="accountLoggedDot" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+        <span id="navAccountLabel" data-i18n="navAccount" class="text-[10px] font-semibold mt-0.5">Account</span>
       </button>
       <button onclick="openTrackModal()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Track Order</span>
+        <span data-i18n="navTrack" class="text-[10px] font-semibold mt-0.5">Track Order</span>
       </button>
       <button onclick="openCart()" class="relative flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
         <span id="cartCountBottom" class="absolute top-0.5 right-4 bg-[#6B142F] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-        <span class="text-[10px] font-semibold mt-0.5">Bag</span>
+        <span data-i18n="navBag" class="text-[10px] font-semibold mt-0.5">Bag</span>
       </button>
     </div>
   </nav>
@@ -393,6 +398,27 @@
     </div>
   </div>
 
+  <!-- Flipkart-Style Fullscreen Zoom Lightbox Modal -->
+  <div id="imageZoomLightbox" class="fixed inset-0 z-[80] bg-black/95 hidden flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <span id="zoomCounterBadge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn"
+          class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-[#F3E5AB]">
+          🔍 2x Zoom
+        </button>
+        <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-auto my-3 relative">
+      <button type="button" onclick="prevLightboxImg()" class="fixed left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">‹</button>
+      <img id="lightboxMainImg" src="" alt="Zoomed Product" onclick="toggleLightboxZoomLevel()"
+        class="max-h-[75vh] max-w-full object-contain rounded-xl transition-transform duration-200 cursor-zoom-in" />
+      <button type="button" onclick="nextLightboxImg()" class="fixed right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">›</button>
+    </div>
+    <div id="lightboxThumbStrip" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+  </div>
+
   <!-- Shopping Bag & Hybrid Checkout Modal -->
   <div id="cartModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[93vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
@@ -504,6 +530,215 @@
         <div id="trackResultsBox" class="max-h-80 overflow-y-auto space-y-2.5 text-xs text-stone-500">
           <p class="text-center py-6">Enter your registered mobile number to see live packing &amp; delivery status.</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flipkart-Style Customer Account Modal -->
+  <div id="customerAccountModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FCF9F6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <!-- Top Header -->
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="accAvatarCircle" class="w-11 h-11 rounded-full gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-base shrink-0 shadow">
+            👤
+          </div>
+          <div class="min-w-0">
+            <h3 id="accHeaderName" class="brand-serif text-xl font-bold leading-tight truncate">Welcome, Guest</h3>
+            <p id="accHeaderSub" class="text-[11px] text-[#F3E5AB] truncate">Login to manage orders, addresses &amp; profile</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold shrink-0">&times;</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 overflow-y-auto flex-1 space-y-3.5 text-xs">
+        <!-- Customer Login / Signup Box (Visible when logged out) -->
+        <div id="accLoginCard" class="bg-white p-4 rounded-2xl border border-[#E8D8C8] space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-extrabold text-[#3B0918]">Customer Login / Quick Sign Up</p>
+              <p class="text-[11px] text-stone-500">Apne mobile number se login karein — orders &amp; address auto-save honge</p>
+            </div>
+            <span class="text-xl">🛍️</span>
+          </div>
+          <div class="space-y-2">
+            <input id="accLoginName" type="text" placeholder="Your Full Name *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
+            <input id="accLoginPhone" type="tel" maxlength="10" placeholder="10-Digit Mobile Number *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
+          </div>
+          <button type="button" onclick="loginCustomerAccount()" class="w-full py-3 rounded-xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">
+            Continue to My Account →
+          </button>
+        </div>
+
+        <!-- Flipkart-Style Quick Action Grid (MY ORDERS + WISHLIST) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openAccountSubSection('orders')"
+            class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#6B142F] flex items-center justify-center text-base shrink-0">📦</span>
+            <div class="min-w-0">
+              <p data-i18n="accMyOrders" class="font-extrabold text-[#241016] text-xs truncate">My Orders</p>
+              <p id="accOrderCountSub" class="text-[10px] text-stone-500 truncate">Track &amp; view items</p>
+            </div>
+          </button>
+          <button type="button" onclick="closeAccountModal(); toggleWishlistFilter(); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});"
+            class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#8E6518] flex items-center justify-center text-base shrink-0">❤️</span>
+            <div class="min-w-0">
+              <p data-i18n="accWishlist" class="font-extrabold text-[#241016] text-xs truncate">Wishlist</p>
+              <p id="accWishCountSub" class="text-[10px] text-stone-500 truncate">0 saved items</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Account Settings Menu List (Flipkart Style) -->
+        <div class="bg-white rounded-2xl border border-[#E8D8C8] divide-y divide-[#EFE3D6] overflow-hidden shadow-2xs">
+          <div class="px-3.5 py-2 bg-[#FBF4E9] text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">
+            Account Settings
+          </div>
+
+          <!-- Edit Profile -->
+          <button type="button" onclick="openAccountSubSection('profile')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">👤</span>
+              <div>
+                <p data-i18n="accEditProfile" class="font-bold text-[#241016]">Edit Profile</p>
+                <p id="accProfileSummary" class="text-[10px] text-stone-500">Name, mobile number &amp; email</p>
+              </div>
+            </div>
+            <span class="text-stone-400 font-bold">›</span>
+          </button>
+
+          <!-- Saved Addresses -->
+          <button type="button" onclick="openAccountSubSection('address')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">📍</span>
+              <div>
+                <p data-i18n="accSavedAddress" class="font-bold text-[#241016]">Saved Addresses</p>
+                <p id="accAddressSummary" class="text-[10px] text-stone-500">Manage delivery addresses</p>
+              </div>
+            </div>
+            <span class="text-stone-400 font-bold">›</span>
+          </button>
+
+          <!-- Select Language -->
+          <button type="button" onclick="openAccountSubSection('language')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">🌐</span>
+              <div>
+                <p data-i18n="accLanguage" class="font-bold text-[#241016]">Select Language</p>
+                <p id="accLangSummary" class="text-[10px] text-stone-500">English / हिंदी (Hindi)</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold text-[#6B142F] bg-rose-50 px-2 py-0.5 rounded-full" id="accCurrentLangBadge">English</span>
+          </button>
+        </div>
+
+        <!-- Expandable Sub-Panels inside Account (My Orders / Edit Profile / Saved Address / Language) -->
+        <!-- 1. My Orders Panel -->
+        <div id="accPanelOrders" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">📦 My Orders</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div id="accOrdersList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+
+        <!-- 2. Edit Profile Panel -->
+        <div id="accPanelProfile" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">👤 Edit Profile</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div class="space-y-2">
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Full Name *</label>
+              <input id="editProfName" type="text" placeholder="Enter your name" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Mobile Number *</label>
+              <input id="editProfPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Email ID (Optional)</label>
+              <input id="editProfEmail" type="email" placeholder="e.g. name@gmail.com" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="saveCustomerProfile()" class="w-full py-2.5 rounded-xl bg-[#6B142F] text-white font-extrabold text-xs">
+              Save Profile Details
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Saved Addresses Panel -->
+        <div id="accPanelAddress" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">📍 Saved Addresses</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div id="accSavedAddressesList" class="space-y-2"></div>
+          <div class="pt-2 border-t border-stone-100 space-y-2">
+            <p class="text-[11px] font-bold text-[#5A0E24]">+ Add New Address</p>
+            <div class="flex gap-1.5">
+              <select id="newAddrLabel" class="border border-[#DFCBB7] rounded-xl px-2.5 py-2 text-xs bg-[#FCF9F6]">
+                <option value="Home">🏠 Home</option>
+                <option value="Work">🏢 Work</option>
+                <option value="Other">📍 Other</option>
+              </select>
+              <input id="newAddrText" type="text" placeholder="House/Mohalla, Landmark, Bhagalpur..." class="flex-1 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="addCustomerAddress()" class="w-full py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs">
+              Save Address
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Language Change Panel -->
+        <div id="accPanelLanguage" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">🌐 Choose Language / भाषा चुनें</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setStoreLanguage('en')" id="langBtnEn"
+              class="p-3 rounded-xl border-2 border-[#6B142F] bg-rose-50/60 text-left">
+              <p class="font-extrabold text-xs text-[#3B0918]">English</p>
+              <p class="text-[10px] text-stone-500">Default Store Language</p>
+            </button>
+            <button type="button" onclick="setStoreLanguage('hi')" id="langBtnHi"
+              class="p-3 rounded-xl border border-[#DFCBB7] bg-white text-left">
+              <p class="font-extrabold text-xs text-[#3B0918]">हिंदी (Hindi)</p>
+              <p class="text-[10px] text-stone-500">आसान हिंदी में देखें</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Follow Us On Social Links -->
+        <div class="bg-white p-3.5 rounded-2xl border border-[#E8D8C8] space-y-2.5 shadow-2xs">
+          <p data-i18n="accFollowUs" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">Follow Us On</p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <a id="socialIgLink" href="https://instagram.com" target="_blank" rel="noopener"
+              class="p-2.5 rounded-xl bg-gradient-to-tr from-amber-50 via-rose-50 to-purple-50 border border-rose-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">📸</span>
+              <span class="text-[11px] font-extrabold text-[#5A0E24]">Instagram</span>
+            </a>
+            <a id="socialFbLink" href="https://facebook.com" target="_blank" rel="noopener"
+              class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">📘</span>
+              <span class="text-[11px] font-extrabold text-blue-900">Facebook</span>
+            </a>
+            <button type="button" onclick="openDirectWhatsApp()"
+              class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">💬</span>
+              <span class="text-[11px] font-extrabold text-emerald-900">WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Logout Button (Shown only when customer is logged in) -->
+        <button type="button" id="accLogoutBtn" onclick="logoutCustomerAccount()"
+          class="hidden w-full py-3 rounded-2xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-extrabold text-xs shadow-2xs transition">
+          🚪 Log Out from Account
+        </button>
       </div>
     </div>
   </div>
@@ -622,20 +857,23 @@
                 <input id="prodStock" required type="number" min="0" value="15" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
-                <label class="text-[11px] font-semibold text-rose-200/80">Direct Gallery Product Photo Upload</label>
-                <input id="prodImageFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)"
+                <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Select 1 or Multiple Photos — Max 5)</label>
+                <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                   class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-semibold text-rose-200/80">Short Description / Key Notes (Optional)</label>
+                <input id="prodDescriptionInput" type="text" placeholder="e.g. Long-lasting smudge-proof finish, bridal wear special" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
               </div>
             </div>
 
-            <!-- Uploaded Image Preview -->
-            <div id="prodImgPreviewBox" class="hidden flex items-center gap-3 bg-[#1F070E] p-2.5 rounded-xl border border-[#D4AF37]/25">
-              <img id="prodImgPreview" src="" alt="Preview" class="w-14 h-14 rounded-lg object-cover" />
-              <div class="flex-1 text-xs">
-                <p class="font-bold text-[#F3E5AB]">Product Image Ready</p>
-                <p class="text-[10px] text-rose-200/70">Compressed &amp; ready for live store</p>
+            <!-- Uploaded Multi-Image Preview Strip -->
+            <div id="prodImgPreviewBox" class="hidden bg-[#1F070E] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-[#F3E5AB]">Uploaded Product Gallery (<span id="prodImgCountLabel">0</span>/5)</p>
+                <button type="button" onclick="clearProductImage()" class="text-[11px] text-rose-400 underline">Remove All</button>
               </div>
-              <button type="button" onclick="clearProductImage()" class="text-xs text-rose-400 underline">Remove</button>
+              <div id="prodMultiImgStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
             </div>
 
             <!-- Smart Category-Driven Variants Box (Automatically shows Sizes for Bangles, Shades for Makeup, etc.) -->
@@ -864,6 +1102,10 @@
               <input id="setShopName" type="text" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Header Tagline</label>
+              <input id="setStoreTagline" type="text" placeholder="BHAGALPUR • BRIDAL & BEAUTY STORE" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Owner WhatsApp / Call Number (with 91)</label>
               <input id="setWhatsapp" type="text" placeholder="919876543210" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
@@ -891,6 +1133,14 @@
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Shop Timings</label>
               <input id="setShopHours" type="text" placeholder="10:00 AM – 9:00 PM (All Days)" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Instagram Page Link (Follow Us On)</label>
+              <input id="setInstagramUrl" type="url" placeholder="https://instagram.com/yourpage" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Facebook Page Link (Follow Us On)</label>
+              <input id="setFacebookUrl" type="url" placeholder="https://facebook.com/yourpage" class="w-full mt-1 bg-[#1F070E] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Admin Secret PIN</label>
@@ -1094,6 +1344,10 @@
     let selectedPaymentMethod = "WhatsApp / COD";
     let uploadedPaymentScreenshot = "";
     let tempProductImage = "";
+    let tempProductImages = [];
+    let activeDetailImages = [];
+    let activeDetailImgIndex = 0;
+    let lightboxZoomed = false;
     let tempAdminShades = [];
     let tempCustomSpecs = [];
 
@@ -1289,6 +1543,9 @@
       deliveryFee: 30,
       physicalAddress: "Main Market, Bhagalpur, Bihar",
       shopHours: "10:00 AM – 9:00 PM (All Days)",
+      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
+      instagramUrl: "https://instagram.com",
+      facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
       banners: structuredClone(DEFAULT_BANNERS),
       brands: structuredClone(DEFAULT_BRANDS)
@@ -1479,6 +1736,12 @@
     function applySettingsUI() {
       const minFree = Number(settings.freeDeliveryMin ?? 499);
       document.getElementById("storeNameDisplay").textContent = settings.shopName.replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
+      if (document.getElementById("storeTaglineDisplay")) {
+        document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      }
+      if (document.getElementById("setStoreTagline")) {
+        document.getElementById("setStoreTagline").value = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      }
       document.getElementById("checkoutUpiText").textContent = settings.upiId || "rhbcosmatic@upi";
 
       document.getElementById("setShopName").value = settings.shopName || "";
@@ -1489,6 +1752,10 @@
       document.getElementById("setDeliveryFee").value = Number(settings.deliveryFee ?? 30);
       document.getElementById("setPhysicalAddress").value = settings.physicalAddress || "";
       document.getElementById("setShopHours").value = settings.shopHours || "";
+      if (document.getElementById("setInstagramUrl")) document.getElementById("setInstagramUrl").value = settings.instagramUrl || "";
+      if (document.getElementById("setFacebookUrl")) document.getElementById("setFacebookUrl").value = settings.facebookUrl || "";
+      if (document.getElementById("socialIgLink")) document.getElementById("socialIgLink").href = settings.instagramUrl || "https://instagram.com";
+      if (document.getElementById("socialFbLink")) document.getElementById("socialFbLink").href = settings.facebookUrl || "https://facebook.com";
 
       if (settings.qrImage) {
         document.getElementById("settingsQrPreview").src = settings.qrImage;
@@ -1638,77 +1905,16 @@
     }
 
     function buildAvailableFacetsForCurrentProducts() {
-      const scope = getBaseScopeProducts();
-      const brandScope = activeBrand !== "All"
-        ? scope.filter(p => ((p.specs && p.specs.brand) || "").trim().toLowerCase() === activeBrand.toLowerCase())
-        : scope;
-      const catScope = activeCategory !== "All"
-        ? brandScope.filter(p => activeCategory === "99 Store" ? (Number(p.price) || 0) <= 99 : p.category === activeCategory)
-        : brandScope;
-
-      const facets = [];
-
-      // 1. Brand facet (show brands that actually have products in current category/search)
-      const brandNamesInProducts = new Set(
-        scope.map(p => ((p.specs && p.specs.brand) || "").trim()).filter(Boolean)
-      );
-      if (brandNamesInProducts.size > 0 || activeBrand !== "All") {
-        facets.push({ key: "brand", label: "Brand", active: activeBrand !== "All" });
-      }
-
-      // 2. Category facet (only categories that have products in current brand/search)
-      const catsInProducts = new Set(brandScope.map(p => p.category).filter(Boolean));
-      const has99Items = brandScope.some(p => (Number(p.price) || 0) <= 99);
-      if (catsInProducts.size > 0 || has99Items || activeCategory !== "All") {
-        facets.push({ key: "category", label: "Category", active: activeCategory !== "All" });
-      }
-
-      // 3. Type / Variety facet (only if products in current brand/category have subTypes)
-      const subTypesInScope = new Set(catScope.map(p => (p.subType || "").trim()).filter(Boolean));
-      if (subTypesInScope.size > 0 || activeSubType !== "All") {
-        facets.push({ key: "subType", label: "Type / Variety", active: activeSubType !== "All" });
-      }
-
-      // 4. Price Range facet (always relevant when products exist)
-      if (catScope.length > 0) {
-        facets.push({ key: "price", label: "Price", active: filterPriceRange !== "all" });
-      }
-
-      // 5. Size facet (ONLY show if products in current brand/category actually have sizes like bangles/chooda!)
-      const sizesInScope = new Set();
-      catScope.forEach(p => {
-        if (Array.isArray(p.sizes)) p.sizes.forEach(sz => { if (String(sz).trim()) sizesInScope.add(String(sz).trim()); });
-      });
-      if (sizesInScope.size > 0 || filterSize !== "All") {
-        facets.push({ key: "size", label: "Size", active: filterSize !== "All" });
-      }
-
-      // 6. Color / Shade facet (ONLY show if products in current brand/category actually have shades!)
-      const shadesInScope = new Map();
-      catScope.forEach(p => {
-        if (Array.isArray(p.shades)) {
-          p.shades.forEach(sh => {
-            if (sh && sh.name) shadesInScope.set(sh.name.trim(), sh.hex || "#6B142F");
-          });
-        }
-      });
-      if (shadesInScope.size > 0 || (typeof filterShade !== "undefined" && filterShade !== "All")) {
-        facets.push({ key: "shade", label: "Shade / Color", active: typeof filterShade !== "undefined" && filterShade !== "All" });
-      }
-
-      // 7. Discount facet (ONLY show if any product in scope has a discount > 0)
-      const hasDiscounts = catScope.some(p => (Number(p.mrp) || 0) > (Number(p.price) || 0));
-      if (hasDiscounts || filterMinDiscount > 0) {
-        facets.push({ key: "discount", label: "Discount", active: filterMinDiscount > 0 });
-      }
-
-      // 8. Availability facet (ONLY show if there are out-of-stock items or filter is active)
-      const hasOutOfStock = catScope.some(p => Number(p.stock) <= 0);
-      if (hasOutOfStock || filterInStockOnly) {
-        facets.push({ key: "availability", label: "Availability", active: filterInStockOnly });
-      }
-
-      return facets;
+      return [
+        { key: "brand", label: "Brand", active: activeBrand !== "All" },
+        { key: "category", label: "Category", active: activeCategory !== "All" },
+        { key: "subType", label: "Type / Variety", active: activeSubType !== "All" },
+        { key: "price", label: "Price", active: filterPriceRange !== "all" },
+        { key: "size", label: "Size", active: filterSize !== "All" },
+        { key: "shade", label: "Shade / Color", active: typeof filterShade !== "undefined" && filterShade !== "All" },
+        { key: "discount", label: "Discount", active: filterMinDiscount > 0 },
+        { key: "availability", label: "Availability", active: filterInStockOnly }
+      ];
     }
 
     function updateQuickFilterBarUI() {
@@ -1752,6 +1958,14 @@
           : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
       }
 
+      const subTypeBtn = document.getElementById("qfSubTypeBtn");
+      if (subTypeBtn) {
+        subTypeBtn.textContent = activeSubType !== "All" ? `${activeSubType} ▾` : "Type ▾";
+        subTypeBtn.className = activeSubType !== "All"
+          ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
+          : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
+      }
+
       const priceLabels = { under99: "Under ₹99", "100to299": "₹100–₹299", "300to599": "₹300–₹599", "600plus": "₹600+" };
       const priceBtn = document.getElementById("qfPriceBtn");
       if (priceBtn) {
@@ -1764,10 +1978,8 @@
       const stockBtn = document.getElementById("qfStockBtn");
       if (stockBtn) {
         const hasOut = getBaseScopeProducts().some(p => Number(p.stock) <= 0);
-        stockBtn.classList.toggle("hidden", !hasOut && !filterInStockOnly);
-        stockBtn.className = (!hasOut && !filterInStockOnly)
-          ? "hidden"
-          : (filterInStockOnly
+        stockBtn.classList.remove("hidden");
+        stockBtn.className = (filterInStockOnly
               ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#3B0918] text-[#F3E5AB] whitespace-nowrap shrink-0"
               : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0");
       }
@@ -2470,6 +2682,80 @@
       }
     };
 
+    window.setDetailGallerySlide = function (idx) {
+      if (!activeDetailImages || activeDetailImages.length === 0) return;
+      activeDetailImgIndex = (idx + activeDetailImages.length) % activeDetailImages.length;
+      const mainImg = document.getElementById("fkDetailMainImg");
+      const counter = document.getElementById("fkGalleryCounter");
+      if (mainImg) mainImg.src = activeDetailImages[activeDetailImgIndex];
+      if (counter) counter.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
+
+      document.querySelectorAll(".fk-gallery-thumb").forEach((el, i) => {
+        el.className = i === activeDetailImgIndex
+          ? "fk-gallery-thumb w-14 h-14 rounded-xl object-cover border-2 border-[#6B142F] ring-2 ring-[#6B142F]/20 shrink-0 cursor-pointer bg-white"
+          : "fk-gallery-thumb w-14 h-14 rounded-xl object-cover border border-stone-200 opacity-75 hover:opacity-100 shrink-0 cursor-pointer bg-white";
+      });
+      document.querySelectorAll(".fk-gallery-dot").forEach((el, i) => {
+        el.className = i === activeDetailImgIndex
+          ? "fk-gallery-dot w-5 h-1.5 rounded-full bg-[#6B142F] transition-all"
+          : "fk-gallery-dot w-1.5 h-1.5 rounded-full bg-stone-300 transition-all";
+      });
+    };
+
+    window.openImageZoomLightbox = function (startIdx) {
+      if (!activeDetailImages || activeDetailImages.length === 0) return;
+      activeDetailImgIndex = typeof startIdx === "number" ? startIdx : activeDetailImgIndex;
+      lightboxZoomed = false;
+      updateLightboxUI();
+      document.getElementById("imageZoomLightbox").classList.remove("hidden");
+      document.getElementById("imageZoomLightbox").classList.add("flex");
+    };
+
+    window.closeImageZoomLightbox = function () {
+      lightboxZoomed = false;
+      document.getElementById("imageZoomLightbox").classList.add("hidden");
+      document.getElementById("imageZoomLightbox").classList.remove("flex");
+    };
+
+    window.toggleLightboxZoomLevel = function () {
+      lightboxZoomed = !lightboxZoomed;
+      updateLightboxUI();
+    };
+
+    window.nextLightboxImg = function () {
+      if (!activeDetailImages.length) return;
+      activeDetailImgIndex = (activeDetailImgIndex + 1) % activeDetailImages.length;
+      lightboxZoomed = false;
+      updateLightboxUI();
+    };
+
+    window.prevLightboxImg = function () {
+      if (!activeDetailImages.length) return;
+      activeDetailImgIndex = (activeDetailImgIndex - 1 + activeDetailImages.length) % activeDetailImages.length;
+      lightboxZoomed = false;
+      updateLightboxUI();
+    };
+
+    function updateLightboxUI() {
+      const img = document.getElementById("lightboxMainImg");
+      const badge = document.getElementById("zoomCounterBadge");
+      const btn = document.getElementById("zoomToggleBtn");
+      const strip = document.getElementById("lightboxThumbStrip");
+      if (img) {
+        img.src = activeDetailImages[activeDetailImgIndex] || "";
+        img.style.transform = lightboxZoomed ? "scale(1.85)" : "scale(1)";
+        img.style.cursor = lightboxZoomed ? "zoom-out" : "zoom-in";
+      }
+      if (badge) badge.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
+      if (btn) btn.textContent = lightboxZoomed ? "🔍 Reset 1x" : "🔍 2x Zoom";
+      if (strip) {
+        strip.innerHTML = activeDetailImages.map((u, i) => `
+          <img src="${u}" onclick="activeDetailImgIndex=${i}; lightboxZoomed=false; updateLightboxUI();"
+            class="w-12 h-12 rounded-lg object-cover border-2 cursor-pointer shrink-0 ${i === activeDetailImgIndex ? "border-[#D4AF37]" : "border-white/25 opacity-60"}" />
+        `).join("");
+      }
+    }
+
     window.openProductDetail = function (id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
@@ -2478,57 +2764,178 @@
       if (detailShareBtn) detailShareBtn.setAttribute("onclick", `shareProductWithStore('${escAttr(p.id)}')`);
       const mrp = Number(p.mrp) || 0;
       const price = Number(p.price) || 0;
+      const offPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
       const specs = p.specs || {};
       const shades = Array.isArray(p.shades) ? p.shades : [];
       const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+      const isWished = wishlist.includes(p.id);
+      const minFree = Number(settings.freeDeliveryMin ?? 499);
+
+      activeDetailImages = Array.isArray(p.images) && p.images.length > 0
+        ? [...p.images]
+        : (p.image ? [p.image] : []);
+      activeDetailImgIndex = 0;
+
+      const highlightEntries = Object.entries(specs)
+        .filter(([k, v]) => k !== "brand" && k !== "custom" && v && typeof v === "string")
+        .slice(0, 4);
+
+      const galleryHtml = activeDetailImages.length > 0 ? `
+        <div class="space-y-2.5">
+          <!-- Flipkart-Style Main Image Stage with Floating Wishlist, Share & Zoom -->
+          <div class="relative rounded-2xl overflow-hidden bg-white border border-[#E8D8C8] h-72 sm:h-80 flex items-center justify-center">
+            <img id="fkDetailMainImg" src="${activeDetailImages[0]}" alt="${p.name}"
+              onclick="openImageZoomLightbox(activeDetailImgIndex)"
+              class="w-full h-full object-contain p-2 cursor-zoom-in transition-all" />
+
+            ${offPct > 0 ? `<span class="absolute top-3 left-3 bg-[#D4AF37] text-[#2A0711] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">${offPct}% OFF</span>` : ""}
+
+            <!-- Floating Wishlist & Tap-to-Zoom Buttons -->
+            <div class="absolute top-3 right-3 flex flex-col gap-2">
+              <button type="button" onclick="toggleWish('${p.id}'); openProductDetail('${p.id}');" title="Wishlist"
+                class="w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] flex items-center justify-center shadow">
+                <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button type="button" onclick="openImageZoomLightbox(activeDetailImgIndex)" title="Zoom Fullscreen"
+                class="w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] text-[#3B0918] flex items-center justify-center shadow text-xs font-extrabold">
+                🔍
+              </button>
+            </div>
+
+            ${activeDetailImages.length > 1 ? `
+              <button type="button" onclick="setDetailGallerySlide(activeDetailImgIndex - 1)"
+                class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white font-bold flex items-center justify-center">‹</button>
+              <button type="button" onclick="setDetailGallerySlide(activeDetailImgIndex + 1)"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 text-white font-bold flex items-center justify-center">›</button>
+              <span id="fkGalleryCounter" class="absolute bottom-2.5 right-3 bg-black/60 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                1 / ${activeDetailImages.length}
+              </span>
+            ` : `
+              <span class="absolute bottom-2.5 right-3 bg-black/55 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+                Tap photo to zoom
+              </span>
+            `}
+          </div>
+
+          <!-- Flipkart-Style Thumbnail Strip & Dots -->
+          ${activeDetailImages.length > 1 ? `
+            <div class="flex items-center justify-center gap-1.5">
+              ${activeDetailImages.map((_, i) => `<span class="fk-gallery-dot ${i === 0 ? "w-5 h-1.5 bg-[#6B142F]" : "w-1.5 h-1.5 bg-stone-300"} rounded-full transition-all"></span>`).join("")}
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              ${activeDetailImages.map((u, i) => `
+                <img src="${u}" onclick="setDetailGallerySlide(${i})" alt="Angle ${i + 1}"
+                  class="fk-gallery-thumb w-14 h-14 rounded-xl object-cover shrink-0 cursor-pointer bg-white ${i === 0 ? "border-2 border-[#6B142F] ring-2 ring-[#6B142F]/20" : "border border-stone-200 opacity-75 hover:opacity-100"}" />
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      ` : `
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#F7E7DC] via-[#FBF3E4] to-[#EED6C4] border border-[#E8D8C8] h-52 flex flex-col items-center justify-center text-[#5A0E24] font-bold">
+          <span class="text-4xl mb-2">✨</span>
+          <span>${p.subType || p.category}</span>
+          <button type="button" onclick="toggleWish('${p.id}'); openProductDetail('${p.id}');"
+            class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] flex items-center justify-center shadow">
+            <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+      `;
 
       document.getElementById("productDetailBody").innerHTML = `
-        <div class="rounded-2xl overflow-hidden bg-[#FCF9F6] border border-[#E8D8C8]">
-          ${p.image
-            ? `<img src="${p.image}" alt="${p.name}" class="w-full max-h-72 object-contain mx-auto" />`
-            : `<div class="h-48 flex flex-col items-center justify-center text-[#5A0E24] font-bold"><span class="text-4xl mb-2">✨</span><span>${p.subType || p.category}</span></div>`}
-        </div>
-        <div>
+        ${galleryHtml}
+
+        <!-- Brand + Title + Flipkart Price & Discount Row -->
+        <div class="space-y-1.5">
           ${(() => {
             const bName = (specs.brand || "").trim();
             const bObj = getStoreBrands().find(b => (b.name || "").toLowerCase() === bName.toLowerCase());
             if (!bName) return "";
-            return `<div class="inline-flex items-center gap-2 bg-[#FBF4E9] border border-[#D4AF37]/50 px-2.5 py-1 rounded-full mb-1.5">
+            return `<div class="inline-flex items-center gap-2 bg-[#FBF4E9] border border-[#D4AF37]/50 px-2.5 py-1 rounded-full">
               ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-5 h-5 rounded-full object-cover bg-white" />` : `<span class="text-xs">🏷️</span>`}
               <span class="text-[11px] font-extrabold text-[#5A0E24]">${bName}</span>
             </div>`;
           })()}
-          <h3 class="brand-serif text-2xl font-bold text-[#241016]">${p.name}</h3>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span class="text-2xl font-extrabold text-[#6B142F]">₹${price}</span>
+          <h3 class="brand-serif text-2xl font-bold text-[#241016] leading-snug">${p.name}</h3>
+
+          <!-- Rating & RHB Assured Pill -->
+          <div class="flex items-center gap-2 flex-wrap pt-0.5">
+            <span class="inline-flex items-center gap-1 bg-emerald-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">
+              4.8 ★
+            </span>
+            <span class="text-[11px] text-stone-500 font-semibold">Verified Store Quality</span>
+            <span class="inline-flex items-center gap-1 bg-[#3B0918] text-[#F3E5AB] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ml-auto">
+              ✓ RHB Assured
+            </span>
+          </div>
+
+          <!-- Price Block -->
+          <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8] flex items-baseline gap-2.5 flex-wrap">
+            ${offPct > 0 ? `<span class="text-sm font-extrabold text-emerald-700">↓ ${offPct}% off</span>` : ""}
             ${mrp > price ? `<span class="text-sm text-stone-400 line-through">₹${mrp}</span>` : ""}
-            <span class="text-xs font-bold text-emerald-700 ml-auto">${Number(p.stock) > 0 ? `In Stock (${p.stock})` : "Sold Out"}</span>
+            <span class="text-2xl font-extrabold text-[#5A0E24]">₹${price}</span>
+            <span class="text-[11px] font-bold ml-auto ${Number(p.stock) > 0 ? "text-emerald-700" : "text-rose-600"}">
+              ${Number(p.stock) > 0 ? `In Stock (${p.stock} left)` : "Sold Out"}
+            </span>
           </div>
         </div>
+
+        <!-- Shade Swatches -->
         ${shades.length > 0 ? `
-          <div>
-            <p class="text-xs font-bold text-stone-700 mb-1.5">Available Shades:</p>
+          <div class="bg-white p-3 rounded-2xl border border-[#EFE3D6]">
+            <p class="text-xs font-bold text-stone-700 mb-2">Shade / Color: <span class="text-[#6B142F]">${selectedVariants[p.id]?.shade || shades[0].name}</span></p>
             <div class="flex flex-wrap gap-2">
               ${shades.map(s => `
                 <button type="button" onclick="selectCardVariant('${p.id}', 'shade', '${escAttr(s.name)}'); openProductDetail('${p.id}')"
-                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${(selectedVariants[p.id]?.shade || shades[0].name) === s.name ? "border-[#6B142F] bg-rose-50 text-[#6B142F]" : "border-stone-200"}">
-                  <span class="w-3 h-3 rounded-full" style="background:${s.hex}"></span>${s.name}
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold ${(selectedVariants[p.id]?.shade || shades[0].name) === s.name ? "border-[#6B142F] bg-rose-50 text-[#6B142F]" : "border-stone-200 text-stone-700"}">
+                  <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${s.hex}"></span>${s.name}
                 </button>
               `).join("")}
             </div>
           </div>` : ""}
+
+        <!-- Size Selector -->
         ${sizes.length > 0 ? `
-          <div>
-            <p class="text-xs font-bold text-stone-700 mb-1.5">Select Size:</p>
+          <div class="bg-white p-3 rounded-2xl border border-[#EFE3D6]">
+            <p class="text-xs font-bold text-stone-700 mb-2">Select Size: <span class="text-[#6B142F]">${selectedVariants[p.id]?.size || sizes[0]}</span></p>
             <div class="flex flex-wrap gap-2">
               ${sizes.map(sz => `
                 <button type="button" onclick="selectCardVariant('${p.id}', 'size', '${escAttr(sz)}'); openProductDetail('${p.id}')"
-                  class="px-3 py-1 rounded-lg border text-xs font-bold ${(selectedVariants[p.id]?.size || sizes[0]) === sz ? "bg-[#3B0918] text-[#F3E5AB] border-[#3B0918]" : "border-stone-200"}">
+                  class="px-3.5 py-1.5 rounded-xl border text-xs font-extrabold ${(selectedVariants[p.id]?.size || sizes[0]) === sz ? "bg-[#3B0918] text-[#F3E5AB] border-[#3B0918]" : "border-stone-200 text-stone-700"}">
                   ${sz}
                 </button>
               `).join("")}
             </div>
           </div>` : ""}
+
+        <!-- Flipkart-Style Delivery & Store Service Strip -->
+        <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40">
+            <span class="text-base block">🚚</span>
+            <p class="font-extrabold text-[#3B0918] mt-0.5">${price >= minFree || minFree === 0 ? "FREE Delivery" : `Free Above ₹${minFree}`}</p>
+            <p class="text-[9px] text-stone-500">Same-Day Bhagalpur</p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40">
+            <span class="text-base block">💵</span>
+            <p class="font-extrabold text-[#3B0918] mt-0.5">COD / UPI</p>
+            <p class="text-[9px] text-stone-500">Pay on Delivery</p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40">
+            <span class="text-base block">🛡️</span>
+            <p class="font-extrabold text-[#3B0918] mt-0.5">100% Original</p>
+            <p class="text-[9px] text-stone-500">Direct Store Guarantee</p>
+          </div>
+        </div>
+
+        <!-- Flipkart-Style Highlights Bullet Box -->
+        ${highlightEntries.length > 0 ? `
+          <div class="border border-[#E8D8C8] rounded-2xl p-3.5 bg-white space-y-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Highlights</p>
+            <ul class="space-y-1 text-xs text-stone-700 list-disc pl-4">
+              ${highlightEntries.map(([k, v]) => `<li><span class="text-stone-500">${SPEC_LABEL_MAP[k] || k}:</span> <b>${v}</b></li>`).join("")}
+            </ul>
+          </div>` : ""}
+
+        <!-- Full Product Specifications Table -->
         <div class="border border-[#E8D8C8] rounded-2xl overflow-hidden">
           <div class="bg-[#FBF4E9] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Specifications</div>
           <table class="w-full text-xs">
@@ -2546,10 +2953,18 @@
             </tbody>
           </table>
         </div>
-        <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); openCart();"
-          class="w-full py-3.5 rounded-2xl bg-[#6B142F] text-white font-extrabold text-sm shadow">
-          ${Number(p.stock) <= 0 ? "Out of Stock" : "Add to Bag & Checkout →"}
-        </button>
+
+        <!-- Flipkart-Style Dual Action Buttons: Add to Bag + Buy Now -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1 sticky bottom-0 bg-white pb-1">
+          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); alert('Added to your shopping bag!');"
+            class="py-3.5 rounded-2xl border-2 border-[#6B142F] bg-white hover:bg-rose-50 text-[#6B142F] font-extrabold text-xs sm:text-sm transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">
+            🛒 Add to Bag
+          </button>
+          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); openCart();"
+            class="py-3.5 rounded-2xl gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm shadow transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">
+            ⚡ Buy Now →
+          </button>
+        </div>
       `;
       document.getElementById("productDetailModal").classList.remove("hidden");
       document.getElementById("productDetailModal").classList.add("flex");
@@ -2669,6 +3084,16 @@
 
     window.openCart = function () {
       updateCartUI();
+      if (customerAccount && customerAccount.loggedIn) {
+        const nEl = document.getElementById("custName");
+        const pEl = document.getElementById("custPhone");
+        const aEl = document.getElementById("custAddress");
+        if (nEl && !nEl.value.trim()) nEl.value = customerAccount.name || "";
+        if (pEl && !pEl.value.trim()) pEl.value = customerAccount.phone || "";
+        if (aEl && !aEl.value.trim() && Array.isArray(customerAccount.addresses) && customerAccount.addresses.length > 0) {
+          aEl.value = customerAccount.addresses[0].text || "";
+        }
+      }
       document.getElementById("cartModal").classList.remove("hidden");
       document.getElementById("cartModal").classList.add("flex");
     };
@@ -2945,8 +3370,9 @@
         <div class="p-3 rounded-2xl border border-[#E8D8C8] bg-[#FCF9F6] text-stone-800 space-y-2">
           <div class="flex justify-between items-center">
             <span class="font-extrabold text-[#5A0E24]">${o.orderCode || "Order"}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D4AF37] text-[#2A0711]">${o.status || "Order Placed"}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${getOrderStatusBadgeClass(o.status)}">${o.status || "Order Placed"}</span>
           </div>
+          ${renderOrderStatusTimeline(o.status)}
           <div class="space-y-1.5 bg-white p-2 rounded-xl border border-[#EFE3D6]">
             ${(o.items || []).map((item, iIdx) => `
               <div data-order-idx="${oIdx}" data-item-idx="${iIdx}" class="track-item-view-btn flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-rose-50/70 active:bg-rose-100/70 p-1.5 rounded-lg transition">
@@ -3151,18 +3577,63 @@
       renderSubTypesManager();
     };
 
+    function renderAdminMultiImgPreviews() {
+      const box = document.getElementById("prodImgPreviewBox");
+      const strip = document.getElementById("prodMultiImgStrip");
+      const cntLbl = document.getElementById("prodImgCountLabel");
+      if (!box || !strip) return;
+      if (tempProductImages.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      if (cntLbl) cntLbl.textContent = tempProductImages.length;
+      strip.innerHTML = tempProductImages.map((srcUrl, idx) => `
+        <div class="relative shrink-0 group flex flex-col items-center gap-1">
+          <div class="relative">
+            <img src="${srcUrl}" alt="Photo ${idx + 1}" class="w-16 h-16 rounded-xl object-cover border-2 ${idx === 0 ? "border-[#D4AF37]" : "border-white/20"}" />
+            ${idx === 0 ? `<span class="absolute bottom-1 left-1 bg-[#D4AF37] text-[#2A0711] text-[8px] font-extrabold px-1 rounded">MAIN</span>` : ""}
+            <button type="button" onclick="removeSingleAdminImage(${idx})"
+              class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">&times;</button>
+          </div>
+          ${idx > 0 ? `<button type="button" onclick="setMainAdminImage(${idx})" class="text-[9px] font-bold text-[#F3E5AB] underline">Set Main</button>` : `<span class="text-[9px] text-[#D4AF37] font-bold">Cover Photo</span>`}
+        </div>
+      `).join("");
+    }
+
+    window.removeSingleAdminImage = function (idx) {
+      tempProductImages.splice(idx, 1);
+      tempProductImage = tempProductImages[0] || "";
+      renderAdminMultiImgPreviews();
+    };
+
+    window.setMainAdminImage = function (idx) {
+      if (idx <= 0 || idx >= tempProductImages.length) return;
+      const [chosen] = tempProductImages.splice(idx, 1);
+      tempProductImages.unshift(chosen);
+      tempProductImage = tempProductImages[0] || "";
+      renderAdminMultiImgPreviews();
+    };
+
     window.handleProductImageUpload = async function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      tempProductImage = await compressImage(file, 550, 0.72);
-      document.getElementById("prodImgPreview").src = tempProductImage;
-      document.getElementById("prodImgPreviewBox").classList.remove("hidden");
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      for (const f of files) {
+        if (tempProductImages.length >= 5) break;
+        const compressed = await compressImage(f, 650, 0.75);
+        tempProductImages.push(compressed);
+      }
+      tempProductImage = tempProductImages[0] || "";
+      e.target.value = "";
+      renderAdminMultiImgPreviews();
     };
 
     window.clearProductImage = function () {
       tempProductImage = "";
-      document.getElementById("prodImageFile").value = "";
-      document.getElementById("prodImgPreviewBox").classList.add("hidden");
+      tempProductImages = [];
+      const inp = document.getElementById("prodImageFile");
+      if (inp) inp.value = "";
+      renderAdminMultiImgPreviews();
     };
 
     window.addAdminShade = function () {
@@ -3215,7 +3686,9 @@
         price,
         mrp: Number(document.getElementById("prodMrp").value) || 0,
         stock: Number(document.getElementById("prodStock").value),
-        image: tempProductImage,
+        image: tempProductImages[0] || tempProductImage || "",
+        images: tempProductImages.length > 0 ? [...tempProductImages] : (tempProductImage ? [tempProductImage] : []),
+        description: (document.getElementById("prodDescriptionInput")?.value || "").trim(),
         shades: schema.showShades ? tempAdminShades : [],
         sizes,
         specs: dynamicSpecs
@@ -3237,6 +3710,7 @@
       document.getElementById("prodPrice").value = "";
       document.getElementById("prodMrp").value = "";
       document.getElementById("prodStock").value = "15";
+      if (document.getElementById("prodDescriptionInput")) document.getElementById("prodDescriptionInput").value = "";
       document.getElementById("prodSizesInput").value = "";
       document.getElementById("specBrand").value = "";
       if (document.getElementById("specBrandSelect")) document.getElementById("specBrandSelect").value = "";
@@ -3261,6 +3735,7 @@
       document.getElementById("prodPrice").value = p.price;
       document.getElementById("prodMrp").value = p.mrp || "";
       document.getElementById("prodStock").value = p.stock;
+      if (document.getElementById("prodDescriptionInput")) document.getElementById("prodDescriptionInput").value = p.description || "";
       document.getElementById("prodSizesInput").value = (p.sizes || []).join(", ");
       document.getElementById("specBrand").value = p.specs?.brand || "";
       tempCustomSpecs = Array.isArray(p.specs?.custom) ? structuredClone(p.specs.custom) : [];
@@ -3268,10 +3743,13 @@
       renderDynamicProductFields(p.specs || {});
       tempAdminShades = structuredClone(p.shades || []);
       renderAdminShades();
-      if (p.image) {
-        tempProductImage = p.image;
-        document.getElementById("prodImgPreview").src = p.image;
-        document.getElementById("prodImgPreviewBox").classList.remove("hidden");
+      const existingImgs = Array.isArray(p.images) && p.images.length > 0
+        ? [...p.images]
+        : (p.image ? [p.image] : []);
+      if (existingImgs.length > 0) {
+        tempProductImages = existingImgs;
+        tempProductImage = existingImgs[0];
+        renderAdminMultiImgPreviews();
       } else {
         clearProductImage();
       }
@@ -3410,6 +3888,7 @@
       });
     }
 
+
     window.updateOrderStatus = async function (orderId, newStatus) {
       await updateDoc(doc(db, "orders", orderId), { status: newStatus });
     };
@@ -3465,6 +3944,9 @@
       settings.deliveryFee = Number(document.getElementById("setDeliveryFee").value) || 0;
       settings.physicalAddress = document.getElementById("setPhysicalAddress").value.trim() || "Main Market, Bhagalpur, Bihar";
       settings.shopHours = document.getElementById("setShopHours").value.trim() || "10:00 AM – 9:00 PM (All Days)";
+      settings.tagline = (document.getElementById("setStoreTagline")?.value || "").trim() || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      settings.instagramUrl = (document.getElementById("setInstagramUrl")?.value || "").trim() || "https://instagram.com";
+      settings.facebookUrl = (document.getElementById("setFacebookUrl")?.value || "").trim() || "https://facebook.com";
       await setDoc(doc(db, "config", "storeSettings"), settings);
       applySettingsUI();
       alert("Shop & Delivery Settings saved to live cloud!");
@@ -3487,8 +3969,326 @@
       }
     });
 
-    // Instant UI Render before Firebase completes
+    // ================= FLIPKART-STYLE CUSTOMER ACCOUNT (LOGIN, ORDERS, PROFILE, ADDRESS, LANGUAGE, SOCIAL, LOGOUT) =================
+    const CUST_ACC_KEY = "rhb_customer_account_v1";
+    let customerAccount = JSON.parse(localStorage.getItem(CUST_ACC_KEY) || "null") || {
+      loggedIn: false,
+      name: "",
+      phone: "",
+      email: "",
+      addresses: [],
+      lang: "en"
+    };
+
+    const STORE_I18N = {
+      en: {
+        navHome: "Home",
+        navCategories: "Categories",
+        navAccount: "Account",
+        navTrack: "Track Order",
+        navBag: "Bag",
+        accMyOrders: "My Orders",
+        accWishlist: "Wishlist",
+        accEditProfile: "Edit Profile",
+        accSavedAddress: "Saved Addresses",
+        accLanguage: "Select Language",
+        accFollowUs: "Follow Us On"
+      },
+      hi: {
+        navHome: "होम",
+        navCategories: "कैटेगरी",
+        navAccount: "अकाउंट",
+        navTrack: "ऑर्डर ट्रैक",
+        navBag: "बैग",
+        accMyOrders: "मेरे ऑर्डर",
+        accWishlist: "विशलिस्ट",
+        accEditProfile: "प्रोफ़ाइल बदलें",
+        accSavedAddress: "सेव किए पते",
+        accLanguage: "भाषा बदलें",
+        accFollowUs: "हमें फॉलो करें"
+      }
+    };
+
+    function persistCustomerAccount() {
+      localStorage.setItem(CUST_ACC_KEY, JSON.stringify(customerAccount));
+      renderCustomerAccountUI();
+    }
+
+    function applyLanguageTranslations() {
+      const lang = customerAccount.lang === "hi" ? "hi" : "en";
+      const dict = STORE_I18N[lang] || STORE_I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const badge = document.getElementById("accCurrentLangBadge");
+      if (badge) badge.textContent = lang === "hi" ? "हिंदी" : "English";
+      const btnEn = document.getElementById("langBtnEn");
+      const btnHi = document.getElementById("langBtnHi");
+      if (btnEn && btnHi) {
+        btnEn.className = lang === "en"
+          ? "p-3 rounded-xl border-2 border-[#6B142F] bg-rose-50/60 text-left"
+          : "p-3 rounded-xl border border-[#DFCBB7] bg-white text-left";
+        btnHi.className = lang === "hi"
+          ? "p-3 rounded-xl border-2 border-[#6B142F] bg-rose-50/60 text-left"
+          : "p-3 rounded-xl border border-[#DFCBB7] bg-white text-left";
+      }
+    }
+
+    window.setStoreLanguage = function (lang) {
+      customerAccount.lang = lang === "hi" ? "hi" : "en";
+      persistCustomerAccount();
+    };
+
+    function getCustomerMatchedOrders() {
+      const ph = (customerAccount.phone || "").replace(/\D/g, "").slice(-10);
+      if (ph.length < 10) return [];
+      return orders.filter(o => (o.customerPhone || "").replace(/\D/g, "").includes(ph));
+    }
+
+    window.renderCustomerAccountUI = function () {
+      applyLanguageTranslations();
+      const isLogged = Boolean(customerAccount.loggedIn && customerAccount.phone);
+      const loginCard = document.getElementById("accLoginCard");
+      const logoutBtn = document.getElementById("accLogoutBtn");
+      const dot = document.getElementById("accountLoggedDot");
+      const headerName = document.getElementById("accHeaderName");
+      const headerSub = document.getElementById("accHeaderSub");
+      const avatar = document.getElementById("accAvatarCircle");
+      const wishSub = document.getElementById("accWishCountSub");
+      const orderSub = document.getElementById("accOrderCountSub");
+
+      if (wishSub) wishSub.textContent = `${wishlist.length} saved item${wishlist.length === 1 ? "" : "s"}`;
+
+      if (isLogged) {
+        if (loginCard) loginCard.classList.add("hidden");
+        if (logoutBtn) logoutBtn.classList.remove("hidden");
+        if (dot) dot.classList.remove("hidden");
+        const firstName = (customerAccount.name || "Customer").trim();
+        if (headerName) headerName.textContent = `Hello, ${firstName}`;
+        if (headerSub) headerSub.textContent = `📞 +91 ${customerAccount.phone}${customerAccount.email ? " • " + customerAccount.email : ""}`;
+        if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase();
+        const myOrds = getCustomerMatchedOrders();
+        if (orderSub) orderSub.textContent = `${myOrds.length} order${myOrds.length === 1 ? "" : "s"} placed`;
+        const profSum = document.getElementById("accProfileSummary");
+        if (profSum) profSum.textContent = `${firstName} • ${customerAccount.phone}`;
+        const addrSum = document.getElementById("accAddressSummary");
+        const addrCount = Array.isArray(customerAccount.addresses) ? customerAccount.addresses.length : 0;
+        if (addrSum) addrSum.textContent = addrCount > 0 ? `${addrCount} saved address${addrCount === 1 ? "" : "es"}` : "No address saved yet";
+      } else {
+        if (loginCard) loginCard.classList.remove("hidden");
+        if (logoutBtn) logoutBtn.classList.add("hidden");
+        if (dot) dot.classList.add("hidden");
+        if (headerName) headerName.textContent = "Welcome, Guest";
+        if (headerSub) headerSub.textContent = "Login to manage orders, addresses & profile";
+        if (avatar) avatar.textContent = "👤";
+        if (orderSub) orderSub.textContent = "Login to see your orders";
+        const profSum = document.getElementById("accProfileSummary");
+        if (profSum) profSum.textContent = "Name, mobile number & email";
+        const addrSum = document.getElementById("accAddressSummary");
+        if (addrSum) addrSum.textContent = "Manage delivery addresses";
+      }
+
+      renderCustomerSavedAddresses();
+      renderCustomerAccountOrders();
+    };
+
+    window.openAccountModal = function () {
+      renderCustomerAccountUI();
+      document.getElementById("customerAccountModal").classList.remove("hidden");
+      document.getElementById("customerAccountModal").classList.add("flex");
+    };
+
+    window.closeAccountModal = function () {
+      document.getElementById("customerAccountModal").classList.add("hidden");
+      document.getElementById("customerAccountModal").classList.remove("flex");
+    };
+
+    window.closeAllAccountPanels = function () {
+      ["accPanelOrders", "accPanelProfile", "accPanelAddress", "accPanelLanguage"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+    };
+
+    window.openAccountSubSection = function (sec) {
+      closeAllAccountPanels();
+      if (sec === "orders") {
+        renderCustomerAccountOrders();
+        document.getElementById("accPanelOrders").classList.remove("hidden");
+      } else if (sec === "profile") {
+        document.getElementById("editProfName").value = customerAccount.name || "";
+        document.getElementById("editProfPhone").value = customerAccount.phone || "";
+        document.getElementById("editProfEmail").value = customerAccount.email || "";
+        document.getElementById("accPanelProfile").classList.remove("hidden");
+      } else if (sec === "address") {
+        renderCustomerSavedAddresses();
+        document.getElementById("accPanelAddress").classList.remove("hidden");
+      } else if (sec === "language") {
+        document.getElementById("accPanelLanguage").classList.remove("hidden");
+      }
+    };
+
+    window.loginCustomerAccount = function () {
+      const name = document.getElementById("accLoginName").value.trim();
+      const phone = document.getElementById("accLoginPhone").value.replace(/\D/g, "").slice(-10);
+      if (!name || phone.length < 10) {
+        alert("Please enter your Full Name and valid 10-digit Mobile Number.");
+        return;
+      }
+      customerAccount.loggedIn = true;
+      customerAccount.name = name;
+      customerAccount.phone = phone;
+      if (!Array.isArray(customerAccount.addresses)) customerAccount.addresses = [];
+      persistCustomerAccount();
+    };
+
+    window.logoutCustomerAccount = function () {
+      if (!confirm("Log out from your customer account?")) return;
+      customerAccount.loggedIn = false;
+      closeAllAccountPanels();
+      persistCustomerAccount();
+    };
+
+    window.saveCustomerProfile = function () {
+      const name = document.getElementById("editProfName").value.trim();
+      const phone = document.getElementById("editProfPhone").value.replace(/\D/g, "").slice(-10);
+      const email = document.getElementById("editProfEmail").value.trim();
+      if (!name || phone.length < 10) {
+        alert("Please enter valid Name and 10-digit Mobile Number.");
+        return;
+      }
+      customerAccount.loggedIn = true;
+      customerAccount.name = name;
+      customerAccount.phone = phone;
+      customerAccount.email = email;
+      persistCustomerAccount();
+      closeAllAccountPanels();
+      alert("Profile updated!");
+    };
+
+    window.addCustomerAddress = function () {
+      const label = document.getElementById("newAddrLabel").value || "Home";
+      const text = document.getElementById("newAddrText").value.trim();
+      if (!text) return alert("Please enter your full address.");
+      if (!Array.isArray(customerAccount.addresses)) customerAccount.addresses = [];
+      customerAccount.addresses.unshift({ label, text });
+      document.getElementById("newAddrText").value = "";
+      persistCustomerAccount();
+    };
+
+    window.deleteCustomerAddress = function (idx) {
+      if (!Array.isArray(customerAccount.addresses)) return;
+      customerAccount.addresses.splice(idx, 1);
+      persistCustomerAccount();
+    };
+
+    window.useAddressForCheckout = function (idx) {
+      const addr = customerAccount.addresses && customerAccount.addresses[idx];
+      if (!addr) return;
+      document.getElementById("custAddress").value = addr.text;
+      closeAccountModal();
+      openCart();
+    };
+
+    function renderCustomerSavedAddresses() {
+      const listEl = document.getElementById("accSavedAddressesList");
+      if (!listEl) return;
+      const list = Array.isArray(customerAccount.addresses) ? customerAccount.addresses : [];
+      if (list.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-stone-400 text-center py-2">No saved addresses yet. Add your Bhagalpur address below.</p>`;
+        return;
+      }
+      listEl.innerHTML = list.map((a, idx) => `
+        <div class="p-2.5 rounded-xl bg-[#FCF9F6] border border-[#E8D8C8] flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]">${a.label}</span>
+            <p class="text-xs font-semibold text-[#241016] mt-1">${a.text}</p>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" onclick="useAddressForCheckout(${idx})" class="text-[10px] font-extrabold text-[#6B142F] underline">Use</button>
+            <button type="button" onclick="deleteCustomerAddress(${idx})" class="text-[10px] font-bold text-rose-500">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderOrderStatusTimeline(statusStr) {
+      const st = (statusStr || "Order Placed").trim();
+      if (st === "Cancelled") {
+        return `<div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2 text-[10px] font-extrabold text-rose-700">
+          <span>● Order Placed</span>
+          <span>✕ Cancelled</span>
+        </div>`;
+      }
+      const steps = ["Order Placed", "Packed", "Out for Delivery", "Delivered"];
+      let activeIdx = steps.indexOf(st);
+      if (activeIdx < 0) activeIdx = 0;
+
+      return `<div class="bg-white border border-[#EFE3D6] rounded-xl px-2.5 py-2 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] font-bold">
+          ${steps.map((s, idx) => {
+            const done = idx <= activeIdx;
+            const shortLbl = s === "Out for Delivery" ? "Out" : s;
+            return `<span class="${done ? "text-emerald-700 font-extrabold" : "text-stone-400"}">${done ? "●" : "○"} ${shortLbl}</span>`;
+          }).join("")}
+        </div>
+        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-600 rounded-full transition-all" style="width: ${Math.round(((activeIdx + 1) / steps.length) * 100)}%"></div>
+        </div>
+      </div>`;
+    }
+
+    function getOrderStatusBadgeClass(statusStr) {
+      const st = (statusStr || "Order Placed").trim();
+      if (st === "Delivered") return "bg-emerald-100 text-emerald-800 border border-emerald-300";
+      if (st === "Cancelled") return "bg-rose-100 text-rose-700 border border-rose-300";
+      if (st === "Packed" || st === "Out for Delivery") return "bg-sky-100 text-sky-800 border border-sky-300";
+      return "bg-[#D4AF37] text-[#2A0711]";
+    }
+
+    function renderCustomerAccountOrders() {
+      const box = document.getElementById("accOrdersList");
+      if (!box) return;
+      if (!customerAccount.loggedIn || !customerAccount.phone) {
+        box.innerHTML = `<p class="text-[11px] text-stone-500 text-center py-4">Please login above with your mobile number to view all your orders.</p>`;
+        return;
+      }
+      const matched = getCustomerMatchedOrders();
+      if (matched.length === 0) {
+        box.innerHTML = `<p class="text-[11px] text-stone-500 text-center py-4">No orders found yet for <b>${customerAccount.phone}</b>.</p>`;
+        return;
+      }
+      box.innerHTML = matched.map(o => {
+        const st = o.status || "Order Placed";
+        return `
+        <div class="p-2.5 rounded-xl border border-[#E8D8C8] bg-[#FCF9F6] space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-[#5A0E24]">${o.orderCode || "Order"}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${getOrderStatusBadgeClass(st)}">${st}</span>
+          </div>
+          ${renderOrderStatusTimeline(st)}
+          <div class="space-y-1">
+            ${(o.items || []).map(it => `
+              <div onclick="openOrderItemDetails('${escAttr(o.id)}', '${escAttr(it.id || "")}', '${escAttr(it.name || "")}')"
+                class="flex items-center justify-between gap-2 bg-white p-1.5 rounded-lg border border-[#EFE3D6] cursor-pointer hover:bg-rose-50/60">
+                <span class="font-bold text-[#241016] truncate">${it.name} × ${it.qty}</span>
+                <span class="text-[10px] font-extrabold text-[#6B142F] shrink-0">View →</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex justify-between text-[11px] font-bold text-stone-600">
+            <span>Total: ₹${o.total}</span>
+            <span>${o.paymentMethod || "WhatsApp"}</span>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+        // Instant UI Render before Firebase completes
     applySettingsUI();
+    renderCustomerAccountUI();
     renderCategoryPills();
     renderProducts();
     updateCartUI();
@@ -3530,6 +4330,7 @@
       orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminOrders();
       updateAdminStats();
+      renderCustomerAccountUI();
     }, (err) => console.error("Orders sync:", err));
   </script>
 </body>
