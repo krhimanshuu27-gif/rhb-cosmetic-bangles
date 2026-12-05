@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RHB Cosmatic &amp; Bangles | Bhagalpur • Bridal &amp; Beauty Store</title>
+  <title>RHB Cosmatic & Bangles | Bhagalpur • Bridal & Beauty Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" id="pwaManifestLink" />
@@ -101,7 +101,7 @@
 </head>
 <body class="pb-24 min-h-screen flex flex-col">
 
-  <!-- Luxury Centered Header (Admin button removed for customer storefront) -->
+  <!-- Luxury Centered Header -->
   <header class="sticky top-0 z-40 bg-[#FCF9F6]/95 backdrop-blur-md border-b border-[#E8D8C8] shadow-xs">
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
       <div class="relative flex items-center justify-center">
@@ -124,7 +124,7 @@
         </button>
       </div>
 
-      <!-- Search + Wishlist + Bag Row -->
+      <!-- Search + Action Row -->
       <div class="mt-2.5 flex items-center gap-2">
         <div class="relative flex-1">
           <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search bangles, lipstick, bridal chooda..."
@@ -211,7 +211,7 @@
       </div>
     </div>
 
-    <!-- Flipkart-Style Quick Filter Bar -->
+    <!-- Flipkart-Style Quick Filter Bar (Works Inside Any Brand or Category) -->
     <div id="quickFilterStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
       <button type="button" onclick="openFilterDrawer('brand')" id="qfBrandBtn"
         class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">
@@ -258,7 +258,7 @@
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
   </button>
 
-  <!-- Fixed Bottom Mobile Navigation -->
+  <!-- Fixed Bottom Mobile Navigation (With Flipkart-Style Customer Account) -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8D8C8] px-2 py-1.5 shadow-lg">
     <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center">
       <button onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-[#6B142F]">
@@ -286,381 +286,460 @@
     </div>
   </nav>
 
-  <!-- Storefront State & Firebase Sync -->
-  <script>
-    const SHARED_STORAGE_KEY = "rhb_store_data_v1";
-    const CUSTOMER_SESSION_KEY = "rhb_customer_account_v1";
-    const APP_LANG_KEY = "rhb_store_lang_v1";
+  <!-- Flipkart-Style Product-Driven Multi-Filter Drawer Modal -->
+  <div id="filterDrawerModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl h-[82vh] sm:h-[76vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-3.5 border-b border-[#E8D8C8] flex items-center justify-between bg-[#FCF9F6]">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#3B0918]">Filters</h3>
+          <p id="filterDrawerSubTitle" class="text-[11px] text-stone-500">Showing filters available for your current products</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="resetDrawerFilters()" class="text-xs font-extrabold text-[#6B142F] underline">Clear Filters</button>
+          <button type="button" onclick="closeFilterDrawer()" class="w-8 h-8 rounded-full bg-stone-200/80 text-stone-700 font-bold text-lg">&times;</button>
+        </div>
+      </div>
 
-    const DEFAULT_STORE_DATA = {
-      storeName: "Cosmatic & Bangles",
-      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
-      whatsapp: "919900000000",
-      categories: ["All", "Bangles", "Chooda", "Cosmetics", "₹99 Store"],
-      subCategories: {
-        "Bangles": ["All", "Glass", "Velvet", "Kangan", "Bridal"],
-        "Chooda": ["All", "Punjabi", "Rajwadi", "Designer"],
-        "Cosmetics": ["All", "Lipstick", "Kajal", "Skincare", "Makeup"],
-        "₹99 Store": ["All", "Combos", "Accessories"]
-      },
-      brands: [
-        { name: "Lakme", image: "" },
-        { name: "Maybelline", image: "" },
-        { name: "Swiss Beauty", image: "" },
-        { name: "RHB Special", image: "" }
-      ],
-      products: []
-    };
+      <!-- Two-Column Flipkart Filter Body (Dynamic Facets Based on Live Products) -->
+      <div class="flex flex-1 min-h-0">
+        <!-- Left Facet Tabs (Generated dynamically from available products) -->
+        <div id="filterFacetTabs" class="w-36 sm:w-44 bg-[#FBF4E9] border-r border-[#E8D8C8] overflow-y-auto divide-y divide-[#EFE3D6] text-xs"></div>
 
-    let storeData = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || "null") || { ...DEFAULT_STORE_DATA };
-    let activeCategory = "All";
-    let activeSubCategory = "All";
-    let activeBrand = "All";
-    let showWishlistOnly = false;
-    let quickFilters = { inStock: false, discount30: false };
-    let wishlist = JSON.parse(localStorage.getItem("rhb_wishlist_v1") || "[]");
-    let cart = JSON.parse(localStorage.getItem("rhb_cart_v1") || "[]");
-    let heroIndex = 0;
+        <!-- Right Facet Options Panel -->
+        <div id="filterFacetOptions" class="flex-1 p-4 overflow-y-auto space-y-2 text-xs"></div>
+      </div>
 
-    const HERO_SLIDES = [
-      {
-        title: "Royal Bridal Bangles & Chooda",
-        subtitle: "Handpicked traditional sets & daily beauty essentials for Bhagalpur shoppers.",
-        cta: "Shop Bangles",
-        category: "Bangles",
-        theme: "maroon-gradient"
-      },
-      {
-        title: "Everyday Beauty & Lipstick Picks",
-        subtitle: "Authentic cosmetics from top brands at pocket-friendly store prices.",
-        cta: "Explore Cosmetics",
-        category: "Cosmetics",
-        theme: "royal-plum-gradient"
-      },
-      {
-        title: "₹99 Special Value Corner",
-        subtitle: "Trendy hair accessories, daily combos & budget beauty steals.",
-        cta: "View ₹99 Store",
-        category: "₹99 Store",
-        theme: "bridal-wine-gradient"
-      }
-    ];
-
-    function renderHeroSlide() {
-      const slide = HERO_SLIDES[heroIndex % HERO_SLIDES.length];
-      const card = document.getElementById("heroCarouselCard");
-      if (card) {
-        card.className = `${slide.theme} rounded-3xl p-5 sm:p-8 text-center text-white relative overflow-hidden shadow-lg border border-[#D4AF37]/35 transition-all duration-500`;
-      }
-      document.getElementById("heroSlideContent").innerHTML = `
-        <p class="text-[10px] uppercase tracking-[0.2em] text-[#F3E5AB] font-bold mb-1">RHB Signature Edit</p>
-        <h2 class="brand-serif text-2xl sm:text-4xl font-bold leading-tight">${slide.title}</h2>
-        <p class="text-xs sm:text-sm text-white/85 max-w-xl mx-auto mt-1.5">${slide.subtitle}</p>
-        <button type="button" onclick="selectCategory('${slide.category}')" class="mt-4 px-5 py-2 rounded-full gold-gradient text-[#241016] font-extrabold text-xs shadow-md hover:scale-105 transition">
-          ${slide.cta}
+      <!-- Bottom Apply Bar -->
+      <div class="p-3.5 border-t border-[#E8D8C8] bg-white flex items-center justify-between gap-3">
+        <div>
+          <p id="filterLiveMatchCount" class="text-sm font-extrabold text-[#3B0918]">0 products</p>
+          <p class="text-[10px] text-stone-500">found matching your filters</p>
+        </div>
+        <button type="button" onclick="closeFilterDrawer()" class="px-7 py-3 rounded-2xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">
+          Apply Filters →
         </button>
-      `;
-      document.getElementById("heroDots").innerHTML = HERO_SLIDES.map((_, idx) => `
-        <button type="button" onclick="heroIndex=${idx};renderHeroSlide();" class="h-2 rounded-full transition-all ${idx === heroIndex ? "w-6 bg-[#F3E5AB]" : "w-2 bg-white/40"}"></button>
-      `).join("");
-    }
+      </div>
+    </div>
+  </div>
 
-    function nextHeroSlide() {
-      heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
-      renderHeroSlide();
-    }
-
-    function prevHeroSlide() {
-      heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
-      renderHeroSlide();
-    }
-
-    function renderCategories() {
-      const bar = document.getElementById("categoryPillsBar");
-      const cats = storeData.categories || ["All"];
-      bar.innerHTML = cats.map((cat) => {
-        const isActive = activeCategory === cat;
-        return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${isActive ? "bg-[#6B142F] text-[#F3E5AB] shadow-xs" : "bg-[#FCF9F6] border border-[#E5D3C0] text-[#3B0918] hover:border-[#6B142F]"}">${cat}</button>`;
-      }).join("");
-
-      const subBar = document.getElementById("subCategoryBar");
-      const subPills = document.getElementById("subCategoryPills");
-      const subs = (storeData.subCategories && storeData.subCategories[activeCategory]) || [];
-      if (activeCategory !== "All" && subs.length > 0) {
-        subBar.classList.remove("hidden");
-        subPills.innerHTML = subs.map((s) => {
-          const active = activeSubCategory === s;
-          return `<button type="button" onclick="activeSubCategory='${s.replace(/'/g, "\'")}';renderProducts();" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${active ? "bg-[#3B0918] text-white" : "bg-white border border-[#DFCBB7] text-[#5A0E24]"}">${s}</button>`;
-        }).join("");
-      } else {
-        subBar.classList.add("hidden");
-      }
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      activeSubCategory = "All";
-      renderCategories();
-      renderProducts();
-    }
-
-    function renderBrands() {
-      const strip = document.getElementById("brandStripBar");
-      const brands = storeData.brands || [];
-      strip.innerHTML = brands.map((b) => {
-        const name = typeof b === "string" ? b : b.name;
-        const img = typeof b === "object" ? b.image : "";
-        const active = activeBrand === name;
-        return `
-          <button type="button" onclick="selectBrand('${name.replace(/'/g, "\'")}')" class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap shrink-0 transition ${active ? "bg-[#6B142F] text-white border-[#6B142F]" : "bg-white border-[#DFCBB7] text-[#3B0918] hover:border-[#6B142F]"}">
-            ${img ? `<img src="${img}" alt="${name}" class="w-5 h-5 rounded-full object-cover" />` : `<span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>`}
-            <span>${name}</span>
+  <!-- Shop Details & Contact Modal -->
+  <div id="shopDetailsModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 id="modalShopTitle" class="brand-serif text-xl font-bold">RHB Cosmatic &amp; Bangles</h3>
+          <p class="text-[11px] text-[#F3E5AB]">Bhagalpur's Trusted Bridal &amp; Beauty Store</p>
+        </div>
+        <button onclick="closeShopDetailsModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs text-stone-700">
+        <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8] space-y-1">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">📍 Store Address</p>
+          <p id="modalShopAddress" class="font-semibold text-sm text-[#241016]">Bhagalpur, Bihar</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">⏰ Shop Timings</p>
+            <p id="modalShopHours" class="font-bold text-[#241016] mt-0.5">10:00 AM – 9:00 PM (All Days)</p>
+          </div>
+          <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">🚚 Delivery Policy</p>
+            <p id="modalDeliveryPolicy" class="font-bold text-emerald-700 mt-0.5">Free Above ₹499</p>
+          </div>
+        </div>
+        <div class="bg-[#FBF4E9] p-3 rounded-2xl border border-[#D4AF37]/40 space-y-1">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5A0E24]">✨ Why Shop With Us?</p>
+          <p class="text-[11px] text-stone-600">100% Genuine Branded Cosmetics, Custom Bridal Chooda Sizing, Same-Day Bhagalpur Dispatch &amp; Direct WhatsApp Support.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a id="modalCallBtn" href="tel:+919876543210" class="py-3 rounded-2xl bg-[#3B0918] text-[#F3E5AB] font-extrabold text-center">
+            📞 Call Store
+          </a>
+          <button onclick="closeShopDetailsModal(); openDirectWhatsApp();" class="py-3 rounded-2xl bg-[#25D366] text-white font-extrabold">
+            💬 WhatsApp Us
           </button>
-        `;
-      }).join("");
+        </div>
+      </div>
+    </div>
+  </div>
 
-      const chip = document.getElementById("activeBrandChip");
-      const clearBtn = document.getElementById("clearBrandBtn");
-      if (activeBrand !== "All") {
-        chip.textContent = activeBrand;
-        chip.classList.remove("hidden");
-        clearBtn.classList.remove("hidden");
-      } else {
-        chip.classList.add("hidden");
-        clearBtn.classList.add("hidden");
-      }
-    }
+  <!-- Shop by Category Drawer Modal -->
+  <div id="categoryDrawerModal" class="fixed inset-0 z-50 bg-black/60 hidden items-end sm:items-center justify-center">
+    <div class="bg-[#FCF9F6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 border-b border-[#E8D8C8] flex items-center justify-between bg-white">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#3B0918]">Shop by Category</h3>
+          <p class="text-xs text-stone-500">Tap any category to explore varieties &amp; shades</p>
+        </div>
+        <button onclick="closeCategoryDrawer()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+      </div>
+      <div id="categoryGridDrawer" class="p-4 overflow-y-auto grid grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
 
-    function selectBrand(brand) {
-      activeBrand = brand;
-      renderBrands();
-      renderProducts();
-    }
+  <!-- Flipkart-Style Product Details & Specifications Modal -->
+  <div id="productDetailModal" class="fixed inset-0 z-[60] bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-3.5 border-b border-stone-200 flex items-center justify-between gap-2">
+        <span id="detailCatBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#6B142F] bg-rose-50 px-3 py-1 rounded-full truncate">Category</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="detailModalShareBtn" onclick=""
+            class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBF4E9] hover:bg-amber-100 border border-[#D4AF37]/50 text-[#5A0E24] text-[11px] font-extrabold transition">
+            <svg class="w-3.5 h-3.5 text-[#6B142F]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span>Share</span>
+          </button>
+          <button onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg">&times;</button>
+        </div>
+      </div>
+      <div id="productDetailBody" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
 
-    function toggleQuickFilter(key) {
-      quickFilters[key] = !quickFilters[key];
-      document.getElementById("qfStockBtn")?.classList.toggle("bg-[#6B142F]", quickFilters.inStock);
-      document.getElementById("qfStockBtn")?.classList.toggle("text-white", quickFilters.inStock);
-      document.getElementById("qfDiscountBtn")?.classList.toggle("bg-[#6B142F]", quickFilters.discount30);
-      document.getElementById("qfDiscountBtn")?.classList.toggle("text-white", quickFilters.discount30);
-      renderProducts();
-    }
+  <!-- Flipkart-Style Fullscreen Zoom Lightbox Modal -->
+  <div id="imageZoomLightbox" class="fixed inset-0 z-[80] bg-black/95 hidden flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <span id="zoomCounterBadge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn"
+          class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-[#F3E5AB]">
+          🔍 2x Zoom
+        </button>
+        <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-auto my-3 relative">
+      <button type="button" onclick="prevLightboxImg()" class="fixed left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">‹</button>
+      <img id="lightboxMainImg" src="" alt="Zoomed Product" onclick="toggleLightboxZoomLevel()"
+        class="max-h-[75vh] max-w-full object-contain rounded-xl transition-transform duration-200 cursor-zoom-in" />
+      <button type="button" onclick="nextLightboxImg()" class="fixed right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">›</button>
+    </div>
+    <div id="lightboxThumbStrip" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+  </div>
 
-    function resetAllFilters() {
-      activeCategory = "All";
-      activeSubCategory = "All";
-      activeBrand = "All";
-      showWishlistOnly = false;
-      quickFilters = { inStock: false, discount30: false };
-      const sInput = document.getElementById("searchInput");
-      if (sInput) sInput.value = "";
-      renderCategories();
-      renderBrands();
-      renderProducts();
-    }
+  <!-- Shopping Bag & Hybrid Checkout Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[93vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 class="brand-serif text-xl font-bold">Your Shopping Bag</h3>
+          <p class="text-[11px] text-[#F3E5AB]">0% Commission • Direct Store Order</p>
+        </div>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
 
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const loading = document.getElementById("loadingState");
-      const empty = document.getElementById("emptyState");
-      if (loading) loading.classList.add("hidden");
+      <!-- Dynamic Free Delivery Progress Bar -->
+      <div id="freeDeliveryBanner" class="px-4 py-2.5 bg-[#FBF4E9] border-b border-[#D4AF37]/40 space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="freeDeliveryText" class="font-bold text-[#3B0918]">Add ₹499 more for FREE Home Delivery!</span>
+          <span id="freeDeliveryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]">₹499 Goal</span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="freeDeliveryProgress" class="h-full bg-[#6B142F] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
 
-      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-      const sortBy = document.getElementById("sortSelect")?.value || "featured";
-      let items = Array.isArray(storeData.products) ? [...storeData.products] : [];
+      <div class="p-4 overflow-y-auto flex-1 space-y-4">
+        <div id="cartItems" class="space-y-2.5"></div>
 
-      if (showWishlistOnly) {
-        items = items.filter((p) => wishlist.includes(p.id));
-      }
-      if (activeCategory !== "All") {
-        items = items.filter((p) => (p.category || "").toLowerCase() === activeCategory.toLowerCase());
-      }
-      if (activeSubCategory !== "All") {
-        items = items.filter((p) => (p.subCategory || "").toLowerCase() === activeSubCategory.toLowerCase());
-      }
-      if (activeBrand !== "All") {
-        items = items.filter((p) => (p.brand || "").toLowerCase() === activeBrand.toLowerCase());
-      }
-      if (quickFilters.inStock) {
-        items = items.filter((p) => Number(p.stock ?? 10) > 0);
-      }
-      if (quickFilters.discount30) {
-        items = items.filter((p) => {
-          const mrp = Number(p.mrp || p.price || 0);
-          const price = Number(p.price || 0);
-          return mrp > price && ((mrp - price) / mrp) * 100 >= 30;
-        });
-      }
-      if (q) {
-        items = items.filter((p) =>
-          String(p.name || "").toLowerCase().includes(q) ||
-          String(p.category || "").toLowerCase().includes(q) ||
-          String(p.brand || "").toLowerCase().includes(q)
-        );
-      }
+        <!-- Customer Details -->
+        <div class="bg-[#FCF9F6] p-3.5 rounded-2xl border border-[#E8D8C8] space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A0E24]">Delivery / Pickup Details</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="custName" type="text" placeholder="Full Name *" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+            <input id="custPhone" type="tel" maxlength="10" placeholder="10-Digit Mobile Number *" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+          </div>
+          <input id="custAddress" type="text" placeholder="Full Address in Bhagalpur / Pickup from Shop *" class="w-full border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs sm:text-sm bg-white" />
+        </div>
 
-      if (sortBy === "low") items.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
-      if (sortBy === "high") items.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
-      if (sortBy === "discount") {
-        items.sort((a, b) => {
-          const discA = a.mrp && Number(a.mrp) > Number(a.price) ? (Number(a.mrp) - Number(a.price)) / Number(a.mrp) : 0;
-          const discB = b.mrp && Number(b.mrp) > Number(b.price) ? (Number(b.mrp) - Number(b.price)) / Number(b.mrp) : 0;
-          return discB - discA;
-        });
-      }
+        <!-- Hybrid Payment Choice -->
+        <div class="bg-[#FBF4E9] p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5A0E24]">Choose Payment Method</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setPaymentMethod('WhatsApp / COD')" id="payBtnCod"
+              class="p-2.5 rounded-xl border-2 border-[#6B142F] bg-white text-left transition">
+              <p class="text-xs font-extrabold text-[#3B0918]">Order on WhatsApp</p>
+              <p class="text-[10px] text-stone-500 mt-0.5">COD or Pay on Chat</p>
+            </button>
+            <button type="button" onclick="setPaymentMethod('Online UPI')" id="payBtnUpi"
+              class="p-2.5 rounded-xl border border-[#DFCBB7] bg-white/70 text-left transition">
+              <p class="text-xs font-extrabold text-[#3B0918]">Pay Online (UPI)</p>
+              <p class="text-[10px] text-stone-500 mt-0.5">QR Code / GPay / PhonePe</p>
+            </button>
+          </div>
 
-      document.getElementById("activeHeading").textContent = activeBrand !== "All"
-        ? `${activeBrand} Collection`
-        : activeCategory !== "All"
-          ? activeCategory
-          : "Trending Now";
-      document.getElementById("activeSubHeading").textContent = `${items.length} item${items.length === 1 ? "" : "s"} available`;
-
-      if (!items.length) {
-        grid.classList.add("hidden");
-        empty.classList.remove("hidden");
-        return;
-      }
-
-      empty.classList.add("hidden");
-      grid.classList.remove("hidden");
-      grid.innerHTML = items.map((p) => {
-        const imgSrc = (Array.isArray(p.images) && p.images[0]) || p.image || "";
-        const liked = wishlist.includes(p.id);
-        const price = Number(p.price || 0);
-        const mrp = Number(p.mrp || 0);
-        const offPct = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
-        return `
-          <article class="bg-white rounded-2xl border border-[#E8D8C8] overflow-hidden shadow-2xs flex flex-col justify-between">
-            <div class="relative aspect-square bg-[#FAF4EE] overflow-hidden">
-              ${imgSrc ? `<img src="${imgSrc}" alt="${p.name || "Product"}" class="w-full h-full object-cover" loading="lazy" />` : `<div class="w-full h-full flex items-center justify-center text-xs text-stone-400">No Image</div>`}
-              ${offPct > 0 ? `<span class="absolute top-2 left-2 bg-[#6B142F] text-[#F3E5AB] text-[10px] font-extrabold px-2 py-0.5 rounded-full">${offPct}% OFF</span>` : ""}
-              <button type="button" onclick="toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-xs ${liked ? "text-rose-600" : "text-stone-400"}">♥</button>
+          <!-- Online UPI Panel -->
+          <div id="onlineUpiBox" class="hidden bg-white p-3 rounded-xl border border-[#E8D8C8] space-y-2.5 text-center">
+            <img id="checkoutQrImg" src="" alt="Shop UPI QR" class="w-40 h-40 mx-auto object-contain rounded-xl border border-stone-200 p-1 bg-white" />
+            <div class="flex items-center justify-center gap-2">
+              <span id="checkoutUpiText" class="text-xs font-mono font-bold text-[#3B0918] bg-stone-100 px-2.5 py-1 rounded-lg">rhbcosmatic@upi</span>
+              <button type="button" onclick="copyUpiId()" class="text-[11px] font-bold text-[#6B142F] underline">Copy ID</button>
             </div>
-            <div class="p-2.5 sm:p-3">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">${p.brand || "RHB Special"}</p>
-              <h3 class="text-xs sm:text-sm font-bold text-[#241016] line-clamp-2 mt-0.5">${p.name || "Item"}</h3>
-              <div class="mt-2 flex items-center justify-between gap-1">
-                <div>
-                  <span class="text-sm sm:text-base font-extrabold text-[#5A0E24]">₹${price}</span>
-                  ${mrp > price ? `<span class="text-[11px] text-stone-400 line-through ml-1">₹${mrp}</span>` : ""}
-                </div>
-                <button type="button" onclick="addToCart('${p.id}')" class="px-2.5 py-1 rounded-full bg-[#6B142F] hover:bg-[#4A0716] text-white text-[11px] font-bold transition">+ Add</button>
+            <a id="directUpiAppLink" href="#" class="block w-full gold-gradient text-[#2A0711] font-extrabold text-xs py-2.5 rounded-xl shadow-xs">
+              Open GPay / PhonePe / Paytm App →
+            </a>
+            <div class="text-left pt-1">
+              <label class="text-[11px] font-semibold text-stone-600 block mb-1">Optional: Attach Payment Screenshot</label>
+              <input id="paymentScreenshotInput" type="file" accept="image/*" onchange="handlePaymentScreenshot(event)"
+                class="w-full text-[11px] text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-50 file:text-[#6B142F]" />
+              <p id="screenshotStatus" class="text-[10px] text-emerald-700 font-semibold mt-1 hidden">Screenshot attached ✓</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-stone-200 bg-white space-y-2.5">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-stone-500">
+            <span>Items Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-stone-800">₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-500">
+            <span>Delivery Charge</span>
+            <span id="cartDeliveryFee" class="font-bold text-stone-700">₹30</span>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-stone-100">
+            <span class="text-xs font-bold text-stone-700">Grand Total</span>
+            <span id="cartTotal" class="text-xl font-extrabold text-[#5A0E24]">₹0</span>
+          </div>
+        </div>
+        <button onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">
+          Place Order on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Live Order Tracking Modal -->
+  <div id="trackModal" class="fixed inset-0 z-50 bg-black/65 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div>
+          <h3 class="brand-serif text-xl font-bold">Track Your Order</h3>
+          <p class="text-[11px] text-[#F3E5AB]">Enter your 10-digit mobile number</p>
+        </div>
+        <button onclick="closeTrackModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="trackPhoneInput" type="tel" maxlength="10" placeholder="Enter Mobile Number..." class="flex-1 border border-[#DFCBB7] rounded-xl px-3.5 py-2 text-sm" />
+          <button onclick="searchCustomerOrders()" class="bg-[#6B142F] text-white font-bold px-4 py-2 rounded-xl text-xs">Check</button>
+        </div>
+        <div id="trackResultsBox" class="max-h-80 overflow-y-auto space-y-2.5 text-xs text-stone-500">
+          <p class="text-center py-6">Enter your registered mobile number to see live packing &amp; delivery status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flipkart-Style Customer Account Modal -->
+  <div id="customerAccountModal" class="fixed inset-0 z-50 bg-black/65 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FCF9F6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+      <!-- Top Header -->
+      <div class="p-4 maroon-gradient text-white flex justify-between items-center">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="accAvatarCircle" class="w-11 h-11 rounded-full gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-base shrink-0 shadow">
+            👤
+          </div>
+          <div class="min-w-0">
+            <h3 id="accHeaderName" class="brand-serif text-xl font-bold leading-tight truncate">Welcome, Guest</h3>
+            <p id="accHeaderSub" class="text-[11px] text-[#F3E5AB] truncate">Login to manage orders, addresses &amp; profile</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold shrink-0">&times;</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 overflow-y-auto flex-1 space-y-3.5 text-xs">
+        <!-- Customer Login / Signup Box (Visible when logged out) -->
+        <div id="accLoginCard" class="bg-white p-4 rounded-2xl border border-[#E8D8C8] space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-extrabold text-[#3B0918]">Customer Login / Quick Sign Up</p>
+              <p class="text-[11px] text-stone-500">Apne mobile number se login karein — orders &amp; address auto-save honge</p>
+            </div>
+            <span class="text-xl">🛍️</span>
+          </div>
+          <div class="space-y-2">
+            <input id="accLoginName" type="text" placeholder="Your Full Name *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
+            <input id="accLoginPhone" type="tel" maxlength="10" placeholder="10-Digit Mobile Number *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
+          </div>
+          <button type="button" onclick="loginCustomerAccount()" class="w-full py-3 rounded-xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">
+            Continue to My Account →
+          </button>
+        </div>
+
+        <!-- Flipkart-Style Quick Action Grid (MY ORDERS + WISHLIST) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openAccountSubSection('orders')"
+            class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#6B142F] flex items-center justify-center text-base shrink-0">📦</span>
+            <div class="min-w-0">
+              <p data-i18n="accMyOrders" class="font-extrabold text-[#241016] text-xs truncate">My Orders</p>
+              <p id="accOrderCountSub" class="text-[10px] text-stone-500 truncate">Track &amp; view items</p>
+            </div>
+          </button>
+          <button type="button" onclick="closeAccountModal(); toggleWishlistFilter(); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});"
+            class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#8E6518] flex items-center justify-center text-base shrink-0">❤️</span>
+            <div class="min-w-0">
+              <p data-i18n="accWishlist" class="font-extrabold text-[#241016] text-xs truncate">Wishlist</p>
+              <p id="accWishCountSub" class="text-[10px] text-stone-500 truncate">0 saved items</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Account Settings Menu List (Flipkart Style) -->
+        <div class="bg-white rounded-2xl border border-[#E8D8C8] divide-y divide-[#EFE3D6] overflow-hidden shadow-2xs">
+          <div class="px-3.5 py-2 bg-[#FBF4E9] text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">
+            Account Settings
+          </div>
+
+          <!-- Edit Profile -->
+          <button type="button" onclick="openAccountSubSection('profile')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">👤</span>
+              <div>
+                <p data-i18n="accEditProfile" class="font-bold text-[#241016]">Edit Profile</p>
+                <p id="accProfileSummary" class="text-[10px] text-stone-500">Name, mobile number &amp; email</p>
               </div>
             </div>
-          </article>
-        `;
-      }).join("");
-    }
+            <span class="text-stone-400 font-bold">›</span>
+          </button>
 
-    function toggleWishlist(id) {
-      if (wishlist.includes(id)) {
-        wishlist = wishlist.filter((x) => x !== id);
-      } else {
-        wishlist.push(id);
-      }
-      localStorage.setItem("rhb_wishlist_v1", JSON.stringify(wishlist));
-      updateBadges();
-      renderProducts();
-    }
+          <!-- Saved Addresses -->
+          <button type="button" onclick="openAccountSubSection('address')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">📍</span>
+              <div>
+                <p data-i18n="accSavedAddress" class="font-bold text-[#241016]">Saved Addresses</p>
+                <p id="accAddressSummary" class="text-[10px] text-stone-500">Manage delivery addresses</p>
+              </div>
+            </div>
+            <span class="text-stone-400 font-bold">›</span>
+          </button>
 
-    function toggleWishlistFilter() {
-      showWishlistOnly = !showWishlistOnly;
-      renderProducts();
-    }
+          <!-- Select Language -->
+          <button type="button" onclick="openAccountSubSection('language')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">🌐</span>
+              <div>
+                <p data-i18n="accLanguage" class="font-bold text-[#241016]">Select Language</p>
+                <p id="accLangSummary" class="text-[10px] text-stone-500">English / हिंदी (Hindi)</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold text-[#6B142F] bg-rose-50 px-2 py-0.5 rounded-full" id="accCurrentLangBadge">English</span>
+          </button>
+        </div>
 
-    function addToCart(id) {
-      const prod = (storeData.products || []).find((p) => p.id === id);
-      if (!prod) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          id: prod.id,
-          name: prod.name,
-          price: Number(prod.price || 0),
-          image: (Array.isArray(prod.images) && prod.images[0]) || prod.image || "",
-          qty: 1
-        });
-      }
-      localStorage.setItem("rhb_cart_v1", JSON.stringify(cart));
-      updateBadges();
-    }
+        <!-- Expandable Sub-Panels inside Account (My Orders / Edit Profile / Saved Address / Language) -->
+        <!-- 1. My Orders Panel -->
+        <div id="accPanelOrders" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">📦 My Orders</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div id="accOrdersList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
 
-    function updateBadges() {
-      const totalQty = cart.reduce((acc, item) => acc + Number(item.qty || 1), 0);
-      const topEl = document.getElementById("cartCountTop");
-      const botEl = document.getElementById("cartCountBottom");
-      if (topEl) topEl.textContent = String(totalQty);
-      if (botEl) botEl.textContent = String(totalQty);
+        <!-- 2. Edit Profile Panel -->
+        <div id="accPanelProfile" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">👤 Edit Profile</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div class="space-y-2">
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Full Name *</label>
+              <input id="editProfName" type="text" placeholder="Enter your name" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Mobile Number *</label>
+              <input id="editProfPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Email ID (Optional)</label>
+              <input id="editProfEmail" type="email" placeholder="e.g. name@gmail.com" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="saveCustomerProfile()" class="w-full py-2.5 rounded-xl bg-[#6B142F] text-white font-extrabold text-xs">
+              Save Profile Details
+            </button>
+          </div>
+        </div>
 
-      const wishBadge = document.getElementById("wishCountBadge");
-      if (wishBadge) {
-        if (wishlist.length > 0) {
-          wishBadge.textContent = String(wishlist.length);
-          wishBadge.classList.remove("hidden");
-        } else {
-          wishBadge.classList.add("hidden");
-        }
-      }
-    }
+        <!-- 3. Saved Addresses Panel -->
+        <div id="accPanelAddress" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">📍 Saved Addresses</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div id="accSavedAddressesList" class="space-y-2"></div>
+          <div class="pt-2 border-t border-stone-100 space-y-2">
+            <p class="text-[11px] font-bold text-[#5A0E24]">+ Add New Address</p>
+            <div class="flex gap-1.5">
+              <select id="newAddrLabel" class="border border-[#DFCBB7] rounded-xl px-2.5 py-2 text-xs bg-[#FCF9F6]">
+                <option value="Home">🏠 Home</option>
+                <option value="Work">🏢 Work</option>
+                <option value="Other">📍 Other</option>
+              </select>
+              <input id="newAddrText" type="text" placeholder="House/Mohalla, Landmark, Bhagalpur..." class="flex-1 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <button type="button" onclick="addCustomerAddress()" class="w-full py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs">
+              Save Address
+            </button>
+          </div>
+        </div>
 
-    function openDirectWhatsApp() {
-      const phone = (storeData.whatsapp || "919900000000").replace(/\D/g, "");
-      const msg = encodeURIComponent("Namaste RHB Cosmatic & Bangles! Mujhe products ke baare mein jaankari chahiye.");
-      window.open(`https://wa.me/${phone}?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
+        <!-- 4. Language Change Panel -->
+        <div id="accPanelLanguage" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-sm text-[#3B0918]">🌐 Choose Language / भाषा चुनें</p>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setStoreLanguage('en')" id="langBtnEn"
+              class="p-3 rounded-xl border-2 border-[#6B142F] bg-rose-50/60 text-left">
+              <p class="font-extrabold text-xs text-[#3B0918]">English</p>
+              <p class="text-[10px] text-stone-500">Default Store Language</p>
+            </button>
+            <button type="button" onclick="setStoreLanguage('hi')" id="langBtnHi"
+              class="p-3 rounded-xl border border-[#DFCBB7] bg-white text-left">
+              <p class="font-extrabold text-xs text-[#3B0918]">हिंदी (Hindi)</p>
+              <p class="text-[10px] text-stone-500">आसान हिंदी में देखें</p>
+            </button>
+          </div>
+        </div>
 
-    function shareStoreLink() {
-      const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: "RHB Cosmatic & Bangles", url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => alert("Store link copied!"));
-      }
-    }
+        <!-- Follow Us On Social Links -->
+        <div class="bg-white p-3.5 rounded-2xl border border-[#E8D8C8] space-y-2.5 shadow-2xs">
+          <p data-i18n="accFollowUs" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">Follow Us On</p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <a id="socialIgLink" href="https://instagram.com" target="_blank" rel="noopener"
+              class="p-2.5 rounded-xl bg-gradient-to-tr from-amber-50 via-rose-50 to-purple-50 border border-rose-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">📸</span>
+              <span class="text-[11px] font-extrabold text-[#5A0E24]">Instagram</span>
+            </a>
+            <a id="socialFbLink" href="https://facebook.com" target="_blank" rel="noopener"
+              class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">📘</span>
+              <span class="text-[11px] font-extrabold text-blue-900">Facebook</span>
+            </a>
+            <button type="button" onclick="openDirectWhatsApp()"
+              class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition">
+              <span class="text-base">💬</span>
+              <span class="text-[11px] font-extrabold text-emerald-900">WhatsApp</span>
+            </button>
+          </div>
+        </div>
 
-    let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      document.getElementById("topLeftInstallBtn")?.classList.remove("hidden");
-    });
+        <!-- Logout Button (Shown only when customer is logged in) -->
+        <button type="button" id="accLogoutBtn" onclick="logoutCustomerAccount()"
+          class="hidden w-full py-3 rounded-2xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-extrabold text-xs shadow-2xs transition">
+          🚪 Log Out from Account
+        </button>
+      </div>
+    </div>
+  </div>
 
-    function installRhbApp() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt = null;
-      }
-    }
-
-    function openCart() {
-      const total = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      alert(cart.length ? `Bag items: ${cart.length} | Total: ₹${total}` : "Your shopping bag is empty.");
-    }
-    function openFilterDrawer() { renderProducts(); }
-    function openCategoryDrawer() { selectCategory("All"); }
-    function openAccountModal() { alert("Customer account & order tracking ready."); }
-    function openTrackModal() { alert("Enter your order / mobile number to track status."); }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === SHARED_STORAGE_KEY && e.newValue) {
-        storeData = JSON.parse(e.newValue);
-        renderCategories();
-        renderBrands();
-        renderProducts();
-      }
-    });
-
-    // Initial render
-    document.getElementById("storeNameDisplay").textContent = storeData.storeName || "Cosmatic & Bangles";
-    document.getElementById("storeTaglineDisplay").textContent = storeData.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
-    renderHeroSlide();
-    renderCategories();
-    renderBrands();
-    renderProducts();
-    updateBadges();
-  </script>
+  <script type="module">
 </body>
 </html>
