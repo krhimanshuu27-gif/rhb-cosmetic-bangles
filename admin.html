@@ -5,6 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RHB Cosmatic & Bangles | Owner Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" id="adminPwaManifestLink" />
+  <meta name="theme-color" content="#3B0918" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RHB Admin" />
+  <script>
+    (function setupAdminPwa() {
+      const svgIcon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#240710"/><circle cx="96" cy="96" r="74" fill="none" stroke="#D4AF37" stroke-width="5"/><text x="96" y="108" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#F3E5AB" text-anchor="middle">RHB</text></svg>');
+      const iconDataUrl = "data:image/svg+xml," + svgIcon;
+      const manifestObj = {
+        name: "RHB Admin Panel",
+        short_name: "RHB Admin",
+        description: "RHB Cosmatic & Bangles Owner Admin Panel",
+        start_url: "./admin.html",
+        scope: "./",
+        display: "standalone",
+        background_color: "#16050A",
+        theme_color: "#3B0918",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById("adminPwaManifestLink");
+        if (linkEl) linkEl.href = manifestUrl;
+      } catch (_) {}
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          const swCode = `
+            self.addEventListener("install", (e) => self.skipWaiting());
+            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener("fetch", (e) => {
+              if (e.request.method !== "GET") return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (_) {}
+        });
+      }
+    })();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
