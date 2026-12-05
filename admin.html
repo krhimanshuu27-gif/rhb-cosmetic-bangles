@@ -7,12 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --maroon-deep: #3B0918;
-      --maroon-rich: #6B142F;
-      --gold-luxe: #D4AF37;
-      --gold-light: #F3E5AB;
-    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #16050A;
@@ -54,7 +48,7 @@
         <a href="./index.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-xs font-bold border border-[#D4AF37]/30">
           Customer Store ↗
         </a>
-        <button id="lockAdminBtn" onclick="lockAdminSession()" class="hidden px-3 py-1.5 rounded-full bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-500/30">
+        <button id="lockAdminBtn" type="button" onclick="lockAdminSession()" class="hidden px-3 py-1.5 rounded-full bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-500/30">
           Lock
         </button>
       </div>
@@ -67,17 +61,18 @@
       <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-xl shadow">RHB</div>
       <h2 class="brand-serif text-2xl font-bold text-[#F3E5AB]">Owner Admin Login</h2>
       <p class="text-xs text-rose-200/75">Enter admin password to manage live products, brands, banners &amp; customer orders.</p>
-      <input id="adminPasswordInput" type="password" placeholder="Enter Admin Password"
-        class="w-full bg-[#16050A] border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-center text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
-      <p id="adminLockError" class="hidden text-xs text-rose-400 font-bold">Incorrect password. Please try again.</p>
-      <button type="button" onclick="unlockAdminPanel()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
-        Unlock Admin Panel →
-      </button>
+      <form id="adminLoginForm" onsubmit="event.preventDefault(); unlockAdminPanel();" class="space-y-3">
+        <input id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="Enter Admin Password"
+          class="w-full bg-[#16050A] border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-center text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+        <p id="adminLockError" class="hidden text-xs text-rose-400 font-bold">Incorrect password. Please try again.</p>
+        <button type="submit" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
+          Unlock Admin Panel →
+        </button>
+      </form>
     </div>
 
     <!-- Admin Dashboard Container -->
     <div id="adminDashboard" class="hidden space-y-5">
-      <!-- Stats Row -->
       <div class="space-y-2">
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/25">
@@ -115,14 +110,13 @@
         </div>
       </div>
 
-      <!-- Tabs -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
-        <button onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🏷️ Brands &amp; Logos</button>
-        <button onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎨 Home Banners (5 Pages)</button>
-        <button onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
-        <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
-        <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
+        <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
+        <button type="button" onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🏷️ Brands &amp; Logos</button>
+        <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎨 Home Banners (5 Pages)</button>
+        <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
+        <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
       </div>
 
       <!-- TAB 1: Upload / Edit Product -->
@@ -133,7 +127,6 @@
             <button type="button" onclick="resetProductForm()" class="text-xs text-rose-300 underline">Reset Form</button>
           </div>
           <input type="hidden" id="editProdId" />
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Product Title *</label>
@@ -190,9 +183,8 @@
               <p id="dynamicVariantTitle" class="text-xs font-bold text-[#F3E5AB]">Variants (Sizes &amp; Shades)</p>
               <span id="dynamicVariantHint" class="text-[10px] text-rose-200/70">Auto-adapted for selected category</span>
             </div>
-
             <div id="adminSizeVariantBox" class="space-y-1.5">
-              <label id="prodSizesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Bangle / Chooda Sizes (Tap quick sizes or type comma separated)</label>
+              <label id="prodSizesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Bangle / Chooda Sizes</label>
               <div class="flex flex-wrap gap-1.5 pb-1">
                 <button type="button" onclick="toggleQuickSizeChip('2.2')" class="px-2.5 py-1 rounded-lg bg-[#240710] hover:bg-[#360B18] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.2</button>
                 <button type="button" onclick="toggleQuickSizeChip('2.4')" class="px-2.5 py-1 rounded-lg bg-[#240710] hover:bg-[#360B18] border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3E5AB]">+ 2.4</button>
@@ -205,7 +197,7 @@
             </div>
 
             <div id="adminShadeVariantBox" class="space-y-1.5">
-              <label id="prodShadesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Color / Shade Swatches (e.g. Ruby Red, Nude Pink, Maroon)</label>
+              <label id="prodShadesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Color / Shade Swatches</label>
               <div class="flex flex-wrap gap-2 items-center">
                 <input id="shadeColorPicker" type="color" value="#B91C1C" class="w-8 h-8 rounded cursor-pointer bg-transparent" />
                 <input id="shadeNameInput" type="text" placeholder="Shade Name (e.g. Ruby Red)" class="flex-1 min-w-[140px] bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
@@ -220,7 +212,6 @@
               <p id="dynamicSpecHeader" class="text-xs font-bold text-[#F3E5AB]">Flipkart-Style Product Details &amp; Specifications</p>
               <span id="dynamicSpecBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#240710] text-[#D4AF37] border border-[#D4AF37]/30">Category Fields</span>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label class="text-[10px] font-semibold text-rose-200/75">Select Brand *</label>
@@ -231,14 +222,12 @@
                 <input id="specBrand" type="text" placeholder="e.g. Lakmé, RHB Bridal" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               </div>
             </div>
-
             <div id="dynamicCategorySpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-
             <div class="pt-1 border-t border-[#D4AF37]/15 space-y-1.5">
-              <p class="text-[10px] font-bold text-rose-200/75">+ Add Custom Specification (Optional, e.g. Shelf Life, Box Contents)</p>
+              <p class="text-[10px] font-bold text-rose-200/75">+ Add Custom Specification (Optional)</p>
               <div class="flex gap-1.5">
-                <input id="customSpecKeyInput" type="text" placeholder="Detail Name (e.g. Shelf Life)" class="w-2/5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <input id="customSpecValInput" type="text" placeholder="Value (e.g. 24 Months)" class="flex-1 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="customSpecKeyInput" type="text" placeholder="Detail Name" class="w-2/5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="customSpecValInput" type="text" placeholder="Value" class="flex-1 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
                 <button type="button" onclick="addCustomSpecPair()" class="px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#2A0711] text-xs font-extrabold shrink-0">+ Add</button>
               </div>
               <div id="customSpecsList" class="flex flex-wrap gap-1.5"></div>
@@ -261,7 +250,6 @@
             </div>
             <button type="button" onclick="resetDefaultBrands()" class="text-xs text-rose-300 underline">Reset Default Brands</button>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Brand Name *</label>
@@ -286,7 +274,6 @@
               </button>
             </div>
           </div>
-
           <div class="space-y-2">
             <p class="text-xs font-bold text-[#F3E5AB]">Active Store Brands (<span id="adminBrandCount">0</span>)</p>
             <div id="adminBrandsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -304,14 +291,11 @@
             </div>
             <button type="button" onclick="resetDefaultBanners()" class="text-xs text-rose-300 underline">Reset Default 5 Slides</button>
           </div>
-
           <div id="adminSlideSelectorPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
           <div class="space-y-1.5">
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Live Home Page Preview (Page <span id="adminPreviewPageNum">1</span> of 5)</p>
             <div id="adminLiveBannerPreview" class="maroon-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg"></div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Top Gold Badge Text</label>
@@ -354,7 +338,6 @@
               </select>
             </div>
           </div>
-
           <button type="button" onclick="saveHeroBanners()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
             Save &amp; Update Home Page Banners Live
           </button>
@@ -368,11 +351,10 @@
           <div class="flex flex-col sm:flex-row gap-2">
             <select id="manageSubCatSelect" onchange="renderSubTypesManager()" class="bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
             <input id="manageNewSubInput" type="text" placeholder="New variety name..." class="flex-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-            <button onclick="addSubTypeFromManager()" class="gold-gradient text-[#2A0711] font-extrabold px-4 py-2 rounded-xl text-xs">+ Add Variety</button>
+            <button type="button" onclick="addSubTypeFromManager()" class="gold-gradient text-[#2A0711] font-extrabold px-4 py-2 rounded-xl text-xs">+ Add Variety</button>
           </div>
           <div id="subTypesBadgeList" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
-
         <div class="space-y-2">
           <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Live Store Inventory (<span id="adminProdCount">0</span>)</h4>
           <div id="adminProductList" class="space-y-2"></div>
@@ -443,7 +425,6 @@
             <input id="setAdminPin" type="text" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
         </div>
-
         <div id="settingsQrPreviewBox" class="hidden flex items-center gap-3 bg-[#16050A] p-3 rounded-xl border border-[#D4AF37]/25">
           <img id="settingsQrPreview" src="" alt="QR Preview" class="w-16 h-16 rounded-lg object-contain bg-white p-1" />
           <div class="flex-1 text-xs">
@@ -452,8 +433,7 @@
           </div>
           <button type="button" onclick="removeCustomQr()" class="text-xs text-rose-400 underline">Remove QR</button>
         </div>
-
-        <button onclick="saveSettings()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">
+        <button type="button" onclick="saveSettings()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">
           Save Shop &amp; Delivery Settings
         </button>
       </div>
@@ -582,7 +562,7 @@
     const CATEGORY_SPEC_SCHEMAS = {
       "Bangles & Chooda": {
         showSizes: true,
-        sizeLabel: "Bangle / Chooda Sizes (Tap quick sizes or type comma separated)",
+        sizeLabel: "Bangle / Chooda Sizes",
         showShades: true,
         shadeLabel: "Bangle / Chooda Color Variants",
         fields: [
@@ -757,37 +737,51 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function applySessionVisibility() {
       const unlocked = sessionStorage.getItem(SESSION_KEY) === "1";
-      document.getElementById("adminLockScreen").classList.toggle("hidden", unlocked);
-      document.getElementById("adminDashboard").classList.toggle("hidden", !unlocked);
-      document.getElementById("lockAdminBtn").classList.toggle("hidden", !unlocked);
+      const lockScreen = document.getElementById("adminLockScreen");
+      const dash = document.getElementById("adminDashboard");
+      const lockBtn = document.getElementById("lockAdminBtn");
+      if (lockScreen) lockScreen.classList.toggle("hidden", unlocked);
+      if (dash) dash.classList.toggle("hidden", !unlocked);
+      if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
+    }
+
+    function openDashboardAfterUnlock() {
+      applySessionVisibility();
+      populateAdminCategoryDropdowns();
+      populateAdminBrandDropdown();
+      renderAdminBrands();
+      renderAdminBannerEditor();
+      renderAdminProducts();
+      renderAdminOrders();
+      updateAdminStats();
     }
 
     window.unlockAdminPanel = function () {
-      const val = document.getElementById("adminPasswordInput").value;
+      const inp = document.getElementById("adminPasswordInput");
+      const errEl = document.getElementById("adminLockError");
+      const val = (inp ? inp.value : "").trim();
       if (val === ADMIN_PASSWORD_KEY) {
-        sessionStorage.setItem(SESSION_KEY, "1");
-        document.getElementById("adminLockError").classList.add("hidden");
-        applySessionVisibility();
-        populateAdminCategoryDropdowns();
-        populateAdminBrandDropdown();
-        renderAdminBrands();
-        renderAdminBannerEditor();
-        renderAdminProducts();
-        renderAdminOrders();
-        updateAdminStats();
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch (_) {}
+        if (errEl) errEl.classList.add("hidden");
+        openDashboardAfterUnlock();
       } else {
-        document.getElementById("adminLockError").classList.remove("hidden");
+        if (errEl) errEl.classList.remove("hidden");
       }
     };
 
     window.lockAdminSession = function () {
-      sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById("adminPasswordInput").value = "";
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+      const inp = document.getElementById("adminPasswordInput");
+      if (inp) inp.value = "";
       applySessionVisibility();
     };
 
@@ -813,12 +807,17 @@
 
     window.switchAdminTab = function (tab) {
       ["upload", "brands", "banners", "catalog", "orders", "settings"].forEach(t => {
-        document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add("hidden");
-        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
-        btn.className = "px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0";
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const tabEl = document.getElementById(`adminTab${cap}`);
+        const btnEl = document.getElementById(`tabBtn${cap}`);
+        if (tabEl) tabEl.classList.add("hidden");
+        if (btnEl) btnEl.className = "px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0";
       });
-      document.getElementById(`adminTab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove("hidden");
-      document.getElementById(`tabBtn${tab.charAt(0).toUpperCase() + tab.slice(1)}`).className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
+      const capActive = tab.charAt(0).toUpperCase() + tab.slice(1);
+      const activeTabEl = document.getElementById(`adminTab${capActive}`);
+      const activeBtnEl = document.getElementById(`tabBtn${capActive}`);
+      if (activeTabEl) activeTabEl.classList.remove("hidden");
+      if (activeBtnEl) activeBtnEl.className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
       if (tab === "banners") renderAdminBannerEditor();
       if (tab === "brands") renderAdminBrands();
     };
@@ -826,24 +825,31 @@
     function populateAdminCategoryDropdowns() {
       const realCats = CATEGORIES.filter(c => c.id !== "All" && c.id !== "99 Store");
       const opts = realCats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
-      document.getElementById("prodCategory").innerHTML = opts;
-      document.getElementById("manageSubCatSelect").innerHTML = opts;
+      const prodCat = document.getElementById("prodCategory");
+      const subCat = document.getElementById("manageSubCatSelect");
+      if (prodCat) prodCat.innerHTML = opts;
+      if (subCat) subCat.innerHTML = opts;
       populateAdminSubTypes();
       renderSubTypesManager();
     }
 
     window.populateAdminSubTypes = function () {
-      const cat = document.getElementById("prodCategory").value;
+      const prodCat = document.getElementById("prodCategory");
+      const prodSub = document.getElementById("prodSubType");
+      if (!prodCat || !prodSub) return;
+      const cat = prodCat.value;
       const list = (settings.subTypes && settings.subTypes[cat]) || [];
-      document.getElementById("prodSubType").innerHTML = list.length > 0
+      prodSub.innerHTML = list.length > 0
         ? list.map(s => `<option value="${s}">${s}</option>`).join("")
         : `<option value="Standard">Standard</option>`;
       renderDynamicProductFields();
     };
 
     window.renderDynamicProductFields = function (existingSpecs = {}) {
-      const cat = document.getElementById("prodCategory").value || "Bangles & Chooda";
-      const subType = document.getElementById("prodSubType").value || "";
+      const catEl = document.getElementById("prodCategory");
+      const subEl = document.getElementById("prodSubType");
+      const cat = (catEl && catEl.value) || "Bangles & Chooda";
+      const subType = (subEl && subEl.value) || "";
       const schema = CATEGORY_SPEC_SCHEMAS[cat] || {
         showSizes: false,
         showShades: true,
@@ -888,6 +894,7 @@
 
     window.toggleQuickSizeChip = function (sz) {
       const inp = document.getElementById("prodSizesInput");
+      if (!inp) return;
       const cur = inp.value.split(",").map(s => s.trim()).filter(Boolean);
       const idx = cur.indexOf(sz);
       if (idx >= 0) cur.splice(idx, 1);
@@ -934,9 +941,12 @@
     };
 
     window.renderSubTypesManager = function () {
-      const cat = document.getElementById("manageSubCatSelect").value;
+      const sel = document.getElementById("manageSubCatSelect");
+      const listBox = document.getElementById("subTypesBadgeList");
+      if (!sel || !listBox) return;
+      const cat = sel.value;
       const list = (settings.subTypes && settings.subTypes[cat]) || [];
-      document.getElementById("subTypesBadgeList").innerHTML = list.map(st => `
+      listBox.innerHTML = list.map(st => `
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16050A] border border-[#D4AF37]/30 text-xs text-[#F3E5AB]">
           ${st}
           <button type="button" onclick="deleteSubType('${escAttr(cat)}', '${escAttr(st)}')" class="text-rose-400 font-bold">&times;</button>
@@ -1030,7 +1040,9 @@
     };
 
     function renderAdminShades() {
-      document.getElementById("adminShadesList").innerHTML = tempAdminShades.map((s, idx) => `
+      const box = document.getElementById("adminShadesList");
+      if (!box) return;
+      box.innerHTML = tempAdminShades.map((s, idx) => `
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#240710] border border-[#D4AF37]/30 text-[11px]">
           <span class="w-3 h-3 rounded-full" style="background:${s.hex}"></span>${s.name}
           <button type="button" onclick="removeAdminShade(${idx})" class="text-rose-400 font-bold">&times;</button>
@@ -1145,8 +1157,11 @@
     };
 
     function renderAdminProducts() {
-      document.getElementById("adminProdCount").textContent = products.length;
-      document.getElementById("adminProductList").innerHTML = products.map(p => `
+      const cntEl = document.getElementById("adminProdCount");
+      const listEl = document.getElementById("adminProductList");
+      if (!cntEl || !listEl) return;
+      cntEl.textContent = products.length;
+      listEl.innerHTML = products.map(p => `
         <div class="flex items-center justify-between gap-3 bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/20">
           <div class="flex items-center gap-2.5 min-w-0">
             ${p.image
@@ -1158,8 +1173,8 @@
             </div>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[11px] font-bold">Edit</button>
-            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Del</button>
+            <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[11px] font-bold">Edit</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Del</button>
           </div>
         </div>
       `).join("");
@@ -1233,9 +1248,10 @@
 
     window.renderAdminBrands = function () {
       const grid = document.getElementById("adminBrandsGrid");
-      if (!grid) return;
+      const cntEl = document.getElementById("adminBrandCount");
+      if (!grid || !cntEl) return;
       const brands = getStoreBrands();
-      document.getElementById("adminBrandCount").textContent = brands.length;
+      cntEl.textContent = brands.length;
       grid.innerHTML = brands.map((b, idx) => `
         <div class="flex items-center justify-between gap-2.5 bg-[#16050A] p-2.5 rounded-2xl border border-[#D4AF37]/25">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -1257,10 +1273,12 @@
     }
 
     window.renderAdminBannerEditor = function () {
+      const pillsEl = document.getElementById("adminSlideSelectorPills");
+      if (!pillsEl) return;
       const slides = getActiveBanners();
       if (editingSlideIndex >= slides.length) editingSlideIndex = 0;
 
-      document.getElementById("adminSlideSelectorPills").innerHTML = slides.map((sl, i) => `
+      pillsEl.innerHTML = slides.map((sl, i) => `
         <button type="button" onclick="selectAdminSlideToEdit(${i})"
           class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${i === editingSlideIndex ? "gold-gradient text-[#2A0711]" : "bg-[#16050A] text-rose-200 border border-[#D4AF37]/30"}">
           Page ${i + 1}: ${(sl.title || "").slice(0, 14)}${(sl.title || "").length > 14 ? "..." : ""}
@@ -1408,7 +1426,7 @@
                 `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
               ).join("")}
             </select>
-            <button onclick="sendWhatsAppStatusUpdate('${o.id}')" class="bg-[#25D366] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">
+            <button type="button" onclick="sendWhatsAppStatusUpdate('${o.id}')" class="bg-[#25D366] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs">
               Send WhatsApp Update
             </button>
           </div>
@@ -1437,12 +1455,18 @@
       const deliveredCount = orders.filter(o => (o.status || "").trim() === "Delivered").length;
       const cancelledCount = orders.filter(o => (o.status || "").trim() === "Cancelled").length;
 
-      document.getElementById("statRevenue").textContent = `₹${rev}`;
-      document.getElementById("statOrders").textContent = orders.length;
-      document.getElementById("statProducts").textContent = products.length;
-      document.getElementById("statOrdersPending").textContent = pendingCount;
-      document.getElementById("statOrdersDelivered").textContent = deliveredCount;
-      document.getElementById("statOrdersCancelled").textContent = cancelledCount;
+      const rEl = document.getElementById("statRevenue");
+      const oEl = document.getElementById("statOrders");
+      const pEl = document.getElementById("statProducts");
+      const penEl = document.getElementById("statOrdersPending");
+      const delEl = document.getElementById("statOrdersDelivered");
+      const canEl = document.getElementById("statOrdersCancelled");
+      if (rEl) rEl.textContent = `₹${rev}`;
+      if (oEl) oEl.textContent = orders.length;
+      if (pEl) pEl.textContent = products.length;
+      if (penEl) penEl.textContent = pendingCount;
+      if (delEl) delEl.textContent = deliveredCount;
+      if (canEl) canEl.textContent = cancelledCount;
     }
 
     window.handleQrPhotoUpload = async function (e) {
@@ -1460,22 +1484,30 @@
     };
 
     function applySettingsToInputs() {
-      document.getElementById("setShopName").value = settings.shopName || "";
-      document.getElementById("setStoreTagline").value = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
-      document.getElementById("setWhatsapp").value = settings.whatsapp || "";
-      document.getElementById("setUpiId").value = settings.upiId || "";
-      document.getElementById("setFreeDeliveryMin").value = Number(settings.freeDeliveryMin ?? 499);
-      document.getElementById("setDeliveryFee").value = Number(settings.deliveryFee ?? 30);
-      document.getElementById("setPhysicalAddress").value = settings.physicalAddress || "";
-      document.getElementById("setShopHours").value = settings.shopHours || "";
-      document.getElementById("setInstagramUrl").value = settings.instagramUrl || "";
-      document.getElementById("setFacebookUrl").value = settings.facebookUrl || "";
-      document.getElementById("setAdminPin").value = settings.adminPin || "1234";
-      if (settings.qrImage) {
-        document.getElementById("settingsQrPreview").src = settings.qrImage;
-        document.getElementById("settingsQrPreviewBox").classList.remove("hidden");
-      } else {
-        document.getElementById("settingsQrPreviewBox").classList.add("hidden");
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal("setShopName", settings.shopName || "");
+      setVal("setStoreTagline", settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE");
+      setVal("setWhatsapp", settings.whatsapp || "");
+      setVal("setUpiId", settings.upiId || "");
+      setVal("setFreeDeliveryMin", Number(settings.freeDeliveryMin ?? 499));
+      setVal("setDeliveryFee", Number(settings.deliveryFee ?? 30));
+      setVal("setPhysicalAddress", settings.physicalAddress || "");
+      setVal("setShopHours", settings.shopHours || "");
+      setVal("setInstagramUrl", settings.instagramUrl || "");
+      setVal("setFacebookUrl", settings.facebookUrl || "");
+      setVal("setAdminPin", settings.adminPin || "1234");
+      const qrBox = document.getElementById("settingsQrPreviewBox");
+      const qrImg = document.getElementById("settingsQrPreview");
+      if (qrBox && qrImg) {
+        if (settings.qrImage) {
+          qrImg.src = settings.qrImage;
+          qrBox.classList.remove("hidden");
+        } else {
+          qrBox.classList.add("hidden");
+        }
       }
       renderAdminBrands();
       populateAdminBrandDropdown();
