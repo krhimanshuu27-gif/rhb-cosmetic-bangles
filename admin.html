@@ -440,6 +440,21 @@
     </div>
   </main>
 
+  
+  <!-- Ordered Product Detail Modal inside Admin -->
+  <div id="orderItemDetailModal" class="fixed inset-0 z-50 bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
+      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="ordDetailTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Ordered Product Details</h3>
+          <p id="ordDetailMeta" class="text-[11px] text-rose-200/75">Customer Order Item Inspection</p>
+        </div>
+        <button type="button" onclick="closeOrderItemModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div id="ordDetailBody" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1400,16 +1415,20 @@
           </div>
 
           <div class="space-y-1.5 bg-[#16050A] p-2.5 rounded-xl">
-            ${(o.items || []).map((item) => `
-              <div class="flex items-center justify-between gap-2 text-xs p-1.5 rounded-lg">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${item.image ? `<img src="${item.image}" class="w-8 h-8 rounded object-cover" />` : `<span class="w-8 h-8 rounded bg-[#240710] flex items-center justify-center">🛍️</span>`}
-                  <div class="truncate">
+            ${(o.items || []).map((item, iIdx) => `
+              <div onclick="openAdminOrderItemModal('${escAttr(o.id)}', ${iIdx})"
+                class="flex items-center justify-between gap-2 text-xs p-2 rounded-xl bg-[#240710]/70 hover:bg-[#320A17] border border-transparent hover:border-[#D4AF37]/30 cursor-pointer transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${item.image ? `<img src="${item.image}" class="w-9 h-9 rounded-lg object-cover border border-[#D4AF37]/30 shrink-0" />` : `<span class="w-9 h-9 rounded-lg bg-[#16050A] flex items-center justify-center shrink-0">🛍️</span>`}
+                  <div class="min-w-0">
                     <p class="font-bold text-white truncate">${item.name} × ${item.qty}</p>
-                    ${item.variant ? `<p class="text-[10px] text-[#F3E5AB]">${item.variant}</p>` : ""}
+                    ${item.variant ? `<p class="text-[10px] text-[#F3E5AB] truncate">${item.variant}</p>` : ""}
                   </div>
                 </div>
-                <span class="text-[11px] font-bold text-[#D4AF37] shrink-0">₹${Number(item.price || 0) * Number(item.qty || 1)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-bold text-emerald-400">₹${Number(item.price || 0) * Number(item.qty || 1)}</span>
+                  <span class="px-2 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold">View →</span>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -1433,6 +1452,114 @@
         </div>
       `).join("");
     }
+
+
+    window.closeOrderItemModal = function () {
+      const m = document.getElementById("orderItemDetailModal");
+      if (m) {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+    };
+
+    window.openAdminOrderItemModal = function (orderId, itemIdx) {
+      const ord = orders.find(o => o.id === orderId);
+      const itm = ord && Array.isArray(ord.items) ? ord.items[Number(itemIdx) || 0] : null;
+      if (!ord || !itm) return;
+
+      const matchedProd = products.find(p =>
+        (itm.id && p.id === itm.id) ||
+        ((p.name || "").trim().toLowerCase() === (itm.name || "").trim().toLowerCase())
+      );
+
+      const displayImg = itm.image || (matchedProd && matchedProd.image) || "";
+      const gallery = Array.isArray(matchedProd?.images) && matchedProd.images.length > 0
+        ? matchedProd.images
+        : (displayImg ? [displayImg] : []);
+      const specs = (matchedProd && matchedProd.specs) || {};
+      const unitPrice = Number(itm.price ?? matchedProd?.price ?? 0);
+      const qty = Number(itm.qty || 1);
+      const lineTotal = unitPrice * qty;
+
+      document.getElementById("ordDetailTitle").textContent = itm.name || "Ordered Product";
+      document.getElementById("ordDetailMeta").textContent = `Order ${ord.orderCode || ""} • ${ord.customerName || ""} (${ord.customerPhone || ""})`;
+
+      document.getElementById("ordDetailBody").innerHTML = `
+        ${gallery.length > 0 ? `
+          <div class="space-y-2">
+            <div class="rounded-2xl overflow-hidden bg-[#16050A] border border-[#D4AF37]/30 flex items-center justify-center p-2">
+              <img src="${gallery[0]}" alt="${itm.name}" class="w-full max-h-64 object-contain rounded-xl" />
+            </div>
+            ${gallery.length > 1 ? `
+              <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                ${gallery.map(u => `<img src="${u}" class="w-14 h-14 rounded-xl object-cover border border-[#D4AF37]/30 shrink-0" />`).join("")}
+              </div>
+            ` : ""}
+          </div>
+        ` : `
+          <div class="rounded-2xl bg-[#16050A] border border-[#D4AF37]/25 p-6 text-center text-rose-200/75">
+            <span class="text-3xl block mb-1">🛍️</span>
+            <span>No photo saved with this item</span>
+          </div>
+        `}
+
+        <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-rose-200/75">Unit Price</span>
+            <span class="font-bold text-white">₹${unitPrice}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-rose-200/75">Ordered Quantity</span>
+            <span class="font-extrabold text-[#F3E5AB]">${qty}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-rose-200/75">Item Subtotal</span>
+            <span class="font-extrabold text-emerald-400 text-sm">₹${lineTotal}</span>
+          </div>
+          ${itm.variant ? `
+            <div class="flex justify-between items-center">
+              <span class="text-rose-200/75">Selected Shade / Size</span>
+              <span class="font-extrabold text-[#F3E5AB]">${itm.variant}</span>
+            </div>
+          ` : ""}
+          ${matchedProd ? `
+            <div class="flex justify-between items-center">
+              <span class="text-rose-200/75">Category / Type</span>
+              <span class="font-semibold text-white">${matchedProd.category || ""}${matchedProd.subType ? " • " + matchedProd.subType : ""}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-rose-200/75">Current Live Stock</span>
+              <span class="font-bold text-emerald-300">${matchedProd.stock ?? 0}</span>
+            </div>
+          ` : ""}
+        </div>
+
+        ${Object.keys(specs).length > 0 ? `
+          <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/20 space-y-1.5">
+            <p class="font-bold text-[#F3E5AB] uppercase tracking-wider text-[10px]">Catalog Specifications</p>
+            ${Object.entries(specs)
+              .filter(([k, v]) => k !== "custom" && v && typeof v === "string")
+              .map(([k, v]) => `<div class="flex justify-between gap-2"><span class="text-rose-200/70 capitalize">${k}</span><span class="font-semibold text-white text-right">${v}</span></div>`)
+              .join("")}
+          </div>
+        ` : ""}
+
+        <div class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/20 space-y-1">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Delivery &amp; Order Info</p>
+          <p class="text-white font-semibold">${ord.customerName || ""} • 📞 ${ord.customerPhone || ""}</p>
+          <p class="text-rose-200/80">📍 ${ord.address || "Store Pickup"}</p>
+          <p class="text-rose-200/80">💳 ${ord.paymentMethod || "WhatsApp"} • Status: <b class="text-emerald-400">${ord.status || "Order Placed"}</b></p>
+        </div>
+
+        <button type="button" onclick="closeOrderItemModal()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
+          Close Details
+        </button>
+      `;
+
+      const modal = document.getElementById("orderItemDetailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
 
     window.updateOrderStatus = async function (orderId, newStatus) {
       await updateDoc(doc(db, "orders", orderId), { status: newStatus });
