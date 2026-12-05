@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RHB Cosmatic &amp; Bangles | Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#3B0918" />
+  <style>
+    :root {
+      --maroon-deep: #3B0918;
+      --maroon-rich: #6B142F;
+      --gold-luxe: #D4AF37;
+      --gold-light: #F3E5AB;
+      --ivory-bg: #FCF9F6;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory-bg);
+      color: #241016;
+    }
+    .brand-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="sticky top-0 z-30 bg-[#3B0918] text-white border-b border-[#D4AF37]/40 px-4 py-3 shadow-md">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <span class="brand-serif text-xl font-bold text-[#F3E5AB]">RHB Admin Panel</span>
+        <p class="text-[11px] text-white/75">Cosmatic &amp; Bangles • Catalog &amp; Store Sync</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-[#F3E5AB] border border-[#D4AF37]/30">
+          Customer Store ↗
+        </a>
+        <button id="lockAdminBtn" type="button" onclick="lockAdmin()" class="hidden px-3 py-1.5 rounded-full bg-rose-950 hover:bg-rose-900 text-xs font-bold text-rose-200 border border-rose-400/30">
+          Lock
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6">
+    <!-- PIN Lock Screen -->
+    <section id="adminLockBox" class="max-w-md mx-auto bg-white rounded-3xl border border-[#E8D8C8] p-6 shadow-lg">
+      <div class="text-center mb-4">
+        <span class="brand-serif text-2xl font-bold text-[#5A0E24]">RHB Admin Access</span>
+        <p class="text-xs text-stone-500 mt-1">Enter your admin password to manage products &amp; storefront settings.</p>
+      </div>
+      <input id="adminPasswordInput" type="password" placeholder="Enter Admin Password"
+        class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#6B142F]" />
+      <button type="button" onclick="unlockAdmin()"
+        class="mt-3 w-full py-2.5 rounded-xl bg-[#6B142F] hover:bg-[#4A0716] text-[#F3E5AB] font-extrabold text-sm shadow-sm transition">
+        Unlock Admin Panel
+      </button>
+      <p id="adminAuthMsg" class="text-xs text-rose-600 font-semibold mt-2 min-h-[16px] text-center"></p>
+    </section>
+
+    <!-- Authenticated Admin Workspace -->
+    <section id="adminWorkspace" class="hidden space-y-6">
+      <!-- Add Product Form (Up to 2 Gallery Photos Compressed) -->
+      <div class="bg-white rounded-3xl border border-[#E8D8C8] p-5 sm:p-6 shadow-xs">
+        <h2 class="brand-serif text-2xl font-bold text-[#3B0918] mb-3">Add New Product (Max 2 Gallery Photos)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input id="pName" type="text" placeholder="Product Name" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-sm" />
+          <select id="pCategory" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-sm bg-white">
+            <option value="Bangles">Bangles</option>
+            <option value="Chooda">Chooda</option>
+            <option value="Cosmetics">Cosmetics</option>
+            <option value="₹99 Store">₹99 Store</option>
+          </select>
+          <input id="pBrand" type="text" placeholder="Brand (e.g. Lakme, RHB Special)" class="border border-[#DFCBB7] rounded-xl px-3 py-2 text-sm" />
+          <div class="flex gap-2">
+            <input id="pPrice" type="number" min="1" placeholder="Price ₹" class="w-1/2 border border-[#DFCBB7] rounded-xl px-3 py-2 text-sm" />
+            <input id="pMrp" type="number" min="0" placeholder="MRP ₹" class="w-1/2 border border-[#DFCBB7] rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <label class="block text-xs font-bold text-[#5A0E24] mb-1">Select up to 2 photos from gallery (auto-compressed):</label>
+          <input id="pPhotos" type="file" accept="image/*" multiple onchange="handleGalleryPhotos(event)" class="text-xs text-stone-600" />
+          <div id="pPhotoPreviews" class="flex items-center gap-3 mt-2.5"></div>
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <button type="button" onclick="saveProduct()" class="px-5 py-2.5 rounded-full bg-[#6B142F] hover:bg-[#4A0716] text-white text-xs font-extrabold transition">
+            Save &amp; Sync Product
+          </button>
+          <span id="pSaveStatus" class="text-xs font-semibold text-emerald-700"></span>
+        </div>
+      </div>
+
+      <!-- Product List -->
+      <div class="bg-white rounded-3xl border border-[#E8D8C8] p-5 sm:p-6 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="brand-serif text-2xl font-bold text-[#3B0918]">Catalog Items (<span id="adminProdCount">0</span>)</h2>
+        </div>
+        <div id="adminProductList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_PASSWORD_VALUE = "1625@rhbkaveri";
+    const SHARED_STORAGE_KEY = "rhb_store_data_v1";
+
+    let adminData = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || "null") || {
+      storeName: "Cosmatic & Bangles",
+      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
+      whatsapp: "919900000000",
+      categories: ["All", "Bangles", "Chooda", "Cosmetics", "₹99 Store"],
+      subCategories: {
+        "Bangles": ["All", "Glass", "Velvet", "Kangan", "Bridal"],
+        "Chooda": ["All", "Punjabi", "Rajwadi", "Designer"],
+        "Cosmetics": ["All", "Lipstick", "Kajal", "Skincare", "Makeup"],
+        "₹99 Store": ["All", "Combos", "Accessories"]
+      },
+      brands: [
+        { name: "Lakme", image: "" },
+        { name: "Maybelline", image: "" },
+        { name: "Swiss Beauty", image: "" },
+        { name: "RHB Special", image: "" }
+      ],
+      products: []
+    };
+
+    let selectedCompressedImages = [];
+
+    function unlockAdmin() {
+      const entered = (document.getElementById("adminPasswordInput")?.value || "").trim();
+      const msg = document.getElementById("adminAuthMsg");
+      if (entered === ADMIN_PASSWORD_VALUE) {
+        document.getElementById("adminLockBox").classList.add("hidden");
+        document.getElementById("adminWorkspace").classList.remove("hidden");
+        document.getElementById("lockAdminBtn").classList.remove("hidden");
+        if (msg) msg.textContent = "";
+        renderAdminProducts();
+      } else if (msg) {
+        msg.textContent = "Invalid password. Please try again.";
+      }
+    }
+
+    function lockAdmin() {
+      document.getElementById("adminWorkspace").classList.add("hidden");
+      document.getElementById("lockAdminBtn").classList.add("hidden");
+      document.getElementById("adminLockBox").classList.remove("hidden");
+      document.getElementById("adminPasswordInput").value = "";
+    }
+
+    function compressGalleryFile(file, maxWidth = 650, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleGalleryPhotos(event) {
+      const files = Array.from(event.target.files || []).slice(0, 2);
+      selectedCompressedImages = [];
+      for (const f of files) {
+        const compressed = await compressGalleryFile(f);
+        selectedCompressedImages.push(compressed);
+      }
+      document.getElementById("pPhotoPreviews").innerHTML = selectedCompressedImages.map((src) =>
+        `<img src="${src}" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-[#DFCBB7]" />`
+      ).join("");
+    }
+
+    function saveProduct() {
+      const name = (document.getElementById("pName")?.value || "").trim();
+      const category = document.getElementById("pCategory")?.value || "Bangles";
+      const brand = (document.getElementById("pBrand")?.value || "RHB Special").trim();
+      const price = Number(document.getElementById("pPrice")?.value || 0);
+      const mrp = Number(document.getElementById("pMrp")?.value || 0);
+      const statusEl = document.getElementById("pSaveStatus");
+
+      if (!name || price <= 0) {
+        if (statusEl) {
+          statusEl.className = "text-xs font-semibold text-rose-600";
+          statusEl.textContent = "Please enter product name and price.";
+        }
+        return;
+      }
+
+      if (!Array.isArray(adminData.products)) adminData.products = [];
+      adminData.products.unshift({
+        id: "prod_" + Date.now(),
+        name,
+        category,
+        brand,
+        price,
+        mrp,
+        stock: 10,
+        images: selectedCompressedImages.slice(0, 2)
+      });
+
+      localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(adminData));
+      selectedCompressedImages = [];
+      document.getElementById("pName").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pMrp").value = "";
+      document.getElementById("pPhotos").value = "";
+      document.getElementById("pPhotoPreviews").innerHTML = "";
+
+      if (statusEl) {
+        statusEl.className = "text-xs font-semibold text-emerald-700";
+        statusEl.textContent = "Product saved! Customer storefront synced.";
+      }
+      renderAdminProducts();
+    }
+
+    function deleteProduct(id) {
+      adminData.products = (adminData.products || []).filter((p) => p.id !== id);
+      localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(adminData));
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductList");
+      const countEl = document.getElementById("adminProdCount");
+      const prods = adminData.products || [];
+      if (countEl) countEl.textContent = String(prods.length);
+
+      if (!prods.length) {
+        list.innerHTML = `<p class="text-xs text-stone-500">No products added yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = prods.map((p) => {
+        const thumb = (Array.isArray(p.images) && p.images[0]) || "";
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-[#EFE3D6] bg-[#FCF9F6]">
+            <div class="flex items-center gap-3">
+              ${thumb ? `<img src="${thumb}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover" />` : `<div class="w-12 h-12 rounded-xl bg-stone-200 flex items-center justify-center text-[10px]">No Img</div>`}
+              <div>
+                <p class="text-sm font-bold text-[#241016]">${p.name}</p>
+                <p class="text-xs text-stone-500">${p.category} • ${p.brand} • <strong class="text-[#5A0E24]">₹${p.price}</strong></p>
+              </div>
+            </div>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+              Delete
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
