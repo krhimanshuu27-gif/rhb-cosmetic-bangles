@@ -1101,18 +1101,7 @@
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
-    function applySessionVisibility() {
-      const unlocked = sessionStorage.getItem(SESSION_KEY) === "1";
-      const lockScreen = document.getElementById("adminLockScreen");
-      const dash = document.getElementById("adminDashboard");
-      const lockBtn = document.getElementById("lockAdminBtn");
-      if (lockScreen) lockScreen.classList.toggle("hidden", unlocked);
-      if (dash) dash.classList.toggle("hidden", !unlocked);
-      if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
-    }
 
-    function openDashboardAfterUnlock() {
-  
     window.saveDeliveryBoyCredentials = async function () {
       const riderId = (document.getElementById("delBoyIdInput").value || "").trim() || "RHB-DEL-01";
       const riderName = (document.getElementById("delBoyNameInput").value || "").trim();
@@ -1203,7 +1192,18 @@
       }
     };
 
-    applySessionVisibility();
+    function applySessionVisibility() {
+      const unlocked = sessionStorage.getItem(SESSION_KEY) === "1";
+      const lockScreen = document.getElementById("adminLockScreen");
+      const dash = document.getElementById("adminDashboard");
+      const lockBtn = document.getElementById("lockAdminBtn");
+      if (lockScreen) lockScreen.classList.toggle("hidden", unlocked);
+      if (dash) dash.classList.toggle("hidden", !unlocked);
+      if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
+    }
+
+    function openDashboardAfterUnlock() {
+      applySessionVisibility();
       populateAdminCategoryDropdowns();
       populateAdminBrandDropdown();
       renderAdminBrands();
@@ -2534,6 +2534,9 @@
 
     applySessionVisibility();
     applySettingsToInputs();
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      openDashboardAfterUnlock();
+    }
     populateAdminCategoryDropdowns();
 
     onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
