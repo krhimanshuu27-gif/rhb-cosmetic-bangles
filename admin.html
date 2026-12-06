@@ -816,6 +816,20 @@
     </div>
   </div>
 
+  <!-- Payment Screenshot Zoom / Verification Modal inside Admin -->
+  <div id="paymentScreenshotModal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#240710] text-[#F8EFE6] w-full max-w-lg rounded-3xl max-h-[92vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
+      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#F3E5AB]">Verify Payment Screenshot</h3>
+          <p id="paySsMetaText" class="text-[11px] text-rose-200/80">Check amount, UTR &amp; status against order total</p>
+        </div>
+        <button type="button" onclick="closePaymentScreenshotModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+      <div id="paySsBody" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -2029,9 +2043,18 @@
           </div>
 
           ${o.paymentScreenshot ? `
-            <div class="flex items-center gap-2 text-[11px] text-emerald-300">
-              <img src="${o.paymentScreenshot}" class="w-10 h-10 rounded object-cover border border-emerald-400/40" />
-              <span>Customer Payment Screenshot Attached</span>
+            <div class="flex items-center justify-between gap-2 bg-[#16050A] p-2.5 rounded-xl border border-emerald-400/30 text-[11px] text-emerald-300">
+              <div onclick="openPaymentScreenshotModal('${escAttr(o.id)}')" class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                <img src="${o.paymentScreenshot}" class="w-12 h-12 rounded-lg object-cover border border-emerald-400/40 shrink-0 bg-white" />
+                <div class="min-w-0">
+                  <p class="font-extrabold text-emerald-300 truncate">Customer Payment Screenshot Attached</p>
+                  <p class="text-[10px] text-emerald-100/75 truncate">Order Total: ₹${o.total || 0} • Tap to zoom &amp; verify amount</p>
+                </div>
+              </div>
+              <button type="button" onclick="openPaymentScreenshotModal('${escAttr(o.id)}')"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shrink-0 shadow">
+                🔍 Zoom / Verify
+              </button>
             </div>` : ""}
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -2053,6 +2076,49 @@
       `).join("");
     }
 
+
+
+    window.closePaymentScreenshotModal = function () {
+      const m = document.getElementById("paymentScreenshotModal");
+      if (m) {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+    };
+
+    window.openPaymentScreenshotModal = function (orderId) {
+      const ord = orders.find(o => o.id === orderId);
+      if (!ord || !ord.paymentScreenshot) return;
+      document.getElementById("paySsMetaText").textContent =
+        `${ord.orderCode || "Order"} • ${ord.customerName || ""} • Order Total: ₹${ord.total || 0}`;
+
+      document.getElementById("paySsBody").innerHTML = `
+        <div class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/30 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase text-rose-200/70">Expected Order Amount</p>
+            <p class="text-lg font-extrabold text-emerald-400">₹${ord.total || 0}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase text-rose-200/70">Payment Mode</p>
+            <p class="text-xs font-extrabold text-[#F3E5AB]">${ord.paymentMethod || "Online UPI"}</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-[#16050A] border border-[#D4AF37]/25 p-2 flex items-center justify-center">
+          <img src="${ord.paymentScreenshot}" alt="Customer Payment Screenshot" class="w-full max-h-[60vh] object-contain rounded-xl bg-white" />
+        </div>
+        <p class="text-[11px] text-rose-200/80 text-center">
+          Screenshot mein <b>amount (₹${ord.total || 0})</b> aur <b>payment status</b> check karein, aur apni UPI / bank app mein credit aaya hai ya nahi confirm karein.
+        </p>
+        <button type="button" onclick="closePaymentScreenshotModal()"
+          class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
+          Close Screenshot
+        </button>
+      `;
+
+      const modal = document.getElementById("paymentScreenshotModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
 
     window.closeOrderItemModal = function () {
       const m = document.getElementById("orderItemDetailModal");
@@ -2283,6 +2349,14 @@
               </div>
             </div>
           </div>
+
+          ${ord.paymentScreenshot ? `
+          <div style="padding:0 18px 16px;">
+            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:11px;color:#111827;">
+              <div style="font-weight:800;margin-bottom:6px;color:#1d4ed8;">Attached UPI Payment Screenshot:</div>
+              <img src="${ord.paymentScreenshot}" alt="Payment Screenshot" style="max-width:220px;max-height:220px;border-radius:10px;border:1px solid #d1d5db;object-fit:contain;background:#fff;" />
+            </div>
+          </div>` : ""}
 
           <div style="background:#f3f4f6;padding:10px 18px;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#4b5563;">
             <span>UPI: <b>${upiId}</b> • Computer-generated store invoice</span>
