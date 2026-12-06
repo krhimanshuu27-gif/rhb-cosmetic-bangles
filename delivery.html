@@ -211,7 +211,34 @@
     window.unlockDeliveryPanel = function () {
       const pin = (document.getElementById("deliveryPinInput").value || "").replace(/\s+/g, "");
       const riderInputVal = (document.getElementById("deliveryRiderNameInput").value || "").trim();
+      const partners = Array.isArray(settings.deliveryPartners) ? settings.deliveryPartners : [];
+      const activePartners = partners.filter(p => p && p.active !== false);
       const dbCfg = settings.deliveryBoy || {};
+
+      // If multi-partner list exists and has entries, check active partners; otherwise fall back to legacy deliveryBoy
+      if (partners.length > 0) {
+        const matchedPartner = activePartners.find(p => {
+          const pPin = String(p.pin || "").replace(/\s+/g, "");
+          const nameOrIdMatch = !riderInputVal ||
+            String(p.name || "").trim().toLowerCase() === riderInputVal.toLowerCase() ||
+            String(p.id || "").trim().toLowerCase() === riderInputVal.toLowerCase();
+          return pPin && pPin === pin && nameOrIdMatch;
+        }) || activePartners.find(p => String(p.pin || "").replace(/\s+/g, "") === pin);
+
+        const isOwnerPass = pin === OWNER_ADMIN_PASS;
+        if (!matchedPartner && !isOwnerPass) {
+          document.getElementById("deliveryLockErr").textContent = "Invalid Partner Name/ID or PIN. Check with store owner.";
+          document.getElementById("deliveryLockErr").classList.remove("hidden");
+          return;
+        }
+        const effectiveRider = riderInputVal || matchedPartner?.name || matchedPartner?.id || "Delivery Partner";
+        document.getElementById("deliveryLockErr").classList.add("hidden");
+        if (effectiveRider) localStorage.setItem(RIDER_NAME_KEY, effectiveRider);
+        sessionStorage.setItem(DEL_SESSION_KEY, "1");
+        applyDelSessionUI();
+        return;
+      }
+
       const activeFlag = dbCfg.active === undefined ? true : Boolean(dbCfg.active);
       if (!activeFlag) {
         document.getElementById("deliveryLockErr").textContent = "Delivery Boy access is currently paused by store owner.";
@@ -248,9 +275,13 @@
       renderDeliveryOrders();
     };
 
-    function isActiveDeliveryOrder(o) {
+    function isReadyForDeliveryBoy(o) {
       const st = (o.status || "Order Placed").trim();
-      return st !== "Delivered" && st !== "Cancelled";
+      return st === "Shipped" || st === "Out for Delivery";
+    }
+
+    function isActiveDeliveryOrder(o) {
+      return isReadyForDeliveryBoy(o);
     }
 
     function renderDeliveryStats() {
@@ -287,10 +318,10 @@
 
       let filtered = orders.filter(o => {
         const st = (o.status || "Order Placed").trim();
-        if (activeFilter === "Active") return isActiveDeliveryOrder(o);
+        if (activeFilter === "Active") return isReadyForDeliveryBoy(o);
         if (activeFilter === "Out for Delivery") return st === "Out for Delivery";
         if (activeFilter === "Delivered") return st === "Delivered";
-        return true;
+        return st === "Shipped" || st === "Out for Delivery" || st === "Delivered";
       });
 
       if (q) {
@@ -301,7 +332,7 @@
       }
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">No delivery orders in this view.</div>`;
+        listEl.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">No shipped / out-for-delivery orders yet. Mark order as <b>Shipped</b> in Admin Panel after packing.</div>`;
         return;
       }
 
@@ -361,11 +392,7 @@
               </button>
             </div>
 
-            ${cleanPhone ? `
-              <button type="button" onclick="notifyCustomerOnDelivery('${escAttr(o.id)}', '${escAttr(rider)}')"
-                class="w-full py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-300 border border-[#25D366]/30 font-bold text-[11px]">
-                💬 Send WhatsApp Delivery Message to Customer
-              </button>` : ""}
+
           </div>
         `;
       }).join("");
@@ -378,17 +405,6 @@
         status: newStatus,
         ...(rider ? { deliveredBy: rider } : {})
       });
-    };
-
-    window.notifyCustomerOnDelivery = function (orderId, riderName) {
-      const o = orders.find(x => x.id === orderId);
-      if (!o) return;
-      const ph = "91" + (o.customerPhone || "").replace(/\D/g, "").slice(-10);
-      const st = o.status || "Out for Delivery";
-      const txt = st === "Delivered"
-        ? `Hello ${o.customerName}! Your order *${o.orderCode || ""}* from *${settings.shopName}* has been *Delivered*${riderName ? " by " + riderName : ""}. Thank you!`
-        : `Hello ${o.customerName}! Your order *${o.orderCode || ""}* from *${settings.shopName}* is *Out for Delivery* in Bhagalpur${riderName ? " (" + riderName + ")" : ""}. Please keep your phone reachable.`;
-      window.open(`https://wa.me/${ph}?text=${encodeURIComponent(txt)}`, "_blank");
     };
 
     window.shareMyLiveRiderLocation = function () {
