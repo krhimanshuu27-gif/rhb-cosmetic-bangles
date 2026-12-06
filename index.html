@@ -2042,7 +2042,8 @@
           price: Number(p.price),
           qty: 1,
           variant: variantLabel,
-          image: p.image || ""
+          image: p.image || "",
+          codAllowed: p.codAllowed !== false
         });
       }
       saveCartState();
@@ -2053,7 +2054,35 @@
       updateCartUI();
     }
 
-    function updateCartUI() {
+    
+    function doesCartAllowCod() {
+      if (!Array.isArray(cart) || cart.length === 0) return true;
+      return cart.every(item => {
+        if (item.codAllowed === false) return false;
+        const liveP = products.find(p => p.id === item.id);
+        if (liveP && liveP.codAllowed === false) return false;
+        return true;
+      });
+    }
+
+    function enforceProductCodRulesInCheckout() {
+      const codAllowed = doesCartAllowCod();
+      const codBtn = document.getElementById("payBtnCod");
+      if (codBtn) {
+        codBtn.disabled = !codAllowed;
+        codBtn.classList.toggle("opacity-45", !codAllowed);
+        codBtn.classList.toggle("cursor-not-allowed", !codAllowed);
+        const subEl = codBtn.querySelector("p:last-child");
+        if (subEl) {
+          subEl.textContent = codAllowed ? "COD or Pay on Chat" : "Not available on selected item";
+        }
+      }
+      if (!codAllowed && selectedPaymentMethod !== "Online UPI") {
+        setPaymentMethod("Online UPI");
+      }
+    }
+
+function updateCartUI() {
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const { subtotal, minFree, deliveryFee, grandTotal } = getCartTotals();
 
@@ -2122,6 +2151,7 @@
           </div>
         </div>
       `).join("");
+      enforceProductCodRulesInCheckout();
     }
 
     window.changeQty = function (idx, delta) {
@@ -2159,6 +2189,7 @@
 
     window.openCart = function () {
       updateCartUI();
+      enforceProductCodRulesInCheckout();
       renderCheckoutSavedAddressesStrip();
       if (customerAccount && customerAccount.loggedIn) {
         const nEl = document.getElementById("custName");
@@ -2271,6 +2302,11 @@
       const mapLink = (document.getElementById("custMapLink")?.value || "").trim();
       const address = mapLink && !rawAddr.includes(mapLink) ? `${rawAddr} (Map: ${mapLink})` : rawAddr;
       if (!name || phone.length < 10) return alert("Please enter your Full Name and 10-digit Mobile Number.");
+
+      if (selectedPaymentMethod !== "Online UPI" && !doesCartAllowCod()) {
+        setPaymentMethod("Online UPI");
+        return alert("Bag ke kisi product par Cash on Delivery (COD) band hai. Kripya Pay Online (UPI) chunein aur payment screenshot attach karein.");
+      }
 
       if (selectedPaymentMethod === "Online UPI" && !uploadedPaymentScreenshot) {
         syncScreenshotRequirementUI();
@@ -3128,6 +3164,14 @@
               </div>
             </div>
           </div>
+
+          ${ord.paymentScreenshot ? `
+          <div style="padding:0 18px 16px;">
+            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:11px;color:#111827;">
+              <div style="font-weight:800;margin-bottom:6px;color:#1d4ed8;">Attached UPI Payment Screenshot:</div>
+              <img src="${ord.paymentScreenshot}" alt="Payment Screenshot" style="max-width:220px;max-height:220px;border-radius:10px;border:1px solid #d1d5db;object-fit:contain;background:#fff;" />
+            </div>
+          </div>` : ""}
 
           <div style="background:#f3f4f6;padding:10px 18px;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#4b5563;">
             <span>UPI: <b>${upiId}</b> • Computer-generated store invoice</span>
