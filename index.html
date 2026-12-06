@@ -98,8 +98,6 @@
     }
     .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
   </style>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body class="pb-24 min-h-screen flex flex-col">
 
@@ -428,9 +426,10 @@
             </div>
             <a id="directUpiAppLink" href="#" class="block w-full gold-gradient text-[#2A0711] font-extrabold text-xs py-2.5 rounded-xl shadow-xs">Open GPay / PhonePe / Paytm App →</a>
             <div class="text-left pt-1">
-              <label class="text-[11px] font-semibold text-stone-600 block mb-1">Optional: Attach Payment Screenshot</label>
+              <label id="paymentScreenshotLabel" class="text-[11px] font-semibold text-stone-600 block mb-1">Optional: Attach Payment Screenshot</label>
               <input id="paymentScreenshotInput" type="file" accept="image/*" onchange="handlePaymentScreenshot(event)" class="w-full text-[11px] text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-50 file:text-[#6B142F]" />
               <p id="screenshotStatus" class="text-[10px] text-emerald-700 font-semibold mt-1 hidden">Screenshot attached ✓</p>
+              <p id="screenshotRequiredHint" class="text-[10px] text-rose-600 font-bold mt-1 hidden">⚠️ Pay Online ke liye payment screenshot attach karna zaroori hai.</p>
             </div>
           </div>
         </div>
@@ -441,7 +440,7 @@
           <div class="flex justify-between text-stone-500"><span>Delivery Charge</span><span id="cartDeliveryFee" class="font-bold text-stone-700">₹30</span></div>
           <div class="flex justify-between items-center pt-1 border-t border-stone-100"><span class="text-xs font-bold text-stone-700">Grand Total</span><span id="cartTotal" class="text-xl font-extrabold text-[#5A0E24]">₹0</span></div>
         </div>
-        <button onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">Place Order on WhatsApp →</button>
+        <button id="placeOrderBtn" onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">Place Order on WhatsApp →</button>
       </div>
     </div>
   </div>
@@ -542,52 +541,23 @@
         <div id="accPanelAddress" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <p class="font-extrabold text-sm text-[#3B0918]">📍 Delivery Location &amp; Saved Addresses</p>
-              <p class="text-[10px] text-stone-500">Blinkit / Flipkart Minutes style live GPS pin + full address details</p>
+              <p class="font-extrabold text-sm text-[#3B0918]">📍 My Saved Addresses</p>
+              <p class="text-[10px] text-stone-500">Flipkart-style full address, GPS location &amp; Google Maps link</p>
             </div>
             <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
           </div>
 
           <div id="accSavedAddressesList" class="space-y-2"></div>
 
-          <!-- Blinkit / Flipkart Minutes Style Live GPS Location Card -->
-          <div class="bg-[#F4F8FF] border border-[#2874f0]/30 rounded-2xl p-3 space-y-2.5">
+          <div class="pt-2.5 border-t border-stone-200 space-y-2.5 bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-8 h-8 rounded-full bg-[#2874f0] text-white flex items-center justify-center text-sm shrink-0 shadow-2xs">📍</span>
-                <div class="min-w-0">
-                  <p id="blinkitDetectedTitle" class="text-xs font-extrabold text-[#111827] truncate">Detecting your delivery location...</p>
-                  <p id="blinkitDetectedSub" class="text-[10px] text-stone-600 truncate">Tap "Use Current Location" for exact pin &amp; map link</p>
-                </div>
-              </div>
+              <p id="addrFormHeading" class="text-xs font-extrabold text-[#5A0E24]">+ Add a New Address</p>
               <button type="button" onclick="useMyCurrentLocationForAddress()" id="gpsLocationBtn"
-                class="px-3 py-1.5 rounded-xl bg-[#2874f0] hover:bg-blue-700 text-white text-[10px] font-extrabold shadow-2xs shrink-0 transition">
-                🎯 Use Current GPS
+                class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2874f0] hover:bg-blue-700 text-white text-[10px] font-extrabold shadow-2xs transition">
+                <span>🎯 Use My Current Location</span>
               </button>
             </div>
-
-            <!-- Interactive Map Box (Leaflet with graceful fallback) -->
-            <div class="relative rounded-xl overflow-hidden border border-[#2874f0]/25 bg-slate-100 h-44">
-              <div id="blinkitLiveMapCanvas" class="w-full h-full z-0"></div>
-              <div id="blinkitMapFallbackBox" class="w-full h-full flex flex-col items-center justify-center text-center p-3 bg-gradient-to-br from-blue-50 via-white to-amber-50">
-                <span class="text-2xl mb-1">🗺️</span>
-                <p id="blinkitFallbackCoords" class="text-[11px] font-extrabold text-[#1e3a8a]">Bhagalpur, Bihar • Pin Ready</p>
-                <p class="text-[10px] text-stone-500 mt-0.5">Click "Use Current GPS" or paste Google Maps link below</p>
-              </div>
-              <button type="button" onclick="useMyCurrentLocationForAddress()" title="Re-center on Current Location"
-                class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1.5 rounded-full bg-white hover:bg-blue-50 text-[#2874f0] border border-[#2874f0]/30 text-[10px] font-extrabold shadow">
-                ⌖ Locate Me
-              </button>
-            </div>
-
-            <p id="gpsStatusMsg" class="hidden text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-200"></p>
-          </div>
-
-          <div class="pt-2 border-t border-stone-200 space-y-2.5 bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
-            <div class="flex items-center justify-between gap-2">
-              <p id="addrFormHeading" class="text-xs font-extrabold text-[#5A0E24]">+ Complete Delivery Address</p>
-              <span class="text-[10px] font-bold text-[#8E6518]">Save for 1-Tap Checkout</span>
-            </div>
+            <p id="gpsStatusMsg" class="hidden text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200"></p>
 
             <input type="hidden" id="editAddrIndex" value="-1" />
 
@@ -600,14 +570,6 @@
                 <label class="text-[10px] font-bold text-stone-600">10-Digit Mobile Number *</label>
                 <input id="addrPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
-              <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">House / Flat / Floor / Shop No. *</label>
-                <input id="addrHouse" type="text" placeholder="e.g. Flat 2B, Shanti Niketan" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">Apartment / Road / Area / Mohalla *</label>
-                <input id="addrArea" type="text" placeholder="e.g. Adampur, Khalifabagh, Tilkamanjhi" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
-              </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">Pincode *</label>
                 <input id="addrPincode" type="tel" maxlength="6" oninput="handlePincodeAutoFill(this.value)" placeholder="e.g. 812001" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
@@ -615,6 +577,14 @@
               <div>
                 <label class="text-[10px] font-bold text-stone-600">Alternate Phone (Optional)</label>
                 <input id="addrAltPhone" type="tel" maxlength="10" placeholder="Optional backup number" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[10px] font-bold text-stone-600">House No., Building Name, Flat / Shop *</label>
+                <input id="addrHouse" type="text" placeholder="e.g. House No. 12, Shanti Niketan" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[10px] font-bold text-stone-600">Road Name, Area, Colony / Mohalla *</label>
+                <input id="addrArea" type="text" placeholder="e.g. Adampur, Khalifabagh, Tilkamanjhi" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">City / District *</label>
@@ -625,17 +595,17 @@
                 <input id="addrState" type="text" value="Bihar" placeholder="State" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">Nearby Landmark (Optional)</label>
+                <label class="text-[10px] font-bold text-stone-600">Landmark (Optional)</label>
                 <input id="addrLandmark" type="text" placeholder="e.g. Near Kali Mandir / Station Chowk" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">Google Maps Link (Auto-captured by GPS or Paste Link)</label>
-                <input id="addrMapLink" type="url" placeholder="https://www.google.com/maps?q=..." class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+                <label class="text-[10px] font-bold text-stone-600">Google Maps Location Link (Optional / Auto-filled by GPS)</label>
+                <input id="addrMapLink" type="url" placeholder="https://maps.google.com/?q=..." class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
             </div>
 
             <div class="space-y-1">
-              <label class="text-[10px] font-bold text-stone-600 block">Save Address As</label>
+              <label class="text-[10px] font-bold text-stone-600 block">Type of Address</label>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" onclick="selectAddressTypeChip('Home')" id="addrTypeBtnHome"
                   class="py-2 rounded-xl border-2 border-[#6B142F] bg-rose-50/70 text-[#5A0E24] font-extrabold text-xs">🏠 Home</button>
@@ -651,9 +621,7 @@
               <button type="button" id="cancelEditAddrBtn" onclick="resetAddressForm()"
                 class="hidden px-4 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs">Cancel</button>
               <button type="button" onclick="addCustomerAddress()" id="saveAddrSubmitBtn"
-                class="flex-1 py-3 rounded-xl bg-[#2874f0] hover:bg-blue-700 text-white font-extrabold text-xs shadow">
-                ✓ Save &amp; Confirm Address
-              </button>
+                class="flex-1 py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">Save Address</button>
             </div>
           </div>
         </div>
@@ -2207,6 +2175,7 @@
           if (mEl && defAddr.mapLink) mEl.value = defAddr.mapLink;
         }
       }
+      syncScreenshotRequirementUI();
       document.getElementById("cartModal").classList.remove("hidden");
       document.getElementById("cartModal").classList.add("flex");
     };
@@ -2215,6 +2184,29 @@
       document.getElementById("cartModal").classList.add("hidden");
       document.getElementById("cartModal").classList.remove("flex");
     };
+
+    function syncScreenshotRequirementUI() {
+      const isOnlineUpi = selectedPaymentMethod === "Online UPI";
+      const lbl = document.getElementById("paymentScreenshotLabel");
+      const reqHint = document.getElementById("screenshotRequiredHint");
+      const btn = document.getElementById("placeOrderBtn");
+
+      if (lbl) {
+        lbl.innerHTML = isOnlineUpi
+          ? 'Required: Attach Payment Screenshot <span class="text-rose-600">*</span>'
+          : 'Optional: Attach Payment Screenshot';
+      }
+      if (reqHint) {
+        reqHint.classList.toggle("hidden", !isOnlineUpi || Boolean(uploadedPaymentScreenshot));
+      }
+      if (btn) {
+        if (isOnlineUpi && !uploadedPaymentScreenshot) {
+          btn.classList.add("opacity-60");
+        } else {
+          btn.classList.remove("opacity-60");
+        }
+      }
+    }
 
     window.setPaymentMethod = function (method) {
       selectedPaymentMethod = method;
@@ -2230,6 +2222,7 @@
         upiBtn.className = "p-2.5 rounded-xl border border-[#DFCBB7] bg-white/70 text-left transition";
         upiBox.classList.add("hidden");
       }
+      syncScreenshotRequirementUI();
     };
 
     window.copyUpiId = function () {
@@ -2258,10 +2251,16 @@
     }
 
     window.handlePaymentScreenshot = async function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        uploadedPaymentScreenshot = "";
+        document.getElementById("screenshotStatus").classList.add("hidden");
+        syncScreenshotRequirementUI();
+        return;
+      }
       uploadedPaymentScreenshot = await compressImage(file, 450, 0.65);
       document.getElementById("screenshotStatus").classList.remove("hidden");
+      syncScreenshotRequirementUI();
     };
 
     window.placeOrder = async function () {
@@ -2272,6 +2271,12 @@
       const mapLink = (document.getElementById("custMapLink")?.value || "").trim();
       const address = mapLink && !rawAddr.includes(mapLink) ? `${rawAddr} (Map: ${mapLink})` : rawAddr;
       if (!name || phone.length < 10) return alert("Please enter your Full Name and 10-digit Mobile Number.");
+
+      if (selectedPaymentMethod === "Online UPI" && !uploadedPaymentScreenshot) {
+        syncScreenshotRequirementUI();
+        document.getElementById("paymentScreenshotInput")?.focus();
+        return alert("Pay Online (UPI) select karne par payment screenshot attach karna zaroori hai. Pehle screenshot attach karein, uske baad hi order place hoga.");
+      }
 
       const { subtotal, deliveryFee, grandTotal } = getCartTotals();
       const orderCode = "RHB-" + Math.floor(1000 + Math.random() * 9000);
@@ -2327,7 +2332,11 @@
 
       cart = [];
       uploadedPaymentScreenshot = "";
+      const fileInp = document.getElementById("paymentScreenshotInput");
+      if (fileInp) fileInp.value = "";
+      document.getElementById("screenshotStatus").classList.add("hidden");
       saveCartState();
+      syncScreenshotRequirementUI();
       closeCart();
       window.open(waUrl, "_blank");
     };
@@ -2660,7 +2669,6 @@
         resetAddressForm();
         renderCustomerSavedAddresses();
         document.getElementById("accPanelAddress").classList.remove("hidden");
-        renderBlinkitLiveMapPin(25.2425, 86.9842, "Bhagalpur");
       } else if (sec === "language") {
         document.getElementById("accPanelLanguage").classList.remove("hidden");
       }
@@ -2742,94 +2750,40 @@
       } catch (_) {}
     };
 
-    let blinkitMapInstance = null;
-    let blinkitMapMarker = null;
-
-    function renderBlinkitLiveMapPin(latNum, lonNum, labelText = "") {
-      const lat = Number(latNum) || 25.2425;
-      const lon = Number(lonNum) || 86.9842;
-      const fbCoords = document.getElementById("blinkitFallbackCoords");
-      if (fbCoords) {
-        fbCoords.textContent = `${labelText ? labelText + " • " : ""}${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-      }
-      const mapEl = document.getElementById("blinkitLiveMapCanvas");
-      const fbEl = document.getElementById("blinkitMapFallbackBox");
-      if (!mapEl || typeof L === "undefined") return;
-      try {
-        if (fbEl) fbEl.classList.add("hidden");
-        if (!blinkitMapInstance) {
-          blinkitMapInstance = L.map("blinkitLiveMapCanvas", { zoomControl: false, attributionControl: false }).setView([lat, lon], 16);
-          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(blinkitMapInstance);
-          blinkitMapMarker = L.marker([lat, lon], { draggable: true }).addTo(blinkitMapInstance);
-          blinkitMapMarker.on("dragend", () => {
-            const pt = blinkitMapMarker.getLatLng();
-            const newUrl = `https://www.google.com/maps?q=${pt.lat.toFixed(6)},${pt.lng.toFixed(6)}`;
-            document.getElementById("addrMapLink").value = newUrl;
-            const st = document.getElementById("gpsStatusMsg");
-            if (st) {
-              st.textContent = `📌 Pin moved to ${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)} • Map link updated!`;
-              st.classList.remove("hidden");
-            }
-          });
-        } else {
-          blinkitMapInstance.setView([lat, lon], 16);
-          if (blinkitMapMarker) blinkitMapMarker.setLatLng([lat, lon]);
-        }
-        setTimeout(() => {
-          try { blinkitMapInstance.invalidateSize(); } catch (_) {}
-        }, 150);
-      } catch (_) {
-        if (fbEl) fbEl.classList.remove("hidden");
-      }
-    }
-
     window.useMyCurrentLocationForAddress = function () {
       const btn = document.getElementById("gpsLocationBtn");
       const statusEl = document.getElementById("gpsStatusMsg");
-      const detTitle = document.getElementById("blinkitDetectedTitle");
-      const detSub = document.getElementById("blinkitDetectedSub");
       if (!navigator.geolocation) {
         return alert("Location access is not supported on this browser.");
       }
-      if (btn) btn.textContent = "⏳ Locating...";
-      if (detTitle) detTitle.textContent = "Fetching your exact GPS location...";
+      if (btn) btn.textContent = "⏳ Fetching GPS...";
       navigator.geolocation.getCurrentPosition(async (pos) => {
-        const lat = Number(pos.coords.latitude.toFixed(6));
-        const lon = Number(pos.coords.longitude.toFixed(6));
+        const lat = pos.coords.latitude.toFixed(6);
+        const lon = pos.coords.longitude.toFixed(6);
         const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
         document.getElementById("addrMapLink").value = mapsUrl;
-        renderBlinkitLiveMapPin(lat, lon, "Current GPS");
-
-        let resolvedArea = "";
-        let resolvedCity = "";
+        if (statusEl) {
+          statusEl.textContent = `📍 GPS Location Captured (${lat}, ${lon}) & Google Maps link attached!`;
+          statusEl.classList.remove("hidden");
+        }
         try {
           const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
           const data = await resp.json();
           const addr = data && data.address ? data.address : {};
           const areaParts = [addr.road, addr.suburb, addr.neighbourhood, addr.village].filter(Boolean);
-          resolvedArea = areaParts.join(", ");
-          resolvedCity = addr.city || addr.town || addr.county || "";
-          if (resolvedArea && !document.getElementById("addrArea").value.trim()) {
-            document.getElementById("addrArea").value = resolvedArea;
+          if (areaParts.length > 0 && !document.getElementById("addrArea").value.trim()) {
+            document.getElementById("addrArea").value = areaParts.join(", ");
           }
-          if (resolvedCity) {
-            document.getElementById("addrCity").value = resolvedCity;
+          if (addr.city || addr.town || addr.county) {
+            document.getElementById("addrCity").value = addr.city || addr.town || addr.county;
           }
           if (addr.state) document.getElementById("addrState").value = addr.state;
           if (addr.postcode) document.getElementById("addrPincode").value = addr.postcode.replace(/\D/g, "").slice(0, 6);
         } catch (_) {}
-
-        if (detTitle) detTitle.textContent = resolvedArea || resolvedCity || "Current GPS Pin Selected";
-        if (detSub) detSub.textContent = `${resolvedCity ? resolvedCity + " • " : ""}Lat ${lat}, Lon ${lon}`;
-        if (statusEl) {
-          statusEl.textContent = `📍 Exact GPS Location Locked (${lat}, ${lon}) & Google Maps link attached!`;
-          statusEl.classList.remove("hidden");
-        }
-        if (btn) btn.textContent = "🎯 Use Current GPS";
+        if (btn) btn.textContent = "🎯 Use My Current Location";
       }, () => {
-        if (btn) btn.textContent = "🎯 Use Current GPS";
-        if (detTitle) detTitle.textContent = "GPS permission needed or enter manually";
-        alert("Please allow Location permission in browser settings, or enter your address / Google Maps link below.");
+        if (btn) btn.textContent = "🎯 Use My Current Location";
+        alert("Please allow Location permission in browser settings, or paste your Google Maps link below.");
       }, { enableHighAccuracy: true, timeout: 10000 });
     };
 
@@ -3262,6 +3216,7 @@
     renderCategoryPills();
     renderProducts();
     updateCartUI();
+    syncScreenshotRequirementUI();
     restartHeroAutoTimer();
 
     // Real-time Firestore Listeners
