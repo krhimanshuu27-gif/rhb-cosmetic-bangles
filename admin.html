@@ -1654,6 +1654,13 @@
             <div>
               <span class="text-xs font-extrabold text-[#F3E5AB]">${o.orderCode || "Order"} — ${o.customerName}</span>
               <p class="text-[11px] text-rose-200/80">📞 ${o.customerPhone} • 📍 ${o.address || ""}</p>
+              ${(() => {
+                const rawAddr = String(o.address || "");
+                const m = rawAddr.match(/(https?:\/\/(?:www\.)?(?:google\.[a-z.]+\/maps|maps\.google\.com|goo\.gl\/maps|maps\.app\.goo\.gl)[^\s)]*)/i) || rawAddr.match(/(https?:\/\/[^\s)]+)/i);
+                if (!m) return "";
+                const cleanUrl = m[1].replace(/[,)]+$/, "");
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-[10px] font-extrabold">🗺️ Open Google Maps Location ↗</a>`;
+              })()}
               <p class="text-[10px] text-amber-200/80 mt-0.5">🕒 ${formatOrderDateTime(o)}</p>
             </div>
             <div class="text-right space-y-1">
