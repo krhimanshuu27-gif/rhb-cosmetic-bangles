@@ -626,6 +626,31 @@
           </button>
         </div>
 
+        <!-- Storefront Top Festive Theme Control (Normal Days + 12 Festivals • ON / OFF) -->
+        <div id="rhbAdminTopFestiveSection" class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/40 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">✨ Storefront Top Festive Theme (Blinkit-Style • ON / OFF)</h4>
+              <p class="text-[11px] text-rose-200/75">Normal Days + 12 Festivals — Live top backdrop, motifs &amp; particles without touching banners</p>
+            </div>
+            <button type="button" id="rhbTopThemeMasterToggleBtn" onclick="toggleRhbTopFestiveMaster()"
+              class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 text-rose-200 border border-rose-400/40 shadow">
+              ○ OFF (Normal Days)
+            </button>
+          </div>
+          <div id="rhbTopThemeChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          <div id="rhbTopThemeStatusBanner" class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="text-rose-200/70">Active Top Theme:</span>
+              <b id="rhbTopThemeActiveLabel" class="text-[#F3E5AB] ml-1">Normal Days (Default Ivory)</b>
+            </div>
+            <button type="button" onclick="saveRhbTopFestiveTheme()"
+              class="px-4 py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow shrink-0">
+              💾 Apply Live
+            </button>
+          </div>
+        </div>
+
       </div>
 
 
@@ -1345,7 +1370,9 @@
       facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
       banners: structuredClone(DEFAULT_BANNERS),
-      brands: structuredClone(DEFAULT_BRANDS)
+      brands: structuredClone(DEFAULT_BRANDS),
+      topFestiveEnabled: false,
+      topFestiveTheme: "normal_days"
     };
 
     function escAttr(str) {
@@ -2518,6 +2545,7 @@
       document.getElementById("editSlideAction").value = cur.action || "catalog";
       updateAdminSlidePreview();
       renderFestivalSlotEditor();
+      if (typeof window.renderAdminTopThemeSectionUI === "function") window.renderAdminTopThemeSectionUI();
     };
 
     window.selectAdminSlideToEdit = function (idx) {
@@ -2699,6 +2727,105 @@
       await setDoc(doc(db, "config", "storeSettings"), settings);
       renderFestivalSlotEditor();
       alert("2 Festival Offer Banners saved!");
+    };
+
+    /* Storefront Top Festive Theme Control (Normal Days + 12 Festivals • ON / OFF • Firestore + LocalStorage Live Sync) */
+    const ADMIN_SEASONAL_THEMES = [
+      { id: "normal_days", label: "Normal Days (Default Ivory)", icon: "🤍" },
+      { id: "durga_puja", label: "Durga Puja & Navratri", icon: "🔱" },
+      { id: "diwali", label: "Diwali & Dhanteras", icon: "🪔" },
+      { id: "teej_karwa", label: "Teej & Karwa Chauth", icon: "🌙" },
+      { id: "holi", label: "Holi Rang Utsav", icon: "🎨" },
+      { id: "feb_valentine", label: "Valentine's Week & Rose Special", icon: "💕" },
+      { id: "shaadi_bridal", label: "Shaadi / Bridal Lagan Season", icon: "💍" },
+      { id: "christmas", label: "Christmas & Winter Fest", icon: "🎄" },
+      { id: "new_year", label: "New Year & Party Glow", icon: "🥂" },
+      { id: "sawan", label: "Sawan / Hariyali Special", icon: "🌿" },
+      { id: "rakhi", label: "Raksha Bandhan & Bhai Dooj", icon: "🧵" },
+      { id: "chhath_puja", label: "Chhath Puja Special", icon: "☀️" },
+      { id: "maha_sale", label: "Maha Sale / ₹99 Dhamaka", icon: "🛍️" }
+    ];
+
+    window.renderAdminTopThemeSectionUI = function () {
+      const toggleBtn = document.getElementById("rhbTopThemeMasterToggleBtn");
+      const grid = document.getElementById("rhbTopThemeChipsGrid");
+      const activeLbl = document.getElementById("rhbTopThemeActiveLabel");
+      if (!grid && !toggleBtn) return;
+
+      const curTheme = settings.topFestiveTheme || "normal_days";
+      const isOn = Boolean(settings.topFestiveEnabled) && curTheme !== "normal_days";
+
+      if (toggleBtn) {
+        if (isOn) {
+          toggleBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow";
+          toggleBtn.textContent = "● ON (Festival Live)";
+        } else {
+          toggleBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-400/40";
+          toggleBtn.textContent = "○ OFF (Normal Days)";
+        }
+      }
+
+      const currentObj = ADMIN_SEASONAL_THEMES.find(t => t.id === curTheme) || ADMIN_SEASONAL_THEMES[0];
+      if (activeLbl) {
+        activeLbl.textContent = isOn ? `${currentObj.icon} ${currentObj.label}` : "🤍 Normal Days (OFF)";
+      }
+
+      if (grid) {
+        grid.innerHTML = ADMIN_SEASONAL_THEMES.map(item => {
+          const selected = (isOn && curTheme === item.id) || (!isOn && item.id === "normal_days");
+          return `
+            <button type="button" onclick="selectRhbTopFestiveTheme('${item.id}')"
+              class="p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${selected ? "border-[#D4AF37] bg-[#3A0B1A] text-white shadow-sm ring-1 ring-[#D4AF37]" : "border-[#D4AF37]/20 bg-[#16050A] text-rose-100/85 hover:border-[#D4AF37]/50"}">
+              <span class="text-base shrink-0">${item.icon}</span>
+              <span class="text-[11px] font-bold leading-tight truncate">${item.label}</span>
+            </button>
+          `;
+        }).join("");
+      }
+    };
+
+    window.selectRhbTopFestiveTheme = function (themeId) {
+      if (themeId === "normal_days") {
+        settings.topFestiveTheme = "normal_days";
+        settings.topFestiveEnabled = false;
+      } else {
+        settings.topFestiveTheme = themeId;
+        settings.topFestiveEnabled = true;
+      }
+      window.renderAdminTopThemeSectionUI();
+    };
+
+    window.toggleRhbTopFestiveMaster = function () {
+      if (settings.topFestiveEnabled && settings.topFestiveTheme !== "normal_days") {
+        settings.topFestiveEnabled = false;
+      } else {
+        if (!settings.topFestiveTheme || settings.topFestiveTheme === "normal_days") {
+          settings.topFestiveTheme = "durga_puja";
+        }
+        settings.topFestiveEnabled = true;
+      }
+      window.renderAdminTopThemeSectionUI();
+    };
+
+    window.saveRhbTopFestiveTheme = async function () {
+      const enabled = Boolean(settings.topFestiveEnabled) && settings.topFestiveTheme !== "normal_days";
+      const activeTheme = enabled ? settings.topFestiveTheme : "normal_days";
+      settings.topFestiveEnabled = enabled;
+      settings.topFestiveTheme = activeTheme;
+
+      try {
+        localStorage.setItem("rhb_seasonal_theme_config", JSON.stringify({
+          enabled,
+          activeTheme,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      window.renderAdminTopThemeSectionUI();
+      alert(enabled
+        ? `Top Festive Theme "${activeTheme}" is now LIVE!`
+        : "Storefront Top Theme switched to Normal Days (OFF)!");
     };
 
     window.openOrdersWithFilter = function (statusKey) {
@@ -3480,6 +3607,7 @@
       renderAdminBrands();
       populateAdminBrandDropdown();
       renderAdminBannerEditor();
+      renderDeliveryPartnersList();
     }
 
     window.saveSettings = async function () {
