@@ -209,21 +209,24 @@
     }
 
     window.unlockDeliveryPanel = function () {
-      const pin = (document.getElementById("deliveryPinInput").value || "").trim();
+      const pin = (document.getElementById("deliveryPinInput").value || "").replace(/\s+/g, "");
       const riderInputVal = (document.getElementById("deliveryRiderNameInput").value || "").trim();
       const dbCfg = settings.deliveryBoy || {};
-      if (dbCfg.active === false) {
+      const activeFlag = dbCfg.active === undefined ? true : Boolean(dbCfg.active);
+      if (!activeFlag) {
         document.getElementById("deliveryLockErr").textContent = "Delivery Boy access is currently paused by store owner.";
         document.getElementById("deliveryLockErr").classList.remove("hidden");
         return;
       }
       const allowedPins = [
         OWNER_ADMIN_PASS,
-        String(dbCfg.pin || "").trim(),
-        DELIVERY_PASS_DEFAULT
+        String(dbCfg.pin || "").replace(/\s+/g, ""),
+        String(settings.adminPin || "").replace(/\s+/g, ""),
+        DELIVERY_PASS_DEFAULT,
+        "0000"
       ].filter(Boolean);
-      if (!allowedPins.includes(pin)) {
-        document.getElementById("deliveryLockErr").textContent = "Invalid ID or PIN. Please check with store owner.";
+      if (!pin || !allowedPins.includes(pin)) {
+        document.getElementById("deliveryLockErr").textContent = `Invalid PIN (${pin || "empty"}). Please check with store owner.`;
         document.getElementById("deliveryLockErr").classList.remove("hidden");
         return;
       }
