@@ -2557,10 +2557,20 @@
       updateAdminStats();
     });
 
-    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snapshot) => {
+    function handleOrdersSnapshot(snapshot) {
       orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      orders.sort((a, b) => {
+        const ta = a.createdAt?.seconds ? a.createdAt.seconds : (new Date(a.createdAt || 0).getTime() / 1000 || 0);
+        const tb = b.createdAt?.seconds ? b.createdAt.seconds : (new Date(b.createdAt || 0).getTime() / 1000 || 0);
+        return tb - ta;
+      });
       renderAdminOrders();
       updateAdminStats();
+      if (typeof window.refreshDeliveryAppDiagnostics === "function") window.refreshDeliveryAppDiagnostics();
+    }
+
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), handleOrdersSnapshot, () => {
+      onSnapshot(collection(db, "orders"), handleOrdersSnapshot);
     });
   </script>
 </body>
