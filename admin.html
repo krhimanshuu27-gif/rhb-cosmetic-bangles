@@ -558,10 +558,23 @@
                 </select>
               </div>
             </div>
-            <button type="button" onclick="saveDeliveryBoyCredentials()"
-              class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
-              💾 Save Delivery Boy ID &amp; PIN to Cloud
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="saveDeliveryBoyCredentials()"
+                class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+                💾 Save Primary Rider ID &amp; PIN
+              </button>
+              <button type="button" onclick="addDeliveryPartnerToList()"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-xs shadow">
+                ➕ Add Delivery Partner (Future List)
+              </button>
+            </div>
+            <div id="deliveryPartnersListWrap" class="space-y-2 pt-2 border-t border-[#D4AF37]/20">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-extrabold text-[#F3E5AB]">👥 Saved Delivery Partners (<span id="delPartnersCount">0</span>)</p>
+                <span class="text-[10px] text-rose-200/65">Add more riders anytime</span>
+              </div>
+              <div id="deliveryPartnersList" class="space-y-2"></div>
+            </div>
           </div>
 
           <!-- Live Delivery App Condition & Health Check -->
@@ -686,6 +699,7 @@
                 <option value="Delivered">Delivered</option>
                 <option value="Order Placed">Order Placed</option>
                 <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
                 <option value="Out for Delivery">Out for Delivery</option>
                 <option value="Cancelled">Cancelled</option>
               </select>
@@ -744,6 +758,7 @@
             <select id="editOrdStatus" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
               <option value="Order Placed">Order Placed</option>
               <option value="Packed">Packed</option>
+              <option value="Shipped">Shipped</option>
               <option value="Out for Delivery">Out for Delivery</option>
               <option value="Delivered">Delivered</option>
               <option value="Cancelled">Cancelled</option>
@@ -1102,6 +1117,123 @@
     }
 
 
+
+    function getDeliveryPartnersList() {
+      if (Array.isArray(settings.deliveryPartners) && settings.deliveryPartners.length > 0) {
+        return settings.deliveryPartners;
+      }
+      const dbCfg = settings.deliveryBoy || {};
+      if (dbCfg.id || dbCfg.name || dbCfg.pin) {
+        return [{
+          id: dbCfg.id || "RHB-DEL-01",
+          name: dbCfg.name || "Primary Rider",
+          pin: dbCfg.pin || "4321",
+          phone: dbCfg.phone || "",
+          zone: dbCfg.zone || "Bhagalpur Local",
+          active: dbCfg.active !== false
+        }];
+      }
+      return [];
+    }
+
+    window.renderDeliveryPartnersList = function () {
+      const listEl = document.getElementById("deliveryPartnersList");
+      const cntEl = document.getElementById("delPartnersCount");
+      if (!listEl || !cntEl) return;
+      const list = getDeliveryPartnersList();
+      cntEl.textContent = String(list.length);
+      if (list.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-rose-200/60">No extra delivery partners added yet. Fill details above and click "+ Add Delivery Partner".</p>`;
+        return;
+      }
+      listEl.innerHTML = list.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/25 text-xs">
+          <div class="min-w-0">
+            <p class="font-extrabold text-white truncate">${p.name || "Rider"} <span class="text-[10px] text-[#F3E5AB]">(${p.id || "RHB-DEL"})</span></p>
+            <p class="text-[10px] text-rose-200/75 truncate">PIN: <b>${p.pin || "—"}</b> • ${p.zone || "Bhagalpur Local"}${p.phone ? " • 📞 " + p.phone : ""}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleDeliveryPartnerActive(${idx})"
+              class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${p.active !== false ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" : "bg-amber-500/20 text-amber-200 border border-amber-400/30"}">
+              ${p.active !== false ? "Active" : "Paused"}
+            </button>
+            <button type="button" onclick="loadPartnerIntoForm(${idx})"
+              class="px-2 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteDeliveryPartner(${idx})"
+              class="px-2 py-1 rounded-lg bg-rose-950 text-rose-300 text-[10px] font-bold">Del</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    window.addDeliveryPartnerToList = async function () {
+      const riderId = (document.getElementById("delBoyIdInput").value || "").trim();
+      const riderName = (document.getElementById("delBoyNameInput").value || "").trim();
+      const riderPin = (document.getElementById("delBoyPinInput").value || "").trim();
+      const riderPhone = (document.getElementById("delBoyPhoneInput").value || "").replace(/\D/g, "").slice(-10);
+      const zone = (document.getElementById("delBoyZoneInput").value || "").trim() || "Bhagalpur Local";
+      const active = document.getElementById("delBoyActiveSelect").value === "true";
+
+      if (!riderName && !riderId) return alert("Please enter Delivery Partner Name or ID.");
+      if (!riderPin) return alert("Please enter a PIN for this delivery partner.");
+
+      const list = [...getDeliveryPartnersList()];
+      const nextId = riderId || `RHB-DEL-0${list.length + 1}`;
+      const existingIdx = list.findIndex(p =>
+        (riderId && String(p.id || "").toLowerCase() === riderId.toLowerCase()) ||
+        (riderName && String(p.name || "").toLowerCase() === riderName.toLowerCase())
+      );
+
+      const entry = { id: nextId, name: riderName || nextId, pin: riderPin, phone: riderPhone, zone, active };
+      if (existingIdx >= 0) {
+        list[existingIdx] = entry;
+      } else {
+        list.push(entry);
+      }
+
+      settings.deliveryPartners = list;
+      settings.deliveryBoy = list[0];
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderDeliveryPartnersList();
+      renderDeliveryPartnersList();
+      refreshDeliveryAppDiagnostics();
+      alert(`Delivery Partner "${entry.name}" (${entry.id}) saved!`);
+    };
+
+    window.loadPartnerIntoForm = function (idx) {
+      const list = getDeliveryPartnersList();
+      const p = list[idx];
+      if (!p) return;
+      document.getElementById("delBoyIdInput").value = p.id || "";
+      document.getElementById("delBoyNameInput").value = p.name || "";
+      document.getElementById("delBoyPinInput").value = p.pin || "";
+      document.getElementById("delBoyPhoneInput").value = p.phone || "";
+      document.getElementById("delBoyZoneInput").value = p.zone || "Bhagalpur Local";
+      document.getElementById("delBoyActiveSelect").value = p.active === false ? "false" : "true";
+    };
+
+    window.toggleDeliveryPartnerActive = async function (idx) {
+      const list = [...getDeliveryPartnersList()];
+      if (!list[idx]) return;
+      list[idx].active = list[idx].active === false ? true : false;
+      settings.deliveryPartners = list;
+      settings.deliveryBoy = list[0] || settings.deliveryBoy;
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderDeliveryPartnersList();
+      refreshDeliveryAppDiagnostics();
+    };
+
+    window.deleteDeliveryPartner = async function (idx) {
+      if (!confirm("Remove this delivery partner?")) return;
+      const list = [...getDeliveryPartnersList()];
+      list.splice(idx, 1);
+      settings.deliveryPartners = list;
+      if (list[0]) settings.deliveryBoy = list[0];
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      renderDeliveryPartnersList();
+      refreshDeliveryAppDiagnostics();
+    };
+
     window.saveDeliveryBoyCredentials = async function () {
       const riderId = (document.getElementById("delBoyIdInput").value || "").trim() || "RHB-DEL-01";
       const riderName = (document.getElementById("delBoyNameInput").value || "").trim();
@@ -1112,14 +1244,20 @@
 
       if (!riderPin) return alert("Please enter a PIN for the delivery boy.");
 
-      settings.deliveryBoy = {
+      const primaryObj = {
         id: riderId,
-        name: riderName,
+        name: riderName || riderId,
         pin: riderPin,
         phone: riderPhone,
         zone,
         active
       };
+      settings.deliveryBoy = primaryObj;
+      const pList = [...getDeliveryPartnersList()];
+      if (pList.length > 0) pList[0] = primaryObj;
+      else pList.push(primaryObj);
+      settings.deliveryPartners = pList;
+      renderDeliveryPartnersList();
       await setDoc(doc(db, "config", "storeSettings"), settings);
       refreshDeliveryAppDiagnostics();
       const iframe = document.getElementById("deliveryAppIframe");
@@ -1142,7 +1280,7 @@
 
       const activeDelOrders = orders.filter(o => {
         const st = (o.status || "Order Placed").trim();
-        return st !== "Delivered" && st !== "Cancelled";
+        return st === "Shipped" || st === "Out for Delivery";
       });
       const ordersWithMapPin = activeDelOrders.filter(o => /https?:\/\//i.test(String(o.address || ""))).length;
       const codTotal = activeDelOrders
@@ -1809,7 +1947,7 @@
       const st = (o.status || "Order Placed").trim();
       if (filterKey === "All") return true;
       if (filterKey === "Pending") return st === "Order Placed" || st === "New";
-      if (filterKey === "InProgress") return st === "Packed" || st === "Out for Delivery";
+      if (filterKey === "InProgress") return st === "Packed" || st === "Shipped" || st === "Out for Delivery";
       if (filterKey === "Delivered") return st === "Delivered";
       if (filterKey === "Cancelled") return st === "Cancelled";
       return st === filterKey;
@@ -1898,7 +2036,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-[#16050A] border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 text-xs text-white">
-              ${["Order Placed", "Packed", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
+              ${["Order Placed", "Packed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
                 `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
               ).join("")}
             </select>
