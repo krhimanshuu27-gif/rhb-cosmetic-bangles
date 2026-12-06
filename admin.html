@@ -223,6 +223,13 @@
               <input id="prodStock" required type="number" min="0" value="15" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Cash on Delivery (COD) Option</label>
+              <select id="prodCodAllowSelect" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="true">COD Allowed (WhatsApp / COD &amp; Online UPI)</option>
+                <option value="false">No COD (Online UPI Only)</option>
+              </select>
+            </div>
+            <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Select 1 or Multiple Photos — Max 5)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
@@ -1689,6 +1696,7 @@
         image: tempProductImages[0] || tempProductImage || "",
         images: tempProductImages.length > 0 ? [...tempProductImages] : (tempProductImage ? [tempProductImage] : []),
         description: (document.getElementById("prodDescriptionInput")?.value || "").trim(),
+        codAllowed: document.getElementById("prodCodAllowSelect")?.value !== "false",
         shades: schema.showShades ? tempAdminShades : [],
         sizes,
         specs: dynamicSpecs
@@ -1710,6 +1718,7 @@
       document.getElementById("prodPrice").value = "";
       document.getElementById("prodMrp").value = "";
       document.getElementById("prodStock").value = "15";
+      if (document.getElementById("prodCodAllowSelect")) document.getElementById("prodCodAllowSelect").value = "true";
       if (document.getElementById("prodDescriptionInput")) document.getElementById("prodDescriptionInput").value = "";
       document.getElementById("prodSizesInput").value = "";
       document.getElementById("specBrand").value = "";
@@ -1735,6 +1744,9 @@
       document.getElementById("prodPrice").value = p.price;
       document.getElementById("prodMrp").value = p.mrp || "";
       document.getElementById("prodStock").value = p.stock;
+      if (document.getElementById("prodCodAllowSelect")) {
+        document.getElementById("prodCodAllowSelect").value = p.codAllowed === false ? "false" : "true";
+      }
       if (document.getElementById("prodDescriptionInput")) document.getElementById("prodDescriptionInput").value = p.description || "";
       document.getElementById("prodSizesInput").value = (p.sizes || []).join(", ");
       document.getElementById("specBrand").value = p.specs?.brand || "";
@@ -1773,7 +1785,7 @@
               : `<div class="w-11 h-11 rounded-xl bg-[#16050A] flex items-center justify-center text-sm shrink-0">✨</div>`}
             <div class="min-w-0">
               <p class="font-bold text-xs text-white truncate">${p.name} ${Number(p.price) <= 99 ? '<span class="text-[9px] bg-[#D4AF37] text-[#2A0711] px-1.5 py-0.5 rounded font-extrabold ml-1">₹99 STORE</span>' : ''}</p>
-              <p class="text-[10px] text-rose-200/70">${p.category} • ₹${p.price} • Stock: ${p.stock}</p>
+              <p class="text-[10px] text-rose-200/70">${p.category} • ₹${p.price} • Stock: ${p.stock} • ${p.codAllowed === false ? '<span class="text-amber-300 font-bold">No COD</span>' : '<span class="text-emerald-300 font-bold">COD OK</span>'}</p>
             </div>
           </div>
           <div class="flex gap-1.5 shrink-0">
