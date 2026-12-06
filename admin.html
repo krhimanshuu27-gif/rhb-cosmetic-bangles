@@ -179,6 +179,7 @@
         <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
         <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
         <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
+        <button type="button" onclick="switchAdminTab('delivery')" id="tabBtnDelivery" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🛵 Delivery Boy</button>
       </div>
 
       <!-- TAB 1: Upload / Edit Product -->
@@ -498,6 +499,107 @@
         <button type="button" onclick="saveSettings()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">
           Save Shop &amp; Delivery Settings
         </button>
+      </div>
+
+      <!-- TAB DELIVERY BOY (Bhagalpur Local Delivery App Manager + Live Preview) -->
+      <div id="adminTabDelivery" class="hidden space-y-4">
+        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Bhagalpur Delivery Boy ID &amp; App Control</h4>
+              <p class="text-[11px] text-rose-200/75">Create rider credentials, open delivery app, or inspect live delivery app condition</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="./delivery.html" target="_blank" rel="noopener"
+                class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold shadow">
+                Open Delivery App ↗
+              </a>
+              <button type="button" onclick="copyDeliveryAppLink()"
+                class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F3E5AB] border border-[#D4AF37]/30 text-[11px] font-bold">
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Create / Edit Delivery Boy ID & PIN -->
+          <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-3">
+            <p class="text-xs font-extrabold text-[#F3E5AB]">🪪 Delivery Boy ID &amp; Login PIN</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">Delivery Boy ID *</label>
+                <input id="delBoyIdInput" type="text" placeholder="e.g. RHB-DEL-01"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">Delivery Boy Name *</label>
+                <input id="delBoyNameInput" type="text" placeholder="e.g. Raju Kumar"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">Delivery Boy PIN *</label>
+                <input id="delBoyPinInput" type="text" placeholder="e.g. 4321"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">Rider Mobile (Optional)</label>
+                <input id="delBoyPhoneInput" type="tel" maxlength="10" placeholder="10-digit mobile"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">Delivery Zone</label>
+                <input id="delBoyZoneInput" type="text" value="Bhagalpur Local" placeholder="Bhagalpur Local"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold text-rose-200/80">App Access Status</label>
+                <select id="delBoyActiveSelect" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="true">Active (Can Login)</option>
+                  <option value="false">Paused / Disabled</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" onclick="saveDeliveryBoyCredentials()"
+              class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+              💾 Save Delivery Boy ID &amp; PIN to Cloud
+            </button>
+          </div>
+
+          <!-- Live Delivery App Condition & Health Check -->
+          <div class="bg-[#16050A] p-3.5 rounded-2xl border border-emerald-500/30 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-emerald-300">🩺 Delivery App Live Condition Check</p>
+                <p class="text-[10px] text-rose-200/70">See real-time readiness of orders, GPS map links, COD collection &amp; rider login</p>
+              </div>
+              <button type="button" onclick="refreshDeliveryAppDiagnostics()"
+                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3E5AB]">
+                ↻ Check Now
+              </button>
+            </div>
+            <div id="deliveryAppConditionGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+            <div id="deliveryAppConditionSummary" class="text-[11px] text-rose-100/90 bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20"></div>
+          </div>
+
+          <!-- Embedded Live Preview of Delivery Boy App -->
+          <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-[#F3E5AB]">📱 Delivery Boy App Live Preview</p>
+                <p class="text-[10px] text-rose-200/70">See how the delivery boy app looks right now (with sample/live order preview)</p>
+              </div>
+              <button type="button" onclick="toggleDeliveryEmbeddedPreview()" id="toggleDelPreviewBtn"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-extrabold">
+                Show Live App Preview
+              </button>
+            </div>
+            <div id="deliveryEmbeddedPreviewWrap" class="hidden pt-1">
+              <div class="max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-slate-700 shadow-2xl bg-slate-950">
+                <iframe id="deliveryAppIframe" src="./delivery.html" title="Delivery Boy App Preview"
+                  class="w-full h-[520px] border-0 bg-slate-950"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -1010,7 +1112,98 @@
     }
 
     function openDashboardAfterUnlock() {
-      applySessionVisibility();
+  
+    window.saveDeliveryBoyCredentials = async function () {
+      const riderId = (document.getElementById("delBoyIdInput").value || "").trim() || "RHB-DEL-01";
+      const riderName = (document.getElementById("delBoyNameInput").value || "").trim();
+      const riderPin = (document.getElementById("delBoyPinInput").value || "").trim();
+      const riderPhone = (document.getElementById("delBoyPhoneInput").value || "").replace(/\D/g, "").slice(-10);
+      const zone = (document.getElementById("delBoyZoneInput").value || "").trim() || "Bhagalpur Local";
+      const active = document.getElementById("delBoyActiveSelect").value === "true";
+
+      if (!riderPin) return alert("Please enter a PIN for the delivery boy.");
+
+      settings.deliveryBoy = {
+        id: riderId,
+        name: riderName,
+        pin: riderPin,
+        phone: riderPhone,
+        zone,
+        active
+      };
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      refreshDeliveryAppDiagnostics();
+      const iframe = document.getElementById("deliveryAppIframe");
+      if (iframe && !document.getElementById("deliveryEmbeddedPreviewWrap").classList.contains("hidden")) {
+        iframe.src = "./delivery.html?t=" + Date.now();
+      }
+      alert(`Delivery Boy ID "${riderId}" & PIN saved!`);
+    };
+
+    window.copyDeliveryAppLink = function () {
+      const url = new URL("./delivery.html", window.location.href).href;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      alert("Delivery App Link copied:\n" + url);
+    };
+
+    window.refreshDeliveryAppDiagnostics = function () {
+      const grid = document.getElementById("deliveryAppConditionGrid");
+      const sumEl = document.getElementById("deliveryAppConditionSummary");
+      if (!grid || !sumEl) return;
+
+      const activeDelOrders = orders.filter(o => {
+        const st = (o.status || "Order Placed").trim();
+        return st !== "Delivered" && st !== "Cancelled";
+      });
+      const ordersWithMapPin = activeDelOrders.filter(o => /https?:\/\//i.test(String(o.address || ""))).length;
+      const codTotal = activeDelOrders
+        .filter(o => !(o.paymentMethod || "").toLowerCase().includes("upi") && !(o.paymentMethod || "").toLowerCase().includes("online"))
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+      const dbCfg = settings.deliveryBoy || {};
+      const riderReady = Boolean((dbCfg.pin || "4321").trim()) && (dbCfg.active !== false);
+
+      grid.innerHTML = `
+        <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+          <p class="text-[9px] uppercase text-rose-200/70">Rider ID Status</p>
+          <p class="text-xs font-extrabold mt-0.5 ${riderReady ? "text-emerald-400" : "text-rose-400"}">${riderReady ? "Active ✓" : "Disabled"}</p>
+        </div>
+        <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+          <p class="text-[9px] uppercase text-rose-200/70">Pending Deliveries</p>
+          <p class="text-xs font-extrabold text-amber-300 mt-0.5">${activeDelOrders.length} Orders</p>
+        </div>
+        <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+          <p class="text-[9px] uppercase text-rose-200/70">GPS / Map Links</p>
+          <p class="text-xs font-extrabold text-sky-300 mt-0.5">${ordersWithMapPin}/${activeDelOrders.length} Ready</p>
+        </div>
+        <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
+          <p class="text-[9px] uppercase text-rose-200/70">COD To Collect</p>
+          <p class="text-xs font-extrabold text-emerald-400 mt-0.5">₹${codTotal}</p>
+        </div>
+      `;
+
+      const statusText = riderReady
+        ? `Condition: <b>Healthy &amp; Connected</b> • Rider ID: <b>${dbCfg.id || "RHB-DEL-01"}</b> • PIN: <b>${dbCfg.pin || "4321"}</b> • ${activeDelOrders.length} active orders synced from Firestore.`
+        : `Condition: <b>Rider Access Paused</b> • Enable access or set PIN above so delivery boy can log in.`;
+      sumEl.innerHTML = statusText;
+    };
+
+    window.toggleDeliveryEmbeddedPreview = function () {
+      const wrap = document.getElementById("deliveryEmbeddedPreviewWrap");
+      const btn = document.getElementById("toggleDelPreviewBtn");
+      const iframe = document.getElementById("deliveryAppIframe");
+      if (!wrap || !btn) return;
+      const isHidden = wrap.classList.contains("hidden");
+      if (isHidden) {
+        wrap.classList.remove("hidden");
+        btn.textContent = "Hide Live App Preview";
+        if (iframe && !iframe.getAttribute("src")) iframe.src = "./delivery.html";
+      } else {
+        wrap.classList.add("hidden");
+        btn.textContent = "Show Live App Preview";
+      }
+    };
+
+    applySessionVisibility();
       populateAdminCategoryDropdowns();
       populateAdminBrandDropdown();
       renderAdminBrands();
@@ -1065,7 +1258,7 @@
     }
 
     window.switchAdminTab = function (tab) {
-      ["upload", "brands", "banners", "catalog", "orders", "settings"].forEach(t => {
+      ["upload", "brands", "banners", "catalog", "orders", "settings", "delivery"].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         const tabEl = document.getElementById(`adminTab${cap}`);
         const btnEl = document.getElementById(`tabBtn${cap}`);
@@ -2298,6 +2491,15 @@
       setVal("setInstagramUrl", settings.instagramUrl || "");
       setVal("setFacebookUrl", settings.facebookUrl || "");
       setVal("setAdminPin", settings.adminPin || "1234");
+      const dbCfg = settings.deliveryBoy || {};
+      setVal("delBoyIdInput", dbCfg.id || "RHB-DEL-01");
+      setVal("delBoyNameInput", dbCfg.name || "");
+      setVal("delBoyPinInput", dbCfg.pin || "4321");
+      setVal("delBoyPhoneInput", dbCfg.phone || "");
+      setVal("delBoyZoneInput", dbCfg.zone || "Bhagalpur Local");
+      const actSel = document.getElementById("delBoyActiveSelect");
+      if (actSel) actSel.value = dbCfg.active === false ? "false" : "true";
+      refreshDeliveryAppDiagnostics();
       const qrBox = document.getElementById("settingsQrPreviewBox");
       const qrImg = document.getElementById("settingsQrPreview");
       if (qrBox && qrImg) {
