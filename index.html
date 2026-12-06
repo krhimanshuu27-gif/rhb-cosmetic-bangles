@@ -1994,25 +1994,100 @@
 
     let detailTouchStartX = 0;
     let detailTouchStartY = 0;
+    let detailPointerDown = false;
     let detailInlineZoomed = false;
+    let detailPanX = 0;
+    let detailPanY = 0;
+    let detailLastPanX = 0;
+    let detailLastPanY = 0;
+    let detailDragged = false;
+
+    function applyDetailTransform() {
+      const img = document.getElementById("fkDetailMainImg");
+      if (!img) return;
+      if (!detailInlineZoomed) {
+        img.style.transform = "translate(0px, 0px) scale(1)";
+        img.classList.remove("cursor-zoom-out");
+        img.classList.add("cursor-zoom-in");
+      } else {
+        img.style.transform = `translate(${detailPanX}px, ${detailPanY}px) scale(2.2)`;
+        img.classList.remove("cursor-zoom-in");
+        img.classList.add("cursor-zoom-out");
+      }
+    }
 
     window.handleDetailTouchStart = function (ev) {
       if (!ev.touches || ev.touches.length === 0) return;
       detailTouchStartX = ev.touches[0].clientX;
       detailTouchStartY = ev.touches[0].clientY;
+      detailLastPanX = detailPanX;
+      detailLastPanY = detailPanY;
+      detailDragged = false;
+    };
+
+    window.handleDetailTouchMove = function (ev) {
+      if (!ev.touches || ev.touches.length === 0) return;
+      const dx = ev.touches[0].clientX - detailTouchStartX;
+      const dy = ev.touches[0].clientY - detailTouchStartY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) detailDragged = true;
+      if (detailInlineZoomed) {
+        ev.preventDefault();
+        detailPanX = Math.max(-140, Math.min(140, detailLastPanX + dx));
+        detailPanY = Math.max(-140, Math.min(140, detailLastPanY + dy));
+        applyDetailTransform();
+      }
     };
 
     window.handleDetailTouchEnd = function (ev) {
       if (!ev.changedTouches || ev.changedTouches.length === 0) return;
+      if (detailInlineZoomed) return;
       const dx = ev.changedTouches[0].clientX - detailTouchStartX;
       const dy = ev.changedTouches[0].clientY - detailTouchStartY;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) setDetailGallerySlide(activeDetailImgIndex + 1);
+        else setDetailGallerySlide(activeDetailImgIndex - 1);
+      }
+    };
+
+    window.handleDetailMouseDown = function (ev) {
+      if (ev.button !== 0) return;
+      detailPointerDown = true;
+      detailTouchStartX = ev.clientX;
+      detailTouchStartY = ev.clientY;
+      detailLastPanX = detailPanX;
+      detailLastPanY = detailPanY;
+      detailDragged = false;
+    };
+
+    window.handleDetailMouseMove = function (ev) {
+      if (!detailPointerDown) return;
+      const dx = ev.clientX - detailTouchStartX;
+      const dy = ev.clientY - detailTouchStartY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) detailDragged = true;
+      if (detailInlineZoomed) {
+        detailPanX = Math.max(-140, Math.min(140, detailLastPanX + dx));
+        detailPanY = Math.max(-140, Math.min(140, detailLastPanY + dy));
+        applyDetailTransform();
+      }
+    };
+
+    window.handleDetailMouseUp = function (ev) {
+      if (!detailPointerDown) return;
+      detailPointerDown = false;
+      if (detailInlineZoomed) return;
+      const dx = ev.clientX - detailTouchStartX;
+      const dy = ev.clientY - detailTouchStartY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) setDetailGallerySlide(activeDetailImgIndex + 1);
         else setDetailGallerySlide(activeDetailImgIndex - 1);
       }
     };
 
     window.handleDetailImageClick = function (ev) {
+      if (detailDragged) {
+        detailDragged = false;
+        return;
+      }
       const img = document.getElementById("fkDetailMainImg");
       if (!img) return;
       const rect = img.getBoundingClientRect();
@@ -2021,16 +2096,17 @@
 
       if (!detailInlineZoomed) {
         detailInlineZoomed = true;
-        img.style.transformOrigin = `${Math.round(relX * 100)}% ${Math.round(relY * 100)}%`;
-        img.style.transform = "scale(2.15)";
-        img.classList.remove("cursor-zoom-in");
-        img.classList.add("cursor-zoom-out");
+        detailPanX = Math.round((0.5 - relX) * rect.width * 0.55);
+        detailPanY = Math.round((0.5 - relY) * rect.height * 0.55);
+        img.style.transformOrigin = "center center";
+        applyDetailTransform();
       } else {
         detailInlineZoomed = false;
-        img.style.transformOrigin = "center center";
-        img.style.transform = "scale(1)";
-        img.classList.remove("cursor-zoom-out");
-        img.classList.add("cursor-zoom-in");
+      detailPanX = 0;
+      detailPanY = 0;
+        detailPanX = 0;
+        detailPanY = 0;
+        applyDetailTransform();
       }
     };
 
@@ -2038,12 +2114,14 @@
       if (!activeDetailImages || activeDetailImages.length === 0) return;
       activeDetailImgIndex = (idx + activeDetailImages.length) % activeDetailImages.length;
       detailInlineZoomed = false;
+      detailPanX = 0;
+      detailPanY = 0;
       const mainImg = document.getElementById("fkDetailMainImg");
       const counter = document.getElementById("fkGalleryCounter");
       if (mainImg) {
         mainImg.src = activeDetailImages[activeDetailImgIndex];
         mainImg.style.transformOrigin = "center center";
-        mainImg.style.transform = "scale(1)";
+        mainImg.style.transform = "translate(0px, 0px) scale(1)";
         mainImg.classList.remove("cursor-zoom-out");
         mainImg.classList.add("cursor-zoom-in");
       }
@@ -2102,7 +2180,7 @@
       const strip = document.getElementById("lightboxThumbStrip");
       if (img) {
         img.src = activeDetailImages[activeDetailImgIndex] || "";
-        img.style.transform = lightboxZoomed ? "scale(2.1)" : "scale(1)";
+        img.style.transform = lightboxZoomed ? "scale(2.2)" : "scale(1)";
         img.style.cursor = lightboxZoomed ? "zoom-out" : "zoom-in";
       }
       if (badge) badge.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
@@ -2142,11 +2220,18 @@
 
       const galleryHtml = activeDetailImages.length > 0 ? `
         <div class="space-y-2.5">
-          <div id="fkDetailStage" ontouchstart="handleDetailTouchStart(event)" ontouchend="handleDetailTouchEnd(event)"
+          <div id="fkDetailStage"
+            ontouchstart="handleDetailTouchStart(event)"
+            ontouchmove="handleDetailTouchMove(event)"
+            ontouchend="handleDetailTouchEnd(event)"
+            onmousedown="handleDetailMouseDown(event)"
+            onmousemove="handleDetailMouseMove(event)"
+            onmouseup="handleDetailMouseUp(event)"
+            onmouseleave="detailPointerDown=false"
             class="relative rounded-2xl overflow-hidden bg-white border border-[#E8D8C8] h-72 sm:h-80 flex items-center justify-center select-none touch-pan-y">
-            <img id="fkDetailMainImg" src="${activeDetailImages[0]}" alt="${p.name}"
+            <img id="fkDetailMainImg" src="${activeDetailImages[0]}" alt="${p.name}" draggable="false"
               onclick="handleDetailImageClick(event)"
-              class="w-full h-full object-contain p-2 cursor-zoom-in transition-transform duration-200" />
+              class="w-full h-full object-contain p-2 cursor-zoom-in transition-transform duration-150" />
             ${offPct > 0 ? `<span class="absolute top-3 left-3 bg-[#D4AF37] text-[#2A0711] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-xs z-10">${offPct}% OFF</span>` : ""}
             <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
               <button type="button" onclick="toggleWish('${p.id}'); openProductDetail('${p.id}');" title="Wishlist"
