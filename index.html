@@ -904,8 +904,158 @@
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
+
+    const FESTIVAL_ARTWORKS = {
+      durga_puja: {
+        name: "🔱 Durga Puja / Navratri",
+        defaultBadge: "DURGA PUJA & NAVRATRI SPECIAL",
+        defaultTitle: "Puja Pandal Glow & Chooda Offer",
+        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
+        defaultBtnText: "Explore Puja Offer →",
+        defaultAction: "Bridal Special",
+        theme: "bridal-wine-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <defs><radialGradient id="g1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#DC2626" stop-opacity="0.55"/><stop offset="65%" stop-color="#4A0716" stop-opacity="0.35"/><stop offset="100%" stop-color="#1E050B" stop-opacity="0.85"/></radialGradient></defs>
+          <rect width="800" height="320" fill="url(#g1)"/>
+          <circle cx="120" cy="80" r="95" fill="#F59E0B" fill-opacity="0.18"/>
+          <circle cx="680" cy="85" r="105" fill="#FBBF24" fill-opacity="0.18"/>
+          <path d="M85 255 Q125 165 165 255 Z" fill="#FBBF24" fill-opacity="0.28"/>
+          <path d="M635 255 Q675 165 715 255 Z" fill="#FBBF24" fill-opacity="0.28"/>
+          <path d="M400 24 L400 105 M380 48 L420 48 M385 38 Q400 62 415 38" stroke="#FDE68A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+        </svg>`)
+      },
+      diwali: {
+        name: "🪔 Diwali / Dhanteras",
+        defaultBadge: "SHUBH DIWALI & DHANTERAS OFFER",
+        defaultTitle: "Festive Diya & Bridal Dhamaka",
+        defaultSubtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
+        defaultBtnText: "Shop Diwali Offer →",
+        defaultAction: "Gifts & Combos",
+        theme: "heritage-gold-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <defs><radialGradient id="dw1" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/><stop offset="100%" stop-color="#1E070D" stop-opacity="0.88"/></radialGradient></defs>
+          <rect width="800" height="320" fill="url(#dw1)"/>
+          <path d="M105 235 Q140 270 175 235 Z" fill="#F59E0B" opacity="0.6"/>
+          <path d="M140 232 Q127 198 140 178 Q153 198 140 232 Z" fill="#FDE047" opacity="0.8"/>
+          <path d="M625 235 Q660 270 695 235 Z" fill="#F59E0B" opacity="0.6"/>
+          <path d="M660 232 Q647 198 660 178 Q673 198 660 232 Z" fill="#FDE047" opacity="0.8"/>
+        </svg>`)
+      },
+      teej_karwa: {
+        name: "🌙 Teej & Karwa Chauth",
+        defaultBadge: "TEEJ & KARWA CHAUTH SHRINGAR",
+        defaultTitle: "Bridal Chooda, Mehndi & Suhaag Edit",
+        defaultSubtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
+        defaultBtnText: "Shop Shringar Offer →",
+        defaultAction: "Bangles & Chooda",
+        theme: "maroon-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <rect width="800" height="320" fill="#3B0918" fill-opacity="0.6"/>
+          <path d="M665 55 A36 36 0 1 0 695 105 A28 28 0 1 1 665 55 Z" fill="#FDE68A" opacity="0.5"/>
+          <circle cx="135" cy="160" r="48" fill="none" stroke="#F3E5AB" stroke-width="5" opacity="0.28"/>
+          <circle cx="135" cy="160" r="35" fill="none" stroke="#D4AF37" stroke-width="4" opacity="0.32"/>
+        </svg>`)
+      },
+      holi: {
+        name: "🎨 Holi Festive Rang",
+        defaultBadge: "HOLI RANG & BEAUTY OFFER",
+        defaultTitle: "Holi Glow, Lip Tints & ₹99 Steals",
+        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under ₹99",
+        defaultBtnText: "Explore Holi Offer →",
+        defaultAction: "99 Store",
+        theme: "royal-plum-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <circle cx="140" cy="95" r="80" fill="#EC4899" fill-opacity="0.28"/>
+          <circle cx="220" cy="220" r="66" fill="#F59E0B" fill-opacity="0.28"/>
+          <circle cx="650" cy="105" r="85" fill="#A855F7" fill-opacity="0.3"/>
+          <circle cx="585" cy="230" r="62" fill="#10B981" fill-opacity="0.25"/>
+        </svg>`)
+      },
+      feb_valentine: {
+        name: "💕 Feb Valentine / Rose Special",
+        defaultBadge: "FEBRUARY LOVE & GIFTING SPECIAL",
+        defaultTitle: "Rose & Valentine Gift Combos",
+        defaultSubtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
+        defaultBtnText: "View Gift Combos →",
+        defaultAction: "Gifts & Combos",
+        theme: "bridal-wine-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <circle cx="145" cy="115" r="74" fill="#F43F5E" fill-opacity="0.26"/>
+          <circle cx="655" cy="135" r="78" fill="#FB7185" fill-opacity="0.26"/>
+          <path d="M145 148 C115 122 115 86 145 104 C175 86 175 122 145 148 Z" fill="#FDA4AF" opacity="0.42"/>
+          <path d="M655 168 C625 142 625 106 655 124 C685 106 685 142 655 168 Z" fill="#FDA4AF" opacity="0.42"/>
+        </svg>`)
+      },
+      shaadi_bridal: {
+        name: "💍 Shaadi / Bridal Season",
+        defaultBadge: "WEDDING & BRIDAL SEASON OFFER",
+        defaultTitle: "Royal Dulhan Chooda & Makeup Edit",
+        defaultSubtitle: "Sizes 2.2–2.10, Kundan Sets & Bridal Combos For Wedding Season",
+        defaultBtnText: "Shop Bridal Edit →",
+        defaultAction: "Bridal Special",
+        theme: "heritage-gold-gradient",
+        svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+          <circle cx="400" cy="160" r="145" fill="none" stroke="#FDE047" stroke-width="2" opacity="0.18"/>
+          <circle cx="400" cy="160" r="115" fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.2"/>
+          <circle cx="130" cy="80" r="55" fill="#F59E0B" fill-opacity="0.18"/>
+          <circle cx="670" cy="240" r="65" fill="#F43F5E" fill-opacity="0.18"/>
+        </svg>`)
+      }
+    };
+
+    const DEFAULT_FESTIVAL_BANNERS = [
+      {
+        slot: 1,
+        enabled: false,
+        artKey: "durga_puja",
+        customBg: "",
+        badge: "DURGA PUJA & NAVRATRI SPECIAL",
+        title: "Puja Pandal Glow & Chooda Offer",
+        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
+        btnText: "Explore Puja Offer →",
+        action: "Bridal Special"
+      },
+      {
+        slot: 2,
+        enabled: false,
+        artKey: "diwali",
+        customBg: "",
+        badge: "SHUBH DIWALI & DHANTERAS OFFER",
+        title: "Festive Diya & Bridal Dhamaka",
+        subtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
+        btnText: "Shop Diwali Offer →",
+        action: "Gifts & Combos"
+      }
+    ];
+
+    function resolveBannerArtworkUrl(bannerObj) {
+      if (!bannerObj) return "";
+      if (bannerObj.customBg) return bannerObj.customBg;
+      const art = bannerObj.artKey && FESTIVAL_ARTWORKS[bannerObj.artKey];
+      return art ? art.svgUrl : "";
+    }
+
+    function getFestivalBannersForStore() {
+      const raw = Array.isArray(settings.festivalBanners) ? settings.festivalBanners : DEFAULT_FESTIVAL_BANNERS;
+      return raw
+        .slice(0, 2)
+        .filter(fb => fb && fb.enabled === true)
+        .map(fb => {
+          const art = (fb.artKey && FESTIVAL_ARTWORKS[fb.artKey]) || FESTIVAL_ARTWORKS.durga_puja;
+          return {
+            ...fb,
+            theme: fb.theme || art.theme || "bridal-wine-gradient",
+            bgImage: resolveBannerArtworkUrl(fb)
+          };
+        });
+    }
+
     function getActiveBanners() {
-      return Array.isArray(settings.banners) && settings.banners.length === 5 ? settings.banners : DEFAULT_BANNERS;
+      const raw = Array.isArray(settings.banners) && settings.banners.length === 5 ? settings.banners : DEFAULT_BANNERS;
+      const enabledRegular = raw.filter(b => b && b.enabled !== false);
+      const baseSlides = enabledRegular.length > 0 ? enabledRegular : DEFAULT_BANNERS;
+      const activeFestivals = getFestivalBannersForStore();
+      return [...activeFestivals, ...baseSlides];
     }
 
     function getStoreBrands() {
@@ -923,6 +1073,23 @@
       } else if (action === "whatsapp") {
         openDirectWhatsApp();
       } else {
+        const curSlide = getActiveBanners()[currentHeroSlide];
+        if (curSlide && (curSlide.slot === 1 || curSlide.slot === 2 || curSlide.artKey)) {
+          const inferredSeason = (curSlide.badge || curSlide.title || "").toLowerCase();
+          let seasonFilter = "";
+          if (inferredSeason.includes("puja") || inferredSeason.includes("durga")) seasonFilter = "Durga Puja";
+          else if (inferredSeason.includes("diwali") || inferredSeason.includes("dhanteras")) seasonFilter = "Diwali";
+          else if (inferredSeason.includes("teej")) seasonFilter = "Teej";
+          else if (inferredSeason.includes("karwa")) seasonFilter = "Karwa Chauth";
+          else if (inferredSeason.includes("holi")) seasonFilter = "Holi";
+          else if (inferredSeason.includes("valentine") || inferredSeason.includes("feb")) seasonFilter = "Valentine";
+          else if (inferredSeason.includes("shaadi") || inferredSeason.includes("bridal")) seasonFilter = "Bridal";
+          window.activeFestivalSeasonFilter = seasonFilter || "ALL_ACTIVE_FESTIVAL";
+          renderProducts();
+          document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        window.activeFestivalSeasonFilter = "";
         selectCategory(action);
         document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
       }
@@ -935,26 +1102,39 @@
       const card = document.getElementById("heroCarouselCard");
       card.className = `${s.theme || "maroon-gradient"} rounded-3xl p-5 sm:p-8 text-center text-white relative overflow-hidden shadow-lg border border-[#D4AF37]/35 transition-all duration-500`;
 
+      const bgArtUrl = s.bgImage || resolveBannerArtworkUrl(s);
+      if (bgArtUrl) {
+        card.style.backgroundImage = `linear-gradient(180deg, rgba(22,5,10,0.42) 0%, rgba(22,5,10,0.68) 100%), url("${bgArtUrl}")`;
+        card.style.backgroundSize = "cover";
+        card.style.backgroundPosition = "center";
+      } else {
+        card.style.backgroundImage = "";
+        card.style.backgroundSize = "";
+        card.style.backgroundPosition = "";
+      }
+
       document.getElementById("heroSlideContent").innerHTML = `
-        <div class="inline-block bg-white/15 backdrop-blur-xs border border-[#F3E5AB]/30 text-[#F3E5AB] text-[10px] sm:text-xs font-bold tracking-widest uppercase px-3.5 py-1 rounded-full">
-          ${s.badge || ""}
-        </div>
-        <h1 class="brand-serif text-3xl sm:text-5xl font-bold mt-3 leading-tight text-white">
-          ${s.title || ""}
-        </h1>
-        <p class="text-xs sm:text-sm text-rose-100/90 max-w-xl mx-auto mt-1.5">
-          ${s.subtitle || ""}
-        </p>
-        <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
-          <button onclick="executeBannerAction('${escAttr(s.action)}')"
-            class="gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:opacity-95 transition">
-            ${s.btnText || "Shop Now →"}
-          </button>
-          ${s.secText ? `
-            <button onclick="executeBannerAction('${escAttr(s.secAction)}')"
-              class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
-              ${s.secText}
-            </button>` : ""}
+        <div class="relative z-10">
+          <div class="inline-block bg-black/35 backdrop-blur-xs border border-[#F3E5AB]/40 text-[#F3E5AB] text-[10px] sm:text-xs font-bold tracking-widest uppercase px-3.5 py-1 rounded-full">
+            ${s.badge || ""}
+          </div>
+          <h1 class="brand-serif text-3xl sm:text-5xl font-bold mt-3 leading-tight text-white drop-shadow">
+            ${s.title || ""}
+          </h1>
+          <p class="text-xs sm:text-sm text-rose-100 max-w-xl mx-auto mt-1.5 drop-shadow">
+            ${s.subtitle || ""}
+          </p>
+          <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
+            <button onclick="executeBannerAction('${escAttr(s.action)}')"
+              class="gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:opacity-95 transition">
+              ${s.btnText || "Shop Now →"}
+            </button>
+            ${s.secText ? `
+              <button onclick="executeBannerAction('${escAttr(s.secAction)}')"
+                class="bg-black/30 hover:bg-black/45 border border-white/30 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition">
+                ${s.secText}
+              </button>` : ""}
+          </div>
         </div>
       `;
 
@@ -1094,6 +1274,15 @@
     function getBaseScopeProducts() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       return products.filter(p => {
+        if (window.activeFestivalSeasonFilter) {
+          const isFestItem = Boolean(p.isFestivalProduct || p.festivalSeason);
+          const isActive = p.isFestivalActive !== false;
+          if (!isFestItem || !isActive) return false;
+          if (window.activeFestivalSeasonFilter !== "ALL_ACTIVE_FESTIVAL") {
+            const pSeason = String(p.festivalSeason || "").toLowerCase();
+            if (!pSeason.includes(String(window.activeFestivalSeasonFilter).toLowerCase())) return false;
+          }
+        }
         if (showWishlistOnly && !wishlist.includes(p.id)) return false;
         if (q) {
           const pBrand = (p.specs && p.specs.brand ? p.specs.brand : "").trim();
@@ -1544,6 +1733,7 @@
     };
 
     window.resetAllFilters = function () {
+      window.activeFestivalSeasonFilter = "";
       activeCategory = "All";
       activeSubType = "All";
       activeBrand = "All";
@@ -1658,7 +1848,10 @@
         ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} • ${baseTitle}`)
         : baseTitle;
 
-      document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : titleLabel;
+      const festHeading = window.activeFestivalSeasonFilter
+        ? (window.activeFestivalSeasonFilter === "ALL_ACTIVE_FESTIVAL" ? "🎪 Festival Special Offers" : `🎪 ${window.activeFestivalSeasonFilter} Special`)
+        : titleLabel;
+      document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : festHeading;
       document.getElementById("activeSubHeading").textContent = `Showing ${list.length} authentic item${list.length === 1 ? "" : "s"}`;
 
       if (list.length === 0) {
