@@ -1314,7 +1314,7 @@
       updateCartUI();
     }
 
-    function getCartTotals() {
+    let getCartTotals = function () {
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const minFree = Number(settings.freeDeliveryMin ?? 499);
       const baseFee = Number(settings.deliveryFee ?? 30);
@@ -2766,7 +2766,7 @@
         return alert("Pay Online (UPI) select karne par payment screenshot attach karna zaroori hai. Pehle screenshot attach karein, uske baad hi order place hoga.");
       }
 
-      const { subtotal, deliveryFee, grandTotal } = getCartTotals();
+      const { subtotal, deliveryFee, grandTotal, isLocal: isLocalCart } = getCartTotals();
       const orderCode = "RHB-" + Math.floor(1000 + Math.random() * 9000);
       recordCustomerOrderTracking(orderCode, phone);
 
@@ -2782,6 +2782,7 @@
           total: grandTotal,
           paymentMethod: selectedPaymentMethod,
           paymentScreenshot: uploadedPaymentScreenshot || "",
+          deliveryType: isLocalCart ? "local" : "parcel",
           status: "Order Placed",
           createdAt: serverTimestamp()
         });
@@ -4064,14 +4065,22 @@
     syncCustNotifBadgeAndControls();
     renderCustNotifInbox();
 
-    // Render initial UI immediately
-    applySettingsUI();
-    renderCustomerAccountUI();
-    renderCategoryPills();
-    renderProducts();
-    updateCartUI();
-    syncScreenshotRequirementUI();
-    restartHeroAutoTimer();
+    // Render initial UI immediately and ensure loadingState is cleared
+    try {
+      applySettingsUI();
+      renderCustomerAccountUI();
+      renderCategoryPills();
+      renderProducts();
+      updateCartUI();
+      syncScreenshotRequirementUI();
+      restartHeroAutoTimer();
+    } catch (initErr) {
+      console.error("Initial render warning:", initErr);
+      const ld = document.getElementById("loadingState");
+      if (ld) ld.classList.add("hidden");
+      const pg = document.getElementById("productGrid");
+      if (pg) pg.classList.remove("hidden");
+    }
 
     // Real-time Firestore Listeners
     onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
