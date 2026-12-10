@@ -231,9 +231,10 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload — Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Auto-Upload to Cloudinary — Max 5)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
             </div>
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Or Paste Image URL (Fast / Zero Firestore Size)</label>
@@ -392,9 +393,10 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Upload From Gallery (Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Auto-Upload From Gallery (Max 5)</label>
               <input id="festProdImageFile" type="file" accept="image/*" multiple onchange="handleFestProdImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              <p id="festCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
             </div>
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Ya Pic URL Paste Karein (Fast)</label>
@@ -1349,10 +1351,8 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
     }
-
-
 
     function getDeliveryPartnersList() {
       if (Array.isArray(settings.deliveryPartners) && settings.deliveryPartners.length > 0) {
@@ -1431,7 +1431,6 @@
       settings.deliveryBoy = list[0];
       await setDoc(doc(db, "config", "storeSettings"), settings);
       renderDeliveryPartnersList();
-      renderDeliveryPartnersList();
       refreshDeliveryAppDiagnostics();
       alert(`Delivery Partner "${entry.name}" (${entry.id}) saved!`);
     };
@@ -1506,7 +1505,8 @@
     window.copyDeliveryAppLink = function () {
       const url = new URL("./delivery.html", window.location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
-      alert("Delivery App Link copied:\n" + url);
+      alert("Delivery App Link copied:
+" + url);
     };
 
     window.refreshDeliveryAppDiagnostics = function () {
@@ -1629,6 +1629,26 @@
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    const CLOUDINARY_CLOUD_NAME = "nblaimxr";
+    const CLOUDINARY_UPLOAD_PRESET = "rhb_cosmetic_unsigned";
+
+    async function uploadImageToCloudinary(file) {
+      const compressedDataUrl = await compressImage(file, 900, 0.82);
+      const formData = new FormData();
+      formData.append("file", compressedDataUrl);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        { method: "POST", body: formData }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Cloudinary upload failed");
+      }
+      return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
     }
 
     window.switchAdminTab = function (tab) {
@@ -1840,14 +1860,30 @@
     window.handleProductImageUpload = async function (e) {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
-      for (const f of files) {
-        if (tempProductImages.length >= 5) break;
-        const compressed = await compressImage(f, 650, 0.75);
-        tempProductImages.push(compressed);
+      const statusEl = document.getElementById("prodCloudUploadStatus");
+      const remainingSlots = 5 - tempProductImages.length;
+      if (remainingSlots <= 0) {
+        alert("Maximum 5 photos hi upload ho sakti hain.");
+        e.target.value = "";
+        return;
       }
-      tempProductImage = tempProductImages[0] || "";
-      e.target.value = "";
-      renderAdminMultiImgPreviews();
+      const selected = files.slice(0, remainingSlots);
+      try {
+        for (let i = 0; i < selected.length; i++) {
+          if (statusEl) statusEl.textContent = `⏳ Uploading photo ${i + 1} of ${selected.length} to Cloudinary...`;
+          const cloudUrl = await uploadImageToCloudinary(selected[i]);
+          tempProductImages.push(cloudUrl);
+        }
+        tempProductImage = tempProductImages[0] || "";
+        renderAdminMultiImgPreviews();
+        if (statusEl) statusEl.textContent = `✅ ${selected.length} photo(s) Cloudinary par upload ho gayi!`;
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = `❌ Upload Error: ${err.message}`;
+        alert("Photo upload fail ho gayi: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
     };
 
     window.clearProductImage = function () {
@@ -1855,6 +1891,8 @@
       tempProductImages = [];
       const inp = document.getElementById("prodImageFile");
       if (inp) inp.value = "";
+      const statusEl = document.getElementById("prodCloudUploadStatus");
+      if (statusEl) statusEl.textContent = "";
       renderAdminMultiImgPreviews();
     };
 
@@ -1881,7 +1919,6 @@
       tempAdminShades.splice(idx, 1);
       renderAdminShades();
     };
-
 
     let tempFestProdImages = [];
 
@@ -1953,18 +1990,37 @@
       tempFestProdImages = [];
       const fInp = document.getElementById("festProdImageFile");
       if (fInp) fInp.value = "";
+      const statusEl = document.getElementById("festCloudUploadStatus");
+      if (statusEl) statusEl.textContent = "";
       renderFestProdImgStrip();
     };
 
     window.handleFestProdImageUpload = async function (e) {
       const files = Array.from(e.target.files || []);
-      for (const f of files) {
-        if (tempFestProdImages.length >= 5) break;
-        const comp = await compressImage(f, 650, 0.75);
-        tempFestProdImages.push(comp);
+      if (files.length === 0) return;
+      const statusEl = document.getElementById("festCloudUploadStatus");
+      const remainingSlots = 5 - tempFestProdImages.length;
+      if (remainingSlots <= 0) {
+        alert("Maximum 5 photos hi upload ho sakti hain.");
+        e.target.value = "";
+        return;
       }
-      e.target.value = "";
-      renderFestProdImgStrip();
+      const selected = files.slice(0, remainingSlots);
+      try {
+        for (let i = 0; i < selected.length; i++) {
+          if (statusEl) statusEl.textContent = `⏳ Uploading festival photo ${i + 1} of ${selected.length}...`;
+          const cloudUrl = await uploadImageToCloudinary(selected[i]);
+          tempFestProdImages.push(cloudUrl);
+        }
+        renderFestProdImgStrip();
+        if (statusEl) statusEl.textContent = `✅ ${selected.length} photo(s) Cloudinary par upload ho gayi!`;
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = `❌ Upload Error: ${err.message}`;
+        alert("Festival photo upload fail ho gayi: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
     };
 
     window.addFestProdPhotoFromUrl = function () {
@@ -2322,8 +2378,6 @@
         </div>
       `).join("");
     };
-
-
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
@@ -2831,8 +2885,6 @@
       `).join("");
     }
 
-
-
     window.closePaymentScreenshotModal = function () {
       const m = document.getElementById("paymentScreenshotModal");
       if (m) {
@@ -2981,7 +3033,6 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     };
-
 
     function formatOrderDateTime(ord) {
       try {
