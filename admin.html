@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RHB Cosmatic & Bangles | Owner Admin Panel</title>
+  <title>RHB Cosmatic &amp; Bangles | Owner Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
     <link rel="manifest" id="adminPwaManifestLink" />
   <meta name="theme-color" content="#3B0918" />
@@ -91,16 +92,16 @@
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <div>
         <h1 class="brand-serif text-xl sm:text-2xl font-bold text-[#F3E5AB] leading-tight">RHB Admin Panel</h1>
-        <p class="text-[11px] text-rose-200/75">Live Firebase Cloud Sync • Catalog, Brands, Banners &amp; Orders</p>
+        <p class="text-[11px] text-rose-200/75">Live Firebase Cloud Sync &bull; Catalog, Brands, Banners &amp; Orders</p>
       </div>
       <div class="flex items-center gap-2">
         <button id="adminNotifBellBtn" type="button" onclick="toggleAdminNotifDrawer()" title="Order Alerts & Notifications"
           class="relative px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-xs font-extrabold border border-[#D4AF37]/35 flex items-center gap-1">
-          <span>🔔</span>
+          <span>&#128276;</span>
           <span id="adminNotifBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#2A0711] text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
         </button>
         <a href="./index.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-xs font-bold border border-[#D4AF37]/30">
-          Customer Store ↗
+          Customer Store &#8599;
         </a>
         <button id="lockAdminBtn" type="button" onclick="lockAdminSession()" class="hidden px-3 py-1.5 rounded-full bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-500/30">
           Lock
@@ -111,7 +112,7 @@
     <!-- Top Slide-Down Alert Banner -->
     <div id="adminNotifToastBanner" class="hidden max-w-5xl mx-auto mt-2.5 bg-[#3B0918] border border-amber-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2.5">
       <div onclick="handleAdminToastClick()" class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
-        <span id="adminNotifToastIcon" class="w-8 h-8 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-sm flex items-center justify-center shrink-0">🛍️</span>
+        <span id="adminNotifToastIcon" class="w-8 h-8 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-sm flex items-center justify-center shrink-0">&#128717;&#65039;</span>
         <div class="min-w-0">
           <p id="adminNotifToastTitle" class="text-xs font-extrabold text-[#F3E5AB] truncate">New Order Alert</p>
           <p id="adminNotifToastSub" class="text-[11px] text-rose-100/90 truncate">Customer placed a new order</p>
@@ -150,8 +151,7 @@
 
       <div id="adminNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
     </div>
-    </div>
-  </header>
+  </div>
 
   <main class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 flex-1">
     <!-- Password Lock Screen -->
@@ -164,7 +164,7 @@
           class="w-full bg-[#16050A] border border-[#D4AF37]/40 rounded-xl px-4 py-3 text-center text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
         <p id="adminLockError" class="hidden text-xs text-rose-400 font-bold">Incorrect password. Please try again.</p>
         <button type="submit" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm shadow">
-          Unlock Admin Panel →
+          Unlock Admin Panel &rarr;
         </button>
       </form>
     </div>
@@ -179,13 +179,13 @@
               <button type="button" onclick="openStatsAdjustModal('revenue')" title="Edit Revenue Adjustment"
                 class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-extrabold text-[#F3E5AB] border border-[#D4AF37]/30">Edit</button>
             </div>
-            <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">₹0</p>
+            <p id="statRevenue" class="text-lg sm:text-xl font-extrabold text-[#F3E5AB] mt-0.5">&#8377;0</p>
             <p id="statRevenueSub" class="hidden text-[9px] text-amber-200/80 truncate mt-0.5"></p>
           </div>
           <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/35 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1">
               <button type="button" onclick="openOrdersWithFilter('All')" class="text-left text-[10px] uppercase text-rose-200/70 hover:text-white">
-                Total Orders ↗
+                Total Orders &#8599;
               </button>
               <button type="button" onclick="openStatsAdjustModal('orders')" title="Edit Order Count Adjustment"
                 class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-extrabold text-[#F3E5AB] border border-[#D4AF37]/30">Edit</button>
@@ -197,7 +197,7 @@
           </div>
           <button type="button" onclick="switchAdminTab('catalog')"
             class="text-left bg-[#240710] hover:bg-[#320A17] p-3 rounded-2xl border border-[#D4AF37]/25 transition flex flex-col justify-between">
-            <p class="text-[10px] uppercase text-rose-200/70">Live Items ↗</p>
+            <p class="text-[10px] uppercase text-rose-200/70">Live Items &#8599;</p>
             <p id="statProducts" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
           </button>
         </div>
@@ -205,17 +205,17 @@
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="openOrdersWithFilter('Pending')"
             class="text-left bg-[#240710]/90 hover:bg-[#320A17] px-3 py-2 rounded-xl border border-amber-400/30 flex items-center justify-between">
-            <span class="text-[10px] font-bold text-amber-200">⏳ New / Pending</span>
+            <span class="text-[10px] font-bold text-amber-200">&#9203; New / Pending</span>
             <span id="statOrdersPending" class="text-xs font-extrabold text-amber-300">0</span>
           </button>
           <button type="button" onclick="openOrdersWithFilter('Delivered')"
             class="text-left bg-[#240710]/90 hover:bg-[#320A17] px-3 py-2 rounded-xl border border-emerald-400/30 flex items-center justify-between">
-            <span class="text-[10px] font-bold text-emerald-200">✅ Delivered</span>
+            <span class="text-[10px] font-bold text-emerald-200">&#9989; Delivered</span>
             <span id="statOrdersDelivered" class="text-xs font-extrabold text-emerald-300">0</span>
           </button>
           <button type="button" onclick="openOrdersWithFilter('Cancelled')"
             class="text-left bg-[#240710]/90 hover:bg-[#320A17] px-3 py-2 rounded-xl border border-rose-400/30 flex items-center justify-between">
-            <span class="text-[10px] font-bold text-rose-200">❌ Cancelled</span>
+            <span class="text-[10px] font-bold text-rose-200">&#10060; Cancelled</span>
             <span id="statOrdersCancelled" class="text-xs font-extrabold text-rose-300">0</span>
           </button>
         </div>
@@ -223,13 +223,13 @@
 
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
-        <button type="button" onclick="switchAdminTab('festprod')" id="tabBtnFestprod" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎪 Festival Season Product</button>
-        <button type="button" onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🏷️ Brands &amp; Logos</button>
-        <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🎨 Home Banners (5 Pages)</button>
+        <button type="button" onclick="switchAdminTab('festprod')" id="tabBtnFestprod" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127914; Festival Season Product</button>
+        <button type="button" onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127991;&#65039; Brands &amp; Logos</button>
+        <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127912; Home Banners (5 Pages)</button>
         <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
         <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
         <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
-        <button type="button" onclick="switchAdminTab('delivery')" id="tabBtnDelivery" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">🛵 Delivery Boy</button>
+        <button type="button" onclick="switchAdminTab('delivery')" id="tabBtnDelivery" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#128757; Delivery Boy</button>
       </div>
 
       <!-- TAB 1: Upload / Edit Product -->
@@ -244,6 +244,10 @@
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Product Title *</label>
               <input id="prodName" required type="text" placeholder="e.g. Velvet Bridal Chooda Set" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Shortcut Code / SKU (Auto-Generated if Blank)</label>
+              <input id="prodSkuCode" type="text" placeholder="e.g. RHB-101 / LAK-LIP-01" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-amber-200 font-mono uppercase" />
             </div>
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Category *</label>
@@ -261,11 +265,11 @@
               </div>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (₹) *</label>
-              <input id="prodPrice" required type="number" min="1" placeholder="199 (<=99 auto joins ₹99 Store)" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (&#8377;) *</label>
+              <input id="prodPrice" required type="number" min="1" placeholder="199 (<=99 auto joins \u20b999 Store)" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Original MRP (₹)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Original MRP (&#8377;)</label>
               <input id="prodMrp" type="number" min="1" placeholder="299" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
@@ -280,7 +284,7 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload — Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload &mdash; Max 5)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
               <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
@@ -349,7 +353,7 @@
               </div>
               <div>
                 <label class="text-[10px] font-semibold text-rose-200/75">Or Type Brand Name</label>
-                <input id="specBrand" type="text" placeholder="e.g. Lakmé, RHB Bridal" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="specBrand" type="text" placeholder="e.g. Lakm&#233;, RHB Bridal" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
               </div>
             </div>
             <div id="dynamicCategorySpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -381,7 +385,7 @@
             <div class="flex items-center gap-2">
               <button type="button" id="festProdActiveToggleBtn" onclick="toggleFestProdUploadStatus()"
                 class="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow">
-                ● ON (Live in Season)
+                &#9679; ON (Live in Season)
               </button>
               <button type="button" onclick="resetFestivalSeasonProductForm()" class="text-xs text-rose-300 underline">Reset</button>
             </div>
@@ -412,7 +416,7 @@
             </div>
             <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Product Title *</label>
-              <input id="festProdName" required type="text" placeholder="e.g. Puja Special Alta & Chooda Set"
+              <input id="festProdName" required type="text" placeholder="e.g. Puja Special Alta &amp; Chooda Set"
                 class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
@@ -420,12 +424,12 @@
               <select id="festProdCategory" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (₹) *</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (&#8377;) *</label>
               <input id="festProdPrice" required type="number" min="1" placeholder="299"
                 class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Original MRP (₹)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Original MRP (&#8377;)</label>
               <input id="festProdMrp" type="number" min="1" placeholder="499"
                 class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
@@ -533,7 +537,7 @@
             <span class="text-[11px] font-extrabold text-[#F3E5AB]">Store Page Visibility:</span>
             <button type="button" id="toggleSlideEnabledBtn" onclick="toggleCurrentSlideEnabled()"
               class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow">
-              ● ON (Visible on Store)
+              &#9679; ON (Visible on Store)
             </button>
           </div>
           <div class="space-y-1.5">
@@ -571,7 +575,7 @@
               <label class="text-[11px] font-semibold text-rose-200/80">Gold Button Opens Which Section?</label>
               <select id="editSlideAction" onchange="updateAdminSlidePreview()" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
                 <option value="catalog">All Products Catalog</option>
-                <option value="99 Store">₹99 &amp; Under Store</option>
+                <option value="99 Store">&#8377;99 &amp; Under Store</option>
                 <option value="Bridal Special">Bridal Special Collection</option>
                 <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
                 <option value="Gifts & Combos">Gifts &amp; Combos</option>
@@ -591,7 +595,7 @@
         <div class="bg-[#240710] p-4 rounded-2xl border border-amber-400/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">🎪 Festival Offer Banners (Only 2 Slots • ON / OFF)</h4>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">&#127914; Festival Offer Banners (Only 2 Slots &bull; ON / OFF)</h4>
               <p class="text-[11px] text-rose-200/75">Festival aane par hi ON rakhein, baaki time OFF rakhein. Blinkit jaisa festive artwork / photo background ke saath.</p>
             </div>
             <div class="flex gap-1.5">
@@ -605,11 +609,11 @@
           <div class="flex items-center justify-between gap-2 bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25">
             <div>
               <p id="festSlotActiveLabel" class="text-xs font-extrabold text-white">Festival Banner 1</p>
-              <p class="text-[10px] text-rose-200/70">Default OFF rehta hai — festival time mein ON karein</p>
+              <p class="text-[10px] text-rose-200/70">Default OFF rehta hai &mdash; festival time mein ON karein</p>
             </div>
             <button type="button" id="toggleFestBannerBtn" onclick="toggleCurrentFestivalSlot()"
               class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 text-rose-200 border border-rose-400/40">
-              ○ OFF (Hidden)
+              &#9675; OFF (Hidden)
             </button>
           </div>
 
@@ -620,12 +624,12 @@
               <label class="text-[11px] font-semibold text-rose-200/80">Festival / Season Artwork Style</label>
               <select id="festArtSelect" onchange="handleFestivalArtChange(this.value)"
                 class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
-                <option value="durga_puja">🔱 Durga Puja / Navratri</option>
-                <option value="diwali">🪔 Diwali / Dhanteras</option>
-                <option value="teej_karwa">🌙 Teej &amp; Karwa Chauth</option>
-                <option value="holi">🎨 Holi Festive Rang</option>
-                <option value="feb_valentine">💕 Feb Valentine / Rose Special</option>
-                <option value="shaadi_bridal">💍 Shaadi / Bridal Season</option>
+                <option value="durga_puja">&#128305; Durga Puja / Navratri</option>
+                <option value="diwali">&#129684; Diwali / Dhanteras</option>
+                <option value="teej_karwa">&#127769; Teej &amp; Karwa Chauth</option>
+                <option value="holi">&#127912; Holi Festive Rang</option>
+                <option value="feb_valentine">&#128149; Feb Valentine / Rose Special</option>
+                <option value="shaadi_bridal">&#128141; Shaadi / Bridal Season</option>
               </select>
             </div>
             <div>
@@ -645,7 +649,7 @@
                 <option value="Bridal Special">Bridal Special Collection</option>
                 <option value="Gifts & Combos">Gifts &amp; Combos</option>
                 <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
-                <option value="99 Store">₹99 &amp; Under Store</option>
+                <option value="99 Store">&#8377;99 &amp; Under Store</option>
                 <option value="catalog">All Products Catalog</option>
               </select>
             </div>
@@ -679,6 +683,44 @@
 
       <!-- TAB CATALOG -->
       <div id="adminTabCatalog" class="hidden space-y-4">
+        <!-- Stock Health & Low Stock Alert Bar -->
+        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Live Store Inventory &amp; Stock Alerts</h4>
+              <p class="text-[11px] text-rose-200/75">Filter by Low Stock, Company/Brand, or search by Shortcut Code (SKU)</p>
+            </div>
+            <button type="button" onclick="resetCatalogFilters()" id="catResetFilterBtn"
+              class="hidden px-3 py-1 rounded-full bg-rose-950 text-rose-200 border border-rose-500/30 text-[11px] font-bold">
+              Reset Filters &times;
+            </button>
+          </div>
+
+          <!-- Stock Filter Pills -->
+          <div id="adminCatalogStockPills" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <!-- Instant Search by Shortcut Code / Name / Brand -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="adminCatalogSearchInput" oninput="renderAdminProducts()" type="text"
+              placeholder="Search shortcut code (e.g. RHB-101), product name, category or brand..."
+              class="flex-1 bg-[#16050A] border border-[#D4AF37]/35 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+          </div>
+
+          <!-- Company / Brand Shortcut Strip -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#F3E5AB]">&#127970; Filter by Company / Brand:</p>
+            <div id="adminCatalogBrandPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Showing Products (<span id="adminProdCount">0</span>)</h4>
+            <span class="text-[10px] text-rose-200/65">Tap + / - to adjust stock instantly</span>
+          </div>
+          <div id="adminProductList" class="space-y-2"></div>
+        </div>
+
         <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Manage Category Sub-Types</h4>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -687,10 +729,6 @@
             <button type="button" onclick="addSubTypeFromManager()" class="gold-gradient text-[#2A0711] font-extrabold px-4 py-2 rounded-xl text-xs">+ Add Variety</button>
           </div>
           <div id="subTypesBadgeList" class="flex flex-wrap gap-1.5 pt-1"></div>
-        </div>
-        <div class="space-y-2">
-          <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Live Store Inventory (<span id="adminProdCount">0</span>)</h4>
-          <div id="adminProductList" class="space-y-2"></div>
         </div>
       </div>
 
@@ -714,7 +752,7 @@
           </div>
           <div>
             <label class="text-[11px] font-semibold text-rose-200/80">Header Tagline</label>
-            <input id="setStoreTagline" type="text" placeholder="BHAGALPUR • BRIDAL & BEAUTY STORE" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="setStoreTagline" type="text" placeholder="BHAGALPUR &bull; BRIDAL &amp; BEAUTY STORE" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
             <label class="text-[11px] font-semibold text-rose-200/80">Owner WhatsApp / Call Number (with 91)</label>
@@ -730,11 +768,11 @@
               class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Free Delivery Above (₹)</label>
+            <label class="text-[11px] font-semibold text-rose-200/80">Free Delivery Above (&#8377;)</label>
             <input id="setFreeDeliveryMin" type="number" min="0" placeholder="499" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Delivery Charge Below Limit (₹)</label>
+            <label class="text-[11px] font-semibold text-rose-200/80">Delivery Charge Below Limit (&#8377;)</label>
             <input id="setDeliveryFee" type="number" min="0" placeholder="30" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
@@ -743,7 +781,7 @@
           </div>
           <div>
             <label class="text-[11px] font-semibold text-rose-200/80">Shop Timings</label>
-            <input id="setShopHours" type="text" placeholder="10:00 AM – 9:00 PM (All Days)" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="setShopHours" type="text" placeholder="10:00 AM &ndash; 9:00 PM (All Days)" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
             <label class="text-[11px] font-semibold text-rose-200/80">Instagram Page Link</label>
@@ -756,6 +794,36 @@
           <div>
             <label class="text-[11px] font-semibold text-rose-200/80">Store PIN (Legacy)</label>
             <input id="setAdminPin" type="text" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <!-- Bhagalpur Local Delivery Pincodes & Areas Config -->
+        <div class="bg-[#16050A] p-3.5 rounded-2xl border border-amber-400/35 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <p class="text-xs font-extrabold text-[#F3E5AB]">&#128757; Bhagalpur Local Delivery Pincodes &amp; Areas (Same-Day / Tomorrow)</p>
+            <span class="text-[10px] text-emerald-300 font-bold">Other pincodes auto-switch to Parcel</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] font-semibold text-rose-200/80">Local Delivery Pincodes (Comma Separated)</label>
+              <input id="setLocalPincodes" type="text" placeholder="812001, 812002, 812003, 812004, 812005, 812006, 812007, 812010, 813210"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white font-mono" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-rose-200/80">Local Delivery Areas / Mohallas (Comma Separated)</label>
+              <input id="setLocalAreas" type="text" placeholder="Adampur, Khalifabagh, Tilkamanjhi, Zero Mile, Nathnagar, Sabour, Barari, Khanjarpur, Mundichak, Bhikhanpur"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-rose-200/80">Outside Parcel / Courier Charge (&#8377;)</label>
+              <input id="setParcelFee" type="number" min="0" placeholder="60"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-rose-200/80">Local Express Delivery Speed Text</label>
+              <input id="setLocalEtaText" type="text" placeholder="Same-Day / Tomorrow Local Delivery"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
           </div>
         </div>
         <div id="settingsQrPreviewBox" class="hidden flex items-center gap-3 bg-[#16050A] p-3 rounded-xl border border-[#D4AF37]/25">
@@ -782,7 +850,7 @@
             <div class="flex items-center gap-2">
               <a href="./delivery.html" target="_blank" rel="noopener"
                 class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold shadow">
-                Open Delivery App ↗
+                Open Delivery App &#8599;
               </a>
               <button type="button" onclick="copyDeliveryAppLink()"
                 class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F3E5AB] border border-[#D4AF37]/30 text-[11px] font-bold">
@@ -793,7 +861,7 @@
 
           <!-- Create / Edit Delivery Boy ID & PIN -->
           <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-3">
-            <p class="text-xs font-extrabold text-[#F3E5AB]">🪪 Delivery Boy ID &amp; Login PIN</p>
+            <p class="text-xs font-extrabold text-[#F3E5AB]">&#129706; Delivery Boy ID &amp; Login PIN</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label class="text-[10px] font-semibold text-rose-200/80">Delivery Boy ID *</label>
@@ -831,16 +899,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" onclick="saveDeliveryBoyCredentials()"
                 class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
-                💾 Save Primary Rider ID &amp; PIN
+                &#128190; Save Primary Rider ID &amp; PIN
               </button>
               <button type="button" onclick="addDeliveryPartnerToList()"
                 class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-xs shadow">
-                ➕ Add Delivery Partner (Future List)
+                &#10133; Add Delivery Partner (Future List)
               </button>
             </div>
             <div id="deliveryPartnersListWrap" class="space-y-2 pt-2 border-t border-[#D4AF37]/20">
               <div class="flex items-center justify-between">
-                <p class="text-[11px] font-extrabold text-[#F3E5AB]">👥 Saved Delivery Partners (<span id="delPartnersCount">0</span>)</p>
+                <p class="text-[11px] font-extrabold text-[#F3E5AB]">&#128101; Saved Delivery Partners (<span id="delPartnersCount">0</span>)</p>
                 <span class="text-[10px] text-rose-200/65">Add more riders anytime</span>
               </div>
               <div id="deliveryPartnersList" class="space-y-2"></div>
@@ -851,12 +919,12 @@
           <div class="bg-[#16050A] p-3.5 rounded-2xl border border-emerald-500/30 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-extrabold text-emerald-300">🩺 Delivery App Live Condition Check</p>
+                <p class="text-xs font-extrabold text-emerald-300">&#129658; Delivery App Live Condition Check</p>
                 <p class="text-[10px] text-rose-200/70">See real-time readiness of orders, GPS map links, COD collection &amp; rider login</p>
               </div>
               <button type="button" onclick="refreshDeliveryAppDiagnostics()"
                 class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3E5AB]">
-                ↻ Check Now
+                &#8635; Check Now
               </button>
             </div>
             <div id="deliveryAppConditionGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
@@ -867,7 +935,7 @@
           <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-extrabold text-[#F3E5AB]">📱 Delivery Boy App Live Preview</p>
+                <p class="text-xs font-extrabold text-[#F3E5AB]">&#128241; Delivery Boy App Live Preview</p>
                 <p class="text-[10px] text-rose-200/70">See how the delivery boy app looks right now (with sample/live order preview)</p>
               </div>
               <button type="button" onclick="toggleDeliveryEmbeddedPreview()" id="toggleDelPreviewBtn"
@@ -900,16 +968,16 @@
       <div class="p-4 overflow-y-auto space-y-4 text-xs">
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="switchStatsMode('adjust')" id="statsModeBtnAdjust"
-            class="py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs">✏️ Adjust Totals (+/- or Set)</button>
+            class="py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs">&#9999;&#65039; Adjust Totals (+/- or Set)</button>
           <button type="button" onclick="switchStatsMode('manualOrder')" id="statsModeBtnManual"
-            class="py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/30 font-bold text-xs">➕ Add Manual Order</button>
+            class="py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/30 font-bold text-xs">&#10133; Add Manual Order</button>
         </div>
 
         <div id="statsModeAdjustPanel" class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-3">
           <div class="grid grid-cols-2 gap-2.5 text-center">
             <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
               <p class="text-[10px] text-rose-200/70">Live Firestore Revenue</p>
-              <p id="rawFirestoreRevenueText" class="text-sm font-extrabold text-emerald-400 mt-0.5">₹0</p>
+              <p id="rawFirestoreRevenueText" class="text-sm font-extrabold text-emerald-400 mt-0.5">&#8377;0</p>
             </div>
             <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
               <p class="text-[10px] text-rose-200/70">Live Firestore Orders</p>
@@ -918,7 +986,7 @@
           </div>
 
           <div>
-            <label class="text-[11px] font-semibold text-rose-200/85">Revenue Adjustment (₹) — Positive adds, Negative subtracts</label>
+            <label class="text-[11px] font-semibold text-rose-200/85">Revenue Adjustment (&#8377;) &mdash; Positive adds, Negative subtracts</label>
             <input id="adjRevenueOffsetInput" type="number" step="1" placeholder="e.g. 500 or -100"
               class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             <div class="flex gap-1.5 mt-1.5">
@@ -928,7 +996,7 @@
           </div>
 
           <div>
-            <label class="text-[11px] font-semibold text-rose-200/85">Orders Count Adjustment — Positive adds, Negative subtracts</label>
+            <label class="text-[11px] font-semibold text-rose-200/85">Orders Count Adjustment &mdash; Positive adds, Negative subtracts</label>
             <input id="adjOrdersOffsetInput" type="number" step="1" placeholder="e.g. 2 or -1"
               class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             <div class="flex gap-1.5 mt-1.5">
@@ -958,7 +1026,7 @@
               <input id="manOrdItemName" type="text" placeholder="e.g. Bridal Chooda Set" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[10px] text-rose-200/75">Amount (₹) *</label>
+              <label class="text-[10px] text-rose-200/75">Amount (&#8377;) *</label>
               <input id="manOrdTotal" type="number" min="1" placeholder="499" class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
@@ -985,7 +1053,7 @@
         <div class="pt-1 flex justify-between items-center text-[11px]">
           <span class="text-rose-200/70">Want to edit or delete individual orders?</span>
           <button type="button" onclick="closeStatsAdjustModal(); openOrdersWithFilter('All');" class="text-[#F3E5AB] font-extrabold underline">
-            Open Customer Orders →
+            Open Customer Orders &rarr;
           </button>
         </div>
       </div>
@@ -1018,7 +1086,7 @@
             <input id="editOrdAddress" type="text" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
-            <label class="text-[10px] text-rose-200/80">Order Total Amount (₹) *</label>
+            <label class="text-[10px] text-rose-200/80">Order Total Amount (&#8377;) *</label>
             <input id="editOrdTotal" type="number" min="0" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div>
@@ -1035,10 +1103,10 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" onclick="deleteSingleOrderFromModal()" class="py-2.5 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-500/40 font-extrabold text-xs">
-            🗑 Delete Order
+            &#128465; Delete Order
           </button>
           <button type="button" onclick="saveEditedOrder()" class="py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">
-            💾 Save Changes
+            &#128190; Save Changes
           </button>
         </div>
       </div>
@@ -1073,11 +1141,11 @@
       <div class="p-3.5 bg-[#16050A] border-t border-[#D4AF37]/30 grid grid-cols-2 gap-2.5">
         <button type="button" id="adminDownloadInvoiceBtn"
           class="py-3 rounded-2xl bg-[#2874f0] hover:bg-blue-700 text-white font-extrabold text-xs shadow">
-          ⬇ Download Bill Invoice
+          &#11015; Download Bill Invoice
         </button>
         <button type="button" id="adminPrintInvoiceBtn"
           class="py-3 rounded-2xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">
-          🖨️ Print / Save PDF
+          &#128424;&#65039; Print / Save PDF
         </button>
       </div>
     </div>
@@ -1120,24 +1188,24 @@
     const db = getFirestore(app);
 
     const CATEGORIES = [
-      { id: "All", name: "All Items", icon: "✨" },
-      { id: "99 Store", name: "₹99 Store", icon: "🏷️" },
-      { id: "Bangles & Chooda", name: "Bangles & Chooda", icon: "⭕" },
-      { id: "Bridal Special", name: "Bridal Special", icon: "👰" },
-      { id: "Lipsticks & Gloss", name: "Lipsticks & Gloss", icon: "💄" },
-      { id: "Face & Foundation", name: "Face & Foundation", icon: "🧴" },
-      { id: "Eye Makeup", name: "Eye Makeup", icon: "👁️" },
-      { id: "Artificial Jewellery", name: "Artificial Jewellery", icon: "📿" },
-      { id: "Earrings & Jhumka", name: "Earrings & Jhumka", icon: "✨" },
-      { id: "Skin Care", name: "Skin Care", icon: "🌿" },
-      { id: "Hair Care", name: "Hair Care", icon: "💇‍♀️" },
-      { id: "Nails & Mehndi", name: "Nails & Mehndi", icon: "💅" },
-      { id: "Perfume & Deo", name: "Perfume & Deo", icon: "🌸" },
-      { id: "Gifts & Combos", name: "Gifts & Combos", icon: "🎁" }
+      { id: "All", name: "All Items", icon: "&#10024;" },
+      { id: "99 Store", name: "&#8377;99 Store", icon: "&#127991;&#65039;" },
+      { id: "Bangles & Chooda", name: "Bangles & Chooda", icon: "&#11093;" },
+      { id: "Bridal Special", name: "Bridal Special", icon: "&#128112;" },
+      { id: "Lipsticks & Gloss", name: "Lipsticks & Gloss", icon: "&#128132;" },
+      { id: "Face & Foundation", name: "Face & Foundation", icon: "&#129524;" },
+      { id: "Eye Makeup", name: "Eye Makeup", icon: "&#128065;&#65039;" },
+      { id: "Artificial Jewellery", name: "Artificial Jewellery", icon: "&#128255;" },
+      { id: "Earrings & Jhumka", name: "Earrings & Jhumka", icon: "&#10024;" },
+      { id: "Skin Care", name: "Skin Care", icon: "&#127807;" },
+      { id: "Hair Care", name: "Hair Care", icon: "&#128135;&#8205;&#9792;&#65039;" },
+      { id: "Nails & Mehndi", name: "Nails & Mehndi", icon: "&#128133;" },
+      { id: "Perfume & Deo", name: "Perfume & Deo", icon: "&#127800;" },
+      { id: "Gifts & Combos", name: "Gifts & Combos", icon: "&#127873;" }
     ];
 
     const DEFAULT_SUBTYPES = {
-      "99 Store": ["Under ₹49 Deals", "₹50 – ₹79 Picks", "₹80 – ₹99 Bestsellers"],
+      "99 Store": ["Under &#8377;49 Deals", "&#8377;50 &ndash; &#8377;79 Picks", "&#8377;80 &ndash; &#8377;99 Bestsellers"],
       "Bangles & Chooda": ["Bridal Chooda Set", "Glass Bangles", "Velvet Bangles", "Kundan & Rajwadi Kada", "AD Diamond Bangles", "Lakh & Seep Chooda", "Silk Thread Bangles"],
       "Bridal Special": ["Dulhan Complete Set", "Bridal Kaleere", "Bridal Nath & Maang Tikka", "Bridal Makeup Kit"],
       "Lipsticks & Gloss": ["Liquid Matte Lipstick", "Bullet Creamy Lipstick", "Lip Gloss & Tint", "Lip Liner"],
@@ -1155,50 +1223,50 @@
     const DEFAULT_BANNERS = [
       {
         theme: "maroon-gradient",
-        badge: "FREE DELIVERY ABOVE ₹499 • SAME-DAY DISPATCH",
+        badge: "FREE DELIVERY ABOVE &#8377;499 &bull; SAME-DAY DISPATCH",
         title: "Sparkle & Glow This Season",
-        subtitle: "Free Home Delivery in Bhagalpur on Orders Above ₹499 • Authentic Cosmetics & Bridal Bangles",
-        btnText: "Shop Collection →",
+        subtitle: "Free Home Delivery in Bhagalpur on Orders Above &#8377;499 &bull; Authentic Cosmetics & Bridal Bangles",
+        btnText: "Shop Collection &rarr;",
         action: "catalog",
         secText: "Track Order",
         secAction: "trackOrder"
       },
       {
         theme: "royal-plum-gradient",
-        badge: "BUDGET STEALS • ITEMS UNDER ₹99",
-        title: "The ₹99 & Under Store",
+        badge: "BUDGET STEALS &bull; ITEMS UNDER &#8377;99",
+        title: "The &#8377;99 & Under Store",
         subtitle: "Jhumkas, Lipsticks, Kajal, Nail Paints & Daily Beauty Essentials at Unbeatable Prices",
-        btnText: "Explore ₹99 Store →",
+        btnText: "Explore &#8377;99 Store &rarr;",
         action: "99 Store",
         secText: "All Items",
         secAction: "catalog"
       },
       {
         theme: "bridal-wine-gradient",
-        badge: "WEDDING & FESTIVE SPECIAL • CUSTOM SIZES",
+        badge: "WEDDING & FESTIVE SPECIAL &bull; CUSTOM SIZES",
         title: "Royal Bridal Chooda & Combos",
         subtitle: "Handpicked Rajwadi Kundan Bangles, Dulhan Sets & Luxury Gift Hampers",
-        btnText: "Bridal Collection →",
+        btnText: "Bridal Collection &rarr;",
         action: "Bridal Special",
         secText: "Bangles & Chooda",
         secAction: "Bangles & Chooda"
       },
       {
         theme: "emerald-luxe-gradient",
-        badge: "FESTIVE GIFTING • READY TO GIFT BOXES",
+        badge: "FESTIVE GIFTING &bull; READY TO GIFT BOXES",
         title: "Makeup & Jewellery Gift Combos",
         subtitle: "Curated Beauty & Bangle Hampers for Weddings, Karwa Chauth & Special Occasions",
-        btnText: "View Gift Combos →",
+        btnText: "View Gift Combos &rarr;",
         action: "Gifts & Combos",
         secText: "Lipsticks & Gloss",
         secAction: "Lipsticks & Gloss"
       },
       {
         theme: "heritage-gold-gradient",
-        badge: "ABOUT OUR STORE • DIRECT OWNER SUPPORT",
+        badge: "ABOUT OUR STORE &bull; DIRECT OWNER SUPPORT",
         title: "RHB Cosmatic & Bangles",
-        subtitle: "Main Market, Bhagalpur, Bihar • 10:00 AM – 9:00 PM (All Days)",
-        btnText: "My Shop Details →",
+        subtitle: "Main Market, Bhagalpur, Bihar &bull; 10:00 AM &ndash; 9:00 PM (All Days)",
+        btnText: "My Shop Details &rarr;",
         action: "shopDetails",
         secText: "Chat on WhatsApp",
         secAction: "whatsapp"
@@ -1206,14 +1274,14 @@
     ];
 
     const DEFAULT_BRANDS = [
-      { name: "RHB Bridal", logo: "", icon: "👑" },
-      { name: "Lakmé", logo: "", icon: "💄" },
-      { name: "Maybelline", logo: "", icon: "✨" },
-      { name: "Swiss Beauty", logo: "", icon: "🌸" },
-      { name: "Mamaearth", logo: "", icon: "🌿" },
-      { name: "SUGAR", logo: "", icon: "💋" },
-      { name: "FACES CANADA", logo: "", icon: "💎" },
-      { name: "Blue Heaven", logo: "", icon: "🦋" }
+      { name: "RHB Bridal", logo: "", icon: "&#128081;" },
+      { name: "Lakm&#233;", logo: "", icon: "&#128132;" },
+      { name: "Maybelline", logo: "", icon: "&#10024;" },
+      { name: "Swiss Beauty", logo: "", icon: "&#127800;" },
+      { name: "Mamaearth", logo: "", icon: "&#127807;" },
+      { name: "SUGAR", logo: "", icon: "&#128139;" },
+      { name: "FACES CANADA", logo: "", icon: "&#128142;" },
+      { name: "Blue Heaven", logo: "", icon: "&#129419;" }
     ];
 
     const CATEGORY_SPEC_SCHEMAS = {
@@ -1346,7 +1414,7 @@
         fields: [
           { key: "fragranceType", label: "Fragrance Family / Notes *", placeholder: "e.g. Floral & Vanilla, Woody Musk, Rose & Oud" },
           { key: "concentration", label: "Type *", placeholder: "e.g. Eau De Parfum (EDP), Body Mist, Deo Spray" },
-          { key: "stayPower", label: "Longevity *", placeholder: "e.g. Long Lasting 8–12 Hours" },
+          { key: "stayPower", label: "Longevity *", placeholder: "e.g. Long Lasting 8&ndash;12 Hours" },
           { key: "qty", label: "Net Volume *", placeholder: "e.g. 50 ml / 100 ml / 150 ml" },
           { key: "idealFor", label: "Ideal For", placeholder: "e.g. Women, Men, Unisex" }
         ]
@@ -1384,8 +1452,8 @@
       freeDeliveryMin: 499,
       deliveryFee: 30,
       physicalAddress: "Main Market, Bhagalpur, Bihar",
-      shopHours: "10:00 AM – 9:00 PM (All Days)",
-      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
+      shopHours: "10:00 AM &ndash; 9:00 PM (All Days)",
+      tagline: "BHAGALPUR &bull; BRIDAL & BEAUTY STORE",
       instagramUrl: "https://instagram.com",
       facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
@@ -1429,7 +1497,7 @@
         <div class="flex items-center justify-between gap-2 bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/25 text-xs">
           <div class="min-w-0">
             <p class="font-extrabold text-white truncate">${p.name || "Rider"} <span class="text-[10px] text-[#F3E5AB]">(${p.id || "RHB-DEL"})</span></p>
-            <p class="text-[10px] text-rose-200/75 truncate">PIN: <b>${p.pin || "—"}</b> • ${p.zone || "Bhagalpur Local"}${p.phone ? " • 📞 " + p.phone : ""}</p>
+            <p class="text-[10px] text-rose-200/75 truncate">PIN: <b>${p.pin || "&mdash;"}</b> &bull; ${p.zone || "Bhagalpur Local"}${p.phone ? " &bull; &#128222; " + p.phone : ""}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="toggleDeliveryPartnerActive(${idx})"
@@ -1570,7 +1638,7 @@
       grid.innerHTML = `
         <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
           <p class="text-[9px] uppercase text-rose-200/70">Rider ID Status</p>
-          <p class="text-xs font-extrabold mt-0.5 ${riderReady ? "text-emerald-400" : "text-rose-400"}">${riderReady ? "Active ✓" : "Disabled"}</p>
+          <p class="text-xs font-extrabold mt-0.5 ${riderReady ? "text-emerald-400" : "text-rose-400"}">${riderReady ? "Active &#10003;" : "Disabled"}</p>
         </div>
         <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
           <p class="text-[9px] uppercase text-rose-200/70">Pending Deliveries</p>
@@ -1582,13 +1650,13 @@
         </div>
         <div class="bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/20">
           <p class="text-[9px] uppercase text-rose-200/70">COD To Collect</p>
-          <p class="text-xs font-extrabold text-emerald-400 mt-0.5">₹${codTotal}</p>
+          <p class="text-xs font-extrabold text-emerald-400 mt-0.5">&#8377;${codTotal}</p>
         </div>
       `;
 
       const statusText = riderReady
-        ? `Condition: <b>Healthy &amp; Connected</b> • Rider ID: <b>${dbCfg.id || "RHB-DEL-01"}</b> • PIN: <b>${dbCfg.pin || "4321"}</b> • ${activeDelOrders.length} active orders synced from Firestore.`
-        : `Condition: <b>Rider Access Paused</b> • Enable access or set PIN above so delivery boy can log in.`;
+        ? `Condition: <b>Healthy &amp; Connected</b> &bull; Rider ID: <b>${dbCfg.id || "RHB-DEL-01"}</b> &bull; PIN: <b>${dbCfg.pin || "4321"}</b> &bull; ${activeDelOrders.length} active orders synced from Firestore.`
+        : `Condition: <b>Rider Access Paused</b> &bull; Enable access or set PIN above so delivery boy can log in.`;
       sumEl.innerHTML = statusText;
     };
 
@@ -1750,7 +1818,7 @@
         ]
       };
       const badge = document.getElementById("dynamicSpecBadge");
-      if (badge) badge.textContent = subType ? `${cat} • ${subType}` : cat;
+      if (badge) badge.textContent = subType ? `${cat} &bull; ${subType}` : cat;
 
       const variantSec = document.getElementById("dynamicVariantSection");
       const sizeBox = document.getElementById("adminSizeVariantBox");
@@ -1912,16 +1980,16 @@
       const selected = files.slice(0, remainingSlots);
       try {
         for (let i = 0; i < selected.length; i++) {
-          if (statusEl) statusEl.textContent = `⏳ Uploading photo ${i + 1} of ${selected.length} to Cloudinary...`;
+          if (statusEl) statusEl.textContent = `Uploading photo ${i + 1} of ${selected.length} to Cloudinary...`;
           const cloudUrl = await uploadImageToCloudinary(selected[i]);
           tempProductImages.push(cloudUrl);
         }
         tempProductImage = tempProductImages[0] || "";
         renderAdminMultiImgPreviews();
-        if (statusEl) statusEl.textContent = `✅ ${selected.length} photo(s) Cloudinary par upload ho gayi!`;
+        if (statusEl) statusEl.textContent = `${selected.length} photo(s) Cloudinary par upload ho gayi!`;
       } catch (err) {
         console.error(err);
-        if (statusEl) statusEl.textContent = `❌ Upload Error: ${err.message}`;
+        if (statusEl) statusEl.textContent = `Upload Error: ${err.message}`;
         alert("Photo upload fail ho gayi: " + err.message);
       } finally {
         e.target.value = "";
@@ -2050,15 +2118,15 @@
       const selected = files.slice(0, remainingSlots);
       try {
         for (let i = 0; i < selected.length; i++) {
-          if (statusEl) statusEl.textContent = `⏳ Uploading festival photo ${i + 1} of ${selected.length}...`;
+          if (statusEl) statusEl.textContent = `Uploading festival photo ${i + 1} of ${selected.length}...`;
           const cloudUrl = await uploadImageToCloudinary(selected[i]);
           tempFestProdImages.push(cloudUrl);
         }
         renderFestProdImgStrip();
-        if (statusEl) statusEl.textContent = `✅ ${selected.length} photo(s) Cloudinary par upload ho gayi!`;
+        if (statusEl) statusEl.textContent = `${selected.length} photo(s) Cloudinary par upload ho gayi!`;
       } catch (err) {
         console.error(err);
-        if (statusEl) statusEl.textContent = `❌ Upload Error: ${err.message}`;
+        if (statusEl) statusEl.textContent = `Upload Error: ${err.message}`;
         alert("Festival photo upload fail ho gayi: " + err.message);
       } finally {
         e.target.value = "";
@@ -2180,10 +2248,10 @@
         return `
           <div class="flex items-center justify-between gap-2.5 bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25">
             <div class="flex items-center gap-2.5 min-w-0">
-              ${p.image ? `<img src="${p.image}" class="w-11 h-11 rounded-xl object-cover shrink-0" />` : `<div class="w-11 h-11 rounded-xl bg-[#240710] flex items-center justify-center text-sm shrink-0">🎪</div>`}
+              ${p.image ? `<img src="${p.image}" class="w-11 h-11 rounded-xl object-cover shrink-0" />` : `<div class="w-11 h-11 rounded-xl bg-[#240710] flex items-center justify-center text-sm shrink-0">&#127914;</div>`}
               <div class="min-w-0">
                 <p class="font-bold text-xs text-white truncate">${p.name}</p>
-                <p class="text-[10px] text-amber-300 font-bold truncate">Season: ${p.festivalSeason || "Festival"} • ₹${p.price} • Stock: ${p.stock}</p>
+                <p class="text-[10px] text-amber-300 font-bold truncate">Season: ${p.festivalSeason || "Festival"} &bull; &#8377;${p.price} &bull; Stock: ${p.stock}</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -2222,8 +2290,12 @@
         dynamicSpecs.custom = structuredClone(tempCustomSpecs);
       }
 
+      const rawSku = (document.getElementById("prodSkuCode")?.value || "").trim().toUpperCase();
+      const autoSku = rawSku || ("RHB-" + (101 + products.length) + "-" + Math.random().toString(36).slice(2, 4).toUpperCase());
+
       const payload = {
         name: document.getElementById("prodName").value.trim(),
+        sku: autoSku,
         category: cat,
         subType: document.getElementById("prodSubType").value,
         price,
@@ -2244,13 +2316,14 @@
         await addDoc(collection(db, "products"), payload);
       }
       resetProductForm();
-      alert(price <= 99 ? "Product published & automatically added to ₹99 Store!" : "Product saved & published live!");
+      alert(price <= 99 ? "Product published & automatically added to \u20b999 Store!" : "Product saved & published live!");
     };
 
     window.resetProductForm = function () {
       document.getElementById("editProdId").value = "";
       document.getElementById("formTitle").textContent = "Add New Product (Flipkart-Style Catalog)";
       document.getElementById("prodName").value = "";
+      if (document.getElementById("prodSkuCode")) document.getElementById("prodSkuCode").value = "";
       document.getElementById("prodPrice").value = "";
       document.getElementById("prodMrp").value = "";
       document.getElementById("prodStock").value = "15";
@@ -2274,6 +2347,7 @@
       document.getElementById("editProdId").value = p.id;
       document.getElementById("formTitle").textContent = "Edit Product";
       document.getElementById("prodName").value = p.name;
+      if (document.getElementById("prodSkuCode")) document.getElementById("prodSkuCode").value = p.sku || "";
       document.getElementById("prodCategory").value = p.category;
       populateAdminSubTypes();
       if (p.subType) document.getElementById("prodSubType").value = p.subType;
@@ -2308,28 +2382,156 @@
       await deleteDoc(doc(db, "products", id));
     };
 
+    let adminCatalogStockFilter = "all"; // all | low | out | in
+    let adminCatalogBrandFilter = "All";
+
+    window.setAdminCatalogStockFilter = function (f) {
+      adminCatalogStockFilter = f || "all";
+      renderAdminProducts();
+    };
+
+    window.setAdminCatalogBrandFilter = function (b) {
+      adminCatalogBrandFilter = b || "All";
+      renderAdminProducts();
+    };
+
+    window.resetCatalogFilters = function () {
+      adminCatalogStockFilter = "all";
+      adminCatalogBrandFilter = "All";
+      const sInp = document.getElementById("adminCatalogSearchInput");
+      if (sInp) sInp.value = "";
+      renderAdminProducts();
+    };
+
+    window.quickAdjustProductStock = async function (prodId, delta) {
+      const p = products.find(item => item.id === prodId);
+      if (!p) return;
+      const nextStock = Math.max(0, Number(p.stock || 0) + Number(delta || 0));
+      await updateDoc(doc(db, "products", prodId), { stock: nextStock });
+    };
+
     function renderAdminProducts() {
       const cntEl = document.getElementById("adminProdCount");
       const listEl = document.getElementById("adminProductList");
+      const stockPillsEl = document.getElementById("adminCatalogStockPills");
+      const brandPillsEl = document.getElementById("adminCatalogBrandPills");
+      const resetBtn = document.getElementById("catResetFilterBtn");
       if (!cntEl || !listEl) return;
-      cntEl.textContent = products.length;
-      listEl.innerHTML = products.map(p => `
-        <div class="flex items-center justify-between gap-3 bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/20">
-          <div class="flex items-center gap-2.5 min-w-0">
+
+      const totalCount = products.length;
+      const outCount = products.filter(p => Number(p.stock || 0) <= 0).length;
+      const lowCount = products.filter(p => {
+        const s = Number(p.stock || 0);
+        return s > 0 && s <= 5;
+      }).length;
+      const inCount = products.filter(p => Number(p.stock || 0) > 5).length;
+
+      if (stockPillsEl) {
+        const cards = [
+          { key: "all", label: "All Items", count: totalCount, cls: "border-[#D4AF37]/30 text-white" },
+          { key: "low", label: "&#9888;&#65039; Low Stock (&le;5)", count: lowCount, cls: "border-amber-400/50 text-amber-300" },
+          { key: "out", label: "&#10060; Out of Stock", count: outCount, cls: "border-rose-500/50 text-rose-300" },
+          { key: "in", label: "&#9989; Healthy (&gt;5)", count: inCount, cls: "border-emerald-500/40 text-emerald-300" }
+        ];
+        stockPillsEl.innerHTML = cards.map(c => {
+          const act = adminCatalogStockFilter === c.key;
+          return `<button type="button" onclick="setAdminCatalogStockFilter('${c.key}')"
+            class="p-2.5 rounded-xl border text-left transition ${act ? "gold-gradient text-[#2A0711] border-amber-300 font-extrabold shadow" : `bg-[#16050A] ${c.cls} font-bold`}">
+            <p class="text-[10px] opacity-90">${c.label}</p>
+            <p class="text-base font-extrabold mt-0.5">${c.count}</p>
+          </button>`;
+        }).join("");
+      }
+
+      if (brandPillsEl) {
+        const brandMap = new Map();
+        products.forEach(p => {
+          const b = ((p.specs && p.specs.brand) || "RHB Authentic").trim();
+          brandMap.set(b, (brandMap.get(b) || 0) + 1);
+        });
+        const allPill = `<button type="button" onclick="setAdminCatalogBrandFilter('All')"
+          class="px-3 py-1.5 rounded-full text-[11px] font-extrabold shrink-0 transition ${adminCatalogBrandFilter === "All" ? "gold-gradient text-[#2A0711]" : "bg-[#16050A] text-rose-200 border border-[#D4AF37]/25"}">
+          All Companies (${totalCount})
+        </button>`;
+        const bPills = Array.from(brandMap.entries()).map(([bName, bCnt]) => {
+          const act = adminCatalogBrandFilter.toLowerCase() === bName.toLowerCase();
+          return `<button type="button" onclick="setAdminCatalogBrandFilter('${escAttr(bName)}')"
+            class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 transition ${act ? "gold-gradient text-[#2A0711] font-extrabold" : "bg-[#16050A] text-rose-100 border border-[#D4AF37]/25"}">
+            ${bName} (${bCnt})
+          </button>`;
+        }).join("");
+        brandPillsEl.innerHTML = allPill + bPills;
+      }
+
+      const q = (document.getElementById("adminCatalogSearchInput")?.value || "").trim().toLowerCase();
+      const hasAnyFilter = adminCatalogStockFilter !== "all" || adminCatalogBrandFilter !== "All" || Boolean(q);
+      if (resetBtn) resetBtn.classList.toggle("hidden", !hasAnyFilter);
+
+      let filtered = products.filter(p => {
+        const st = Number(p.stock || 0);
+        if (adminCatalogStockFilter === "out" && st > 0) return false;
+        if (adminCatalogStockFilter === "low" && (st <= 0 || st > 5)) return false;
+        if (adminCatalogStockFilter === "in" && st <= 5) return false;
+
+        const bName = ((p.specs && p.specs.brand) || "RHB Authentic").trim();
+        if (adminCatalogBrandFilter !== "All" && bName.toLowerCase() !== adminCatalogBrandFilter.toLowerCase()) return false;
+
+        if (q) {
+          const sku = (p.sku || ("RHB-" + String(p.id || "").slice(-4).toUpperCase())).toLowerCase();
+          const hay = `${sku} ${p.name || ""} ${p.category || ""} ${p.subType || ""} ${bName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      cntEl.textContent = filtered.length;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-[#240710] p-6 rounded-2xl border border-[#D4AF37]/20 text-center text-xs text-rose-200/70">No products match this stock or company filter.</div>`;
+        if (typeof renderFestivalSeasonProductList === "function") renderFestivalSeasonProductList();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p, idx) => {
+        const st = Number(p.stock || 0);
+        const skuCode = p.sku || ("RHB-" + String(p.id || idx + 1).slice(-4).toUpperCase());
+        const bName = ((p.specs && p.specs.brand) || "RHB Authentic").trim();
+        const stockBadge = st <= 0
+          ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-300 border border-rose-400/40 font-extrabold text-[9px]">OUT OF STOCK (0)</span>`
+          : (st <= 5
+              ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/40 font-extrabold text-[9px]">LOW STOCK (${st} left)</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[9px]">Stock: ${st}</span>`);
+
+        return `
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-[#240710] p-3 rounded-2xl border ${st <= 0 ? "border-rose-500/45" : (st <= 5 ? "border-amber-400/45" : "border-[#D4AF37]/20")}">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
             ${p.image
-              ? `<img src="${p.image}" class="w-11 h-11 rounded-xl object-cover shrink-0" />`
-              : `<div class="w-11 h-11 rounded-xl bg-[#16050A] flex items-center justify-center text-sm shrink-0">✨</div>`}
+              ? `<img src="${p.image}" class="w-12 h-12 rounded-xl object-cover shrink-0" />`
+              : `<div class="w-12 h-12 rounded-xl bg-[#16050A] flex items-center justify-center text-sm shrink-0">&#10024;</div>`}
             <div class="min-w-0">
-              <p class="font-bold text-xs text-white truncate">${p.name} ${Number(p.price) <= 99 ? '<span class="text-[9px] bg-[#D4AF37] text-[#2A0711] px-1.5 py-0.5 rounded font-extrabold ml-1">₹99 STORE</span>' : ''}</p>
-              <p class="text-[10px] text-rose-200/70">${p.category} • ₹${p.price} • Stock: ${p.stock} • ${p.codAllowed === false ? '<span class="text-amber-300 font-bold">No COD</span>' : '<span class="text-emerald-300 font-bold">COD OK</span>'}</p>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-mono text-[9px] font-extrabold">${skuCode}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#16050A] text-rose-200 text-[9px] font-bold">${bName}</span>
+                ${Number(p.price) <= 99 ? '<span class="text-[9px] bg-[#D4AF37] text-[#2A0711] px-1.5 py-0.5 rounded font-extrabold">&#8377;99</span>' : ''}
+              </div>
+              <p class="font-bold text-xs text-white truncate mt-0.5">${p.name}</p>
+              <div class="flex items-center gap-1.5 flex-wrap mt-0.5 text-[10px] text-rose-200/75">
+                <span>${p.category} &bull; <b>&#8377;${p.price}</b></span>
+                ${stockBadge}
+              </div>
             </div>
           </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[11px] font-bold">Edit</button>
-            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Del</button>
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+            <div class="flex items-center bg-[#16050A] border border-[#D4AF37]/30 rounded-lg overflow-hidden">
+              <button type="button" onclick="quickAdjustProductStock('${escAttr(p.id)}', -1)" class="px-2 py-1 text-xs font-extrabold text-rose-300 hover:bg-white/10">-</button>
+              <span class="px-2 text-[11px] font-extrabold text-white">${st}</span>
+              <button type="button" onclick="quickAdjustProductStock('${escAttr(p.id)}', 1)" class="px-2 py-1 text-xs font-extrabold text-emerald-300 hover:bg-white/10">+</button>
+            </div>
+            <button type="button" onclick="editProduct('${escAttr(p.id)}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#F3E5AB] text-[11px] font-bold">Edit</button>
+            <button type="button" onclick="deleteProduct('${escAttr(p.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Del</button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
       if (typeof renderFestivalSeasonProductList === "function") renderFestivalSeasonProductList();
     }
 
@@ -2373,7 +2575,7 @@
         if (tempBrandImage) settings.brands[existingIdx].logo = tempBrandImage;
         settings.brands[existingIdx].name = name;
       } else {
-        settings.brands.push({ name, logo: tempBrandImage || "", icon: "🏷️" });
+        settings.brands.push({ name, logo: tempBrandImage || "", icon: "&#127991;&#65039;" });
       }
       await setDoc(doc(db, "config", "storeSettings"), settings);
       document.getElementById("newBrandNameInput").value = "";
@@ -2410,10 +2612,10 @@
           <div class="flex items-center gap-2.5 min-w-0">
             ${b.logo
               ? `<img src="${b.logo}" alt="${b.name}" class="w-10 h-10 rounded-full object-cover border border-[#D4AF37] shrink-0 bg-white" />`
-              : `<div class="w-10 h-10 rounded-full bg-[#240710] border border-[#D4AF37]/40 flex items-center justify-center text-sm shrink-0">${b.icon || "🏷️"}</div>`}
+              : `<div class="w-10 h-10 rounded-full bg-[#240710] border border-[#D4AF37]/40 flex items-center justify-center text-sm shrink-0">${b.icon || "&#127991;&#65039;"}</div>`}
             <div class="min-w-0">
               <p class="font-bold text-xs text-white truncate">${b.name}</p>
-              <p class="text-[10px] text-rose-200/60">${b.logo ? "Custom Brand Pic ✓" : "Default Icon"}</p>
+              <p class="text-[10px] text-rose-200/60">${b.logo ? "Custom Brand Pic &#10003;" : "Default Icon"}</p>
             </div>
           </div>
           <button type="button" onclick="deleteBrand(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold shrink-0">Remove</button>
@@ -2423,11 +2625,11 @@
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
-        name: "🔱 Durga Puja / Navratri",
+        name: "&#128305; Durga Puja / Navratri",
         defaultBadge: "DURGA PUJA & NAVRATRI SPECIAL",
         defaultTitle: "Puja Pandal Glow & Chooda Offer",
-        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
-        defaultBtnText: "Explore Puja Offer →",
+        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos &mdash; Special Puja Deals",
+        defaultBtnText: "Explore Puja Offer &rarr;",
         defaultAction: "Bridal Special",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2441,11 +2643,11 @@
         </svg>`)
       },
       diwali: {
-        name: "🪔 Diwali / Dhanteras",
+        name: "&#129684; Diwali / Dhanteras",
         defaultBadge: "SHUBH DIWALI & DHANTERAS OFFER",
         defaultTitle: "Festive Diya & Bridal Dhamaka",
-        defaultSubtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
-        defaultBtnText: "Shop Diwali Offer →",
+        defaultSubtitle: "Chooda Sets, Makeup Combos & &#8377;99 Steals &mdash; Celebrate With Sparkle",
+        defaultBtnText: "Shop Diwali Offer &rarr;",
         defaultAction: "Gifts & Combos",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2458,11 +2660,11 @@
         </svg>`)
       },
       teej_karwa: {
-        name: "🌙 Teej & Karwa Chauth",
+        name: "&#127769; Teej & Karwa Chauth",
         defaultBadge: "TEEJ & KARWA CHAUTH SHRINGAR",
         defaultTitle: "Bridal Chooda, Mehndi & Suhaag Edit",
         defaultSubtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
-        defaultBtnText: "Shop Shringar Offer →",
+        defaultBtnText: "Shop Shringar Offer &rarr;",
         defaultAction: "Bangles & Chooda",
         theme: "maroon-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2473,11 +2675,11 @@
         </svg>`)
       },
       holi: {
-        name: "🎨 Holi Festive Rang",
+        name: "&#127912; Holi Festive Rang",
         defaultBadge: "HOLI RANG & BEAUTY OFFER",
-        defaultTitle: "Holi Glow, Lip Tints & ₹99 Steals",
-        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under ₹99",
-        defaultBtnText: "Explore Holi Offer →",
+        defaultTitle: "Holi Glow, Lip Tints & &#8377;99 Steals",
+        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under &#8377;99",
+        defaultBtnText: "Explore Holi Offer &rarr;",
         defaultAction: "99 Store",
         theme: "royal-plum-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2488,11 +2690,11 @@
         </svg>`)
       },
       feb_valentine: {
-        name: "💕 Feb Valentine / Rose Special",
+        name: "&#128149; Feb Valentine / Rose Special",
         defaultBadge: "FEBRUARY LOVE & GIFTING SPECIAL",
         defaultTitle: "Rose & Valentine Gift Combos",
         defaultSubtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
-        defaultBtnText: "View Gift Combos →",
+        defaultBtnText: "View Gift Combos &rarr;",
         defaultAction: "Gifts & Combos",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2503,11 +2705,11 @@
         </svg>`)
       },
       shaadi_bridal: {
-        name: "💍 Shaadi / Bridal Season",
+        name: "&#128141; Shaadi / Bridal Season",
         defaultBadge: "WEDDING & BRIDAL SEASON OFFER",
         defaultTitle: "Royal Dulhan Chooda & Makeup Edit",
-        defaultSubtitle: "Sizes 2.2–2.10, Kundan Sets & Bridal Combos For Wedding Season",
-        defaultBtnText: "Shop Bridal Edit →",
+        defaultSubtitle: "Sizes 2.2&ndash;2.10, Kundan Sets & Bridal Combos For Wedding Season",
+        defaultBtnText: "Shop Bridal Edit &rarr;",
         defaultAction: "Bridal Special",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2527,8 +2729,8 @@
         customBg: "",
         badge: "DURGA PUJA & NAVRATRI SPECIAL",
         title: "Puja Pandal Glow & Chooda Offer",
-        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
-        btnText: "Explore Puja Offer →",
+        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos &mdash; Special Puja Deals",
+        btnText: "Explore Puja Offer &rarr;",
         action: "Bridal Special"
       },
       {
@@ -2538,8 +2740,8 @@
         customBg: "",
         badge: "SHUBH DIWALI & DHANTERAS OFFER",
         title: "Festive Diya & Bridal Dhamaka",
-        subtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
-        btnText: "Shop Diwali Offer →",
+        subtitle: "Chooda Sets, Makeup Combos & &#8377;99 Steals &mdash; Celebrate With Sparkle",
+        btnText: "Shop Diwali Offer &rarr;",
         action: "Gifts & Combos"
       }
     ];
@@ -2636,7 +2838,7 @@
       box.className = `${cur.theme} rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg transition-all ${isOff ? "opacity-55" : ""}`;
       box.innerHTML = `
         <div class="inline-block bg-white/15 border border-[#F3E5AB]/30 text-[#F3E5AB] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
-          ${isOff ? "OFF (HIDDEN ON STORE) • " : ""}${cur.badge || "BADGE TEXT"}
+          ${isOff ? "OFF (HIDDEN ON STORE) &bull; " : ""}${cur.badge || "BADGE TEXT"}
         </div>
         <h3 class="brand-serif text-2xl sm:text-3xl font-bold mt-2.5 text-white">
           ${cur.title || "Banner Heading"}
@@ -2645,7 +2847,7 @@
           ${cur.subtitle || "Subtitle description appears here"}
         </p>
         <div class="mt-3.5 inline-block gold-gradient text-[#2A0711] font-extrabold text-xs px-4 py-2 rounded-full">
-          ${cur.btnText || "Button →"}
+          ${cur.btnText || "Button &rarr;"}
         </div>
       `;
     };
@@ -2736,7 +2938,7 @@
       prevEl.innerHTML = `
         <div class="relative z-10">
           <div class="inline-block bg-black/35 border border-[#F3E5AB]/40 text-[#F3E5AB] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
-            ${cur.enabled ? "ON (LIVE)" : "OFF (HIDDEN)"} • ${cur.badge || ""}
+            ${cur.enabled ? "ON (LIVE)" : "OFF (HIDDEN)"} &bull; ${cur.badge || ""}
           </div>
           <h3 class="brand-serif text-2xl sm:text-3xl font-bold mt-2.5 text-white drop-shadow">
             ${cur.title || "Festival Offer Title"}
@@ -2745,7 +2947,7 @@
             ${cur.subtitle || ""}
           </p>
           <div class="mt-3.5 inline-block gold-gradient text-[#2A0711] font-extrabold text-xs px-4 py-2 rounded-full">
-            ${cur.btnText || "Explore Offer →"}
+            ${cur.btnText || "Explore Offer &rarr;"}
           </div>
         </div>
       `;
@@ -2823,10 +3025,10 @@
       if (tabsBar) {
         const statusSections = [
           { key: "All", label: "All Orders", count: orders.length },
-          { key: "Pending", label: "⏳ New / Placed", count: orders.filter(o => matchesAdminOrderStatus(o, "Pending")).length },
-          { key: "InProgress", label: "📦 Packed & Out", count: orders.filter(o => matchesAdminOrderStatus(o, "InProgress")).length },
-          { key: "Delivered", label: "✅ Delivered", count: orders.filter(o => matchesAdminOrderStatus(o, "Delivered")).length },
-          { key: "Cancelled", label: "❌ Cancelled", count: orders.filter(o => matchesAdminOrderStatus(o, "Cancelled")).length }
+          { key: "Pending", label: "&#9203; New / Placed", count: orders.filter(o => matchesAdminOrderStatus(o, "Pending")).length },
+          { key: "InProgress", label: "&#128230; Packed & Out", count: orders.filter(o => matchesAdminOrderStatus(o, "InProgress")).length },
+          { key: "Delivered", label: "&#9989; Delivered", count: orders.filter(o => matchesAdminOrderStatus(o, "Delivered")).length },
+          { key: "Cancelled", label: "&#10060; Cancelled", count: orders.filter(o => matchesAdminOrderStatus(o, "Cancelled")).length }
         ];
         tabsBar.innerHTML = statusSections.map(sec => {
           const active = adminOrderStatusFilter === sec.key;
@@ -2848,27 +3050,32 @@
         <div class="bg-[#240710] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <span class="text-xs font-extrabold text-[#F3E5AB]">${o.orderCode || "Order"} — ${o.customerName}</span>
-              <p class="text-[11px] text-rose-200/80">📞 ${o.customerPhone} • 📍 ${o.address || ""}</p>
+              <span class="text-xs font-extrabold text-[#F3E5AB]">${o.orderCode || "Order"} &mdash; ${o.customerName}</span>
+              <p class="text-[11px] text-rose-200/80">&#128222; ${o.customerPhone} &bull; &#128205; ${o.address || ""}</p>
               ${(() => {
                 const rawAddr = String(o.address || "");
                 const m = rawAddr.match(/(https?:\/\/(?:www\.)?(?:google\.[a-z.]+\/maps|maps\.google\.com|goo\.gl\/maps|maps\.app\.goo\.gl)[^\s)]*)/i) || rawAddr.match(/(https?:\/\/[^\s)]+)/i);
                 if (!m) return "";
                 const cleanUrl = m[1].replace(/[,)]+$/, "");
-                return `<a href="${cleanUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-[10px] font-extrabold">🗺️ Open Google Maps Location ↗</a>`;
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 text-[10px] font-extrabold">&#128506;&#65039; Open Google Maps Location &#8599;</a>`;
               })()}
-              <p class="text-[10px] text-amber-200/80 mt-0.5">🕒 ${formatOrderDateTime(o)}</p>
+              <p class="text-[10px] text-amber-200/80 mt-0.5">&#128338; ${formatOrderDateTime(o)}</p>
             </div>
             <div class="text-right space-y-1">
-              <div class="font-extrabold text-sm text-emerald-400">₹${o.total} (${o.paymentMethod || "WhatsApp"})</div>
+              <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${o.deliveryType === "parcel" ? "bg-purple-500/25 text-purple-200 border border-purple-400/40" : "bg-amber-400/20 text-amber-200 border border-amber-400/40"}">
+                  ${o.deliveryType === "parcel" ? "&#128230; Parcel Courier" : "&#128757; Bhagalpur Local"}
+                </span>
+                <span class="font-extrabold text-sm text-emerald-400">&#8377;${o.total} (${o.paymentMethod || "WhatsApp"})</span>
+              </div>
               <div class="flex items-center justify-end gap-1.5">
                 <button type="button" onclick="openAdminBillInvoice('${escAttr(o.id)}')"
                   class="px-2.5 py-1 rounded-lg bg-[#2874f0] hover:bg-blue-700 text-white text-[10px] font-extrabold shadow-2xs">
-                  🧾 Bill Invoice
+                  &#129534; Bill Invoice
                 </button>
                 <button type="button" onclick="downloadAdminOrderInvoice('${escAttr(o.id)}')"
                   class="px-2.5 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold shadow-2xs">
-                  ⬇ Download
+                  &#11015; Download
                 </button>
               </div>
             </div>
@@ -2879,15 +3086,15 @@
               <div onclick="openAdminOrderItemModal('${escAttr(o.id)}', ${iIdx})"
                 class="flex items-center justify-between gap-2 text-xs p-2 rounded-xl bg-[#240710]/70 hover:bg-[#320A17] border border-transparent hover:border-[#D4AF37]/30 cursor-pointer transition">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  ${item.image ? `<img src="${item.image}" class="w-9 h-9 rounded-lg object-cover border border-[#D4AF37]/30 shrink-0" />` : `<span class="w-9 h-9 rounded-lg bg-[#16050A] flex items-center justify-center shrink-0">🛍️</span>`}
+                  ${item.image ? `<img src="${item.image}" class="w-9 h-9 rounded-lg object-cover border border-[#D4AF37]/30 shrink-0" />` : `<span class="w-9 h-9 rounded-lg bg-[#16050A] flex items-center justify-center shrink-0">&#128717;&#65039;</span>`}
                   <div class="min-w-0">
-                    <p class="font-bold text-white truncate">${item.name} × ${item.qty}</p>
+                    <p class="font-bold text-white truncate">${item.name} &times; ${item.qty}</p>
                     ${item.variant ? `<p class="text-[10px] text-[#F3E5AB] truncate">${item.variant}</p>` : ""}
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-[11px] font-bold text-emerald-400">₹${Number(item.price || 0) * Number(item.qty || 1)}</span>
-                  <span class="px-2 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold">View →</span>
+                  <span class="text-[11px] font-bold text-emerald-400">&#8377;${Number(item.price || 0) * Number(item.qty || 1)}</span>
+                  <span class="px-2 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold">View &rarr;</span>
                 </div>
               </div>
             `).join("")}
@@ -2899,12 +3106,12 @@
                 <img src="${o.paymentScreenshot}" class="w-12 h-12 rounded-lg object-cover border border-emerald-400/40 shrink-0 bg-white" />
                 <div class="min-w-0">
                   <p class="font-extrabold text-emerald-300 truncate">Customer Payment Screenshot Attached</p>
-                  <p class="text-[10px] text-emerald-100/75 truncate">Order Total: ₹${o.total || 0} • Tap to zoom &amp; verify amount</p>
+                  <p class="text-[10px] text-emerald-100/75 truncate">Order Total: &#8377;${o.total || 0} &bull; Tap to zoom &amp; verify amount</p>
                 </div>
               </div>
               <button type="button" onclick="openPaymentScreenshotModal('${escAttr(o.id)}')"
                 class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold shrink-0 shadow">
-                🔍 Zoom / Verify
+                &#128269; Zoom / Verify
               </button>
             </div>` : ""}
 
@@ -2939,13 +3146,13 @@
       const ord = orders.find(o => o.id === orderId);
       if (!ord || !ord.paymentScreenshot) return;
       document.getElementById("paySsMetaText").textContent =
-        `${ord.orderCode || "Order"} • ${ord.customerName || ""} • Order Total: ₹${ord.total || 0}`;
+        `${ord.orderCode || "Order"} \u2022 ${ord.customerName || ""} \u2022 Order Total: \u20b9${ord.total || 0}`;
 
       document.getElementById("paySsBody").innerHTML = `
         <div class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/30 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p class="text-[10px] uppercase text-rose-200/70">Expected Order Amount</p>
-            <p class="text-lg font-extrabold text-emerald-400">₹${ord.total || 0}</p>
+            <p class="text-lg font-extrabold text-emerald-400">&#8377;${ord.total || 0}</p>
           </div>
           <div class="text-right">
             <p class="text-[10px] uppercase text-rose-200/70">Payment Mode</p>
@@ -2956,7 +3163,7 @@
           <img src="${ord.paymentScreenshot}" alt="Customer Payment Screenshot" class="w-full max-h-[60vh] object-contain rounded-xl bg-white" />
         </div>
         <p class="text-[11px] text-rose-200/80 text-center">
-          Screenshot mein <b>amount (₹${ord.total || 0})</b> aur <b>payment status</b> check karein, aur apni UPI / bank app mein credit aaya hai ya nahi confirm karein.
+          Screenshot mein <b>amount (&#8377;${ord.total || 0})</b> aur <b>payment status</b> check karein, aur apni UPI / bank app mein credit aaya hai ya nahi confirm karein.
         </p>
         <button type="button" onclick="closePaymentScreenshotModal()"
           class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
@@ -2997,7 +3204,7 @@
       const lineTotal = unitPrice * qty;
 
       document.getElementById("ordDetailTitle").textContent = itm.name || "Ordered Product";
-      document.getElementById("ordDetailMeta").textContent = `Order ${ord.orderCode || ""} • ${ord.customerName || ""} (${ord.customerPhone || ""})`;
+      document.getElementById("ordDetailMeta").textContent = `Order ${ord.orderCode || ""} \u2022 ${ord.customerName || ""} (${ord.customerPhone || ""})`;
 
       document.getElementById("ordDetailBody").innerHTML = `
         ${gallery.length > 0 ? `
@@ -3013,7 +3220,7 @@
           </div>
         ` : `
           <div class="rounded-2xl bg-[#16050A] border border-[#D4AF37]/25 p-6 text-center text-rose-200/75">
-            <span class="text-3xl block mb-1">🛍️</span>
+            <span class="text-3xl block mb-1">&#128717;&#65039;</span>
             <span>No photo saved with this item</span>
           </div>
         `}
@@ -3021,7 +3228,7 @@
         <div class="bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25 space-y-2">
           <div class="flex justify-between items-center">
             <span class="text-rose-200/75">Unit Price</span>
-            <span class="font-bold text-white">₹${unitPrice}</span>
+            <span class="font-bold text-white">&#8377;${unitPrice}</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-rose-200/75">Ordered Quantity</span>
@@ -3029,7 +3236,7 @@
           </div>
           <div class="flex justify-between items-center">
             <span class="text-rose-200/75">Item Subtotal</span>
-            <span class="font-extrabold text-emerald-400 text-sm">₹${lineTotal}</span>
+            <span class="font-extrabold text-emerald-400 text-sm">&#8377;${lineTotal}</span>
           </div>
           ${itm.variant ? `
             <div class="flex justify-between items-center">
@@ -3040,7 +3247,7 @@
           ${matchedProd ? `
             <div class="flex justify-between items-center">
               <span class="text-rose-200/75">Category / Type</span>
-              <span class="font-semibold text-white">${matchedProd.category || ""}${matchedProd.subType ? " • " + matchedProd.subType : ""}</span>
+              <span class="font-semibold text-white">${matchedProd.category || ""}${matchedProd.subType ? " &bull; " + matchedProd.subType : ""}</span>
             </div>
             <div class="flex justify-between items-center">
               <span class="text-rose-200/75">Current Live Stock</span>
@@ -3061,9 +3268,9 @@
 
         <div class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/20 space-y-1">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Delivery &amp; Order Info</p>
-          <p class="text-white font-semibold">${ord.customerName || ""} • 📞 ${ord.customerPhone || ""}</p>
-          <p class="text-rose-200/80">📍 ${ord.address || "Store Pickup"}</p>
-          <p class="text-rose-200/80">💳 ${ord.paymentMethod || "WhatsApp"} • Status: <b class="text-emerald-400">${ord.status || "Order Placed"}</b></p>
+          <p class="text-white font-semibold">${ord.customerName || ""} &bull; &#128222; ${ord.customerPhone || ""}</p>
+          <p class="text-rose-200/80">&#128205; ${ord.address || "Store Pickup"}</p>
+          <p class="text-rose-200/80">&#128179; ${ord.paymentMethod || "WhatsApp"} &bull; Status: <b class="text-emerald-400">${ord.status || "Order Placed"}</b></p>
         </div>
 
         <button type="button" onclick="closeOrderItemModal()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
@@ -3105,7 +3312,7 @@
 
     function buildFlipkartStyleInvoiceHtml(ord, shopSettings = {}) {
       const shopName = shopSettings.shopName || "RHB Cosmatic & Bangles";
-      const tagline = shopSettings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      const tagline = shopSettings.tagline || "BHAGALPUR &bull; BRIDAL & BEAUTY STORE";
       const address = shopSettings.physicalAddress || "Main Market, Bhagalpur, Bihar";
       const phone = shopSettings.whatsapp || "919876543210";
       const upiId = shopSettings.upiId || "rhbcosmatic@upi";
@@ -3128,8 +3335,8 @@
               ${it.variant ? `<div style="font-size:11px;color:#6b7280;margin-top:2px;">Variant: ${it.variant}</div>` : ""}
             </td>
             <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:600;color:#111827;">${q}</td>
-            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;color:#374151;">₹${uPrice}</td>
-            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;color:#111827;">₹${amt}</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;color:#374151;">&#8377;${uPrice}</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;color:#111827;">&#8377;${amt}</td>
           </tr>`;
       }).join("");
 
@@ -3140,7 +3347,7 @@
               <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;opacity:0.9;font-weight:700;">TAX / RETAIL BILL INVOICE</div>
               <div style="font-size:20px;font-weight:800;margin-top:2px;">${shopName}</div>
               <div style="font-size:11px;opacity:0.92;margin-top:2px;">${tagline}</div>
-              <div style="font-size:11px;opacity:0.85;margin-top:2px;">📍 ${address} • 📞 +${phone}</div>
+              <div style="font-size:11px;opacity:0.85;margin-top:2px;">&#128205; ${address} &bull; &#128222; +${phone}</div>
             </div>
             <div style="text-align:right;background:rgba(255,255,255,0.14);padding:8px 10px;border-radius:10px;">
               <div style="font-size:10px;text-transform:uppercase;opacity:0.85;">Invoice No.</div>
@@ -3153,8 +3360,8 @@
             <div>
               <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Billed To / Delivery Address</div>
               <div style="font-weight:700;color:#111827;">${ord.customerName || "Customer"}</div>
-              <div style="color:#374151;">📞 ${ord.customerPhone || ""}</div>
-              <div style="color:#4b5563;margin-top:2px;">📍 ${ord.address || "Bhagalpur Store Pickup"}</div>
+              <div style="color:#374151;">&#128222; ${ord.customerPhone || ""}</div>
+              <div style="color:#4b5563;margin-top:2px;">&#128205; ${ord.address || "Bhagalpur Store Pickup"}</div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Order &amp; Payment Info</div>
@@ -3185,15 +3392,15 @@
             <div style="width:100%;max-width:260px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;color:#4b5563;margin-bottom:4px;">
                 <span>Items Subtotal</span>
-                <span style="font-weight:600;color:#111827;">₹${subtotal}</span>
+                <span style="font-weight:600;color:#111827;">&#8377;${subtotal}</span>
               </div>
               <div style="display:flex;justify-content:space-between;color:#4b5563;margin-bottom:6px;">
                 <span>Delivery Charges</span>
-                <span style="font-weight:700;color:${deliveryFee === 0 ? "#15803d" : "#111827"};">${deliveryFee === 0 ? "FREE" : "₹" + deliveryFee}</span>
+                <span style="font-weight:700;color:${deliveryFee === 0 ? "#15803d" : "#111827"};">${deliveryFee === 0 ? "FREE" : "&#8377;" + deliveryFee}</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #d1d5db;padding-top:8px;font-size:14px;font-weight:800;color:#111827;">
                 <span>Grand Total</span>
-                <span style="color:#1d4ed8;">₹${grandTotal}</span>
+                <span style="color:#1d4ed8;">&#8377;${grandTotal}</span>
               </div>
             </div>
           </div>
@@ -3207,7 +3414,7 @@
           </div>` : ""}
 
           <div style="background:#f3f4f6;padding:10px 18px;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#4b5563;">
-            <span>UPI: <b>${upiId}</b> • Computer-generated store invoice</span>
+            <span>UPI: <b>${upiId}</b> &bull; Computer-generated store invoice</span>
             <span>Thank you for shopping with ${shopName}!</span>
           </div>
         </div>`;
@@ -3233,7 +3440,7 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="print-bar"><button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button></div>
+    <div class="print-bar"><button class="print-btn" onclick="window.print()">&#128424;&#65039; Print / Save as PDF</button></div>
     ${invoiceInner}
   </div>
 </body>
@@ -3333,7 +3540,7 @@
       const rSub = document.getElementById("statRevenueSub");
       const oSub = document.getElementById("statOrdersSub");
 
-      if (rEl) rEl.textContent = `₹${rev}`;
+      if (rEl) rEl.innerHTML = `&#8377;${rev}`;
       if (oEl) oEl.textContent = totalOrdDisplay;
       if (pEl) pEl.textContent = products.length;
       if (penEl) penEl.textContent = pendingCount;
@@ -3342,7 +3549,7 @@
 
       if (rSub) {
         if (revOffset !== 0) {
-          rSub.textContent = `${revOffset > 0 ? "+" : ""}₹${revOffset} adj`;
+          rSub.innerHTML = `${revOffset > 0 ? "+" : ""}&#8377;${revOffset} adj`;
           rSub.classList.remove("hidden");
         } else {
           rSub.classList.add("hidden");
@@ -3364,7 +3571,7 @@
       const revOff = Number(settings.revenueAdjustment || 0);
       const ordOff = Number(settings.ordersAdjustment || 0);
 
-      document.getElementById("rawFirestoreRevenueText").textContent = `₹${rawRev}`;
+      document.getElementById("rawFirestoreRevenueText").innerHTML = `&#8377;${rawRev}`;
       document.getElementById("rawFirestoreOrdersText").textContent = String(rawOrd);
       document.getElementById("adjRevenueOffsetInput").value = String(revOff);
       document.getElementById("adjOrdersOffsetInput").value = String(ordOff);
@@ -3404,7 +3611,7 @@
     };
 
     window.setTargetRevenueTotal = function () {
-      const target = prompt("Enter desired Total Revenue (₹):", String(Math.max(0, getRawFirestoreRevenue() + Number(settings.revenueAdjustment || 0))));
+      const target = prompt("Enter desired Total Revenue (\u20b9):", String(Math.max(0, getRawFirestoreRevenue() + Number(settings.revenueAdjustment || 0))));
       if (target === null) return;
       const numTarget = Number(target);
       if (isNaN(numTarget) || numTarget < 0) return alert("Enter a valid amount.");
@@ -3472,7 +3679,7 @@
       const ord = orders.find(o => o.id === orderId);
       if (!ord) return;
       document.getElementById("editOrdDocId").value = ord.id;
-      document.getElementById("editOrdCodeSub").textContent = `${ord.orderCode || "Order"} • Edit Details`;
+      document.getElementById("editOrdCodeSub").textContent = `${ord.orderCode || "Order"} \u2022 Edit Details`;
       document.getElementById("editOrdName").value = ord.customerName || "";
       document.getElementById("editOrdPhone").value = ord.customerPhone || "";
       document.getElementById("editOrdAddress").value = ord.address || "";
@@ -3541,7 +3748,7 @@
         if (el) el.value = v;
       };
       setVal("setShopName", settings.shopName || "");
-      setVal("setStoreTagline", settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE");
+      setVal("setStoreTagline", settings.tagline || "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE");
       setVal("setWhatsapp", settings.whatsapp || "");
       setVal("setUpiId", settings.upiId || "");
       setVal("setFreeDeliveryMin", Number(settings.freeDeliveryMin ?? 499));
@@ -3551,6 +3758,10 @@
       setVal("setInstagramUrl", settings.instagramUrl || "");
       setVal("setFacebookUrl", settings.facebookUrl || "");
       setVal("setAdminPin", settings.adminPin || "1234");
+      setVal("setLocalPincodes", settings.localPincodes || "812001, 812002, 812003, 812004, 812005, 812006, 812007, 812010, 813210");
+      setVal("setLocalAreas", settings.localAreas || "Adampur, Khalifabagh, Tilkamanjhi, Zero Mile, Nathnagar, Sabour, Barari, Khanjarpur, Mundichak, Bhikhanpur, Tatarpur, Mirjanhat, Aliganj, Champanagar, University Road");
+      setVal("setParcelFee", Number(settings.parcelFee ?? 60));
+      setVal("setLocalEtaText", settings.localEtaText || "Same-Day / Tomorrow Local Delivery");
       const dbCfg = settings.deliveryBoy || {};
       setVal("delBoyIdInput", dbCfg.id || "RHB-DEL-01");
       setVal("delBoyNameInput", dbCfg.name || "");
@@ -3583,10 +3794,14 @@
       settings.freeDeliveryMin = Number(document.getElementById("setFreeDeliveryMin").value) || 0;
       settings.deliveryFee = Number(document.getElementById("setDeliveryFee").value) || 0;
       settings.physicalAddress = document.getElementById("setPhysicalAddress").value.trim() || "Main Market, Bhagalpur, Bihar";
-      settings.shopHours = document.getElementById("setShopHours").value.trim() || "10:00 AM – 9:00 PM (All Days)";
-      settings.tagline = (document.getElementById("setStoreTagline")?.value || "").trim() || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      settings.shopHours = document.getElementById("setShopHours").value.trim() || "10:00 AM - 9:00 PM (All Days)";
+      settings.tagline = (document.getElementById("setStoreTagline")?.value || "").trim() || "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE";
       settings.instagramUrl = (document.getElementById("setInstagramUrl")?.value || "").trim() || "https://instagram.com";
       settings.facebookUrl = (document.getElementById("setFacebookUrl")?.value || "").trim() || "https://facebook.com";
+      settings.localPincodes = (document.getElementById("setLocalPincodes")?.value || "").trim() || "812001, 812002, 812003, 812004, 812005, 812006, 812007, 812010, 813210";
+      settings.localAreas = (document.getElementById("setLocalAreas")?.value || "").trim() || "Adampur, Khalifabagh, Tilkamanjhi, Zero Mile, Nathnagar, Sabour, Barari, Khanjarpur, Mundichak, Bhikhanpur";
+      settings.parcelFee = Number(document.getElementById("setParcelFee")?.value) || 0;
+      settings.localEtaText = (document.getElementById("setLocalEtaText")?.value || "").trim() || "Same-Day / Tomorrow Local Delivery";
       await setDoc(doc(db, "config", "storeSettings"), settings);
       applySettingsToInputs();
       alert("Shop & Delivery Settings saved to live cloud!");
@@ -3742,7 +3957,7 @@
           class="p-3 rounded-2xl border cursor-pointer transition ${n.read ? "bg-[#16050A]/80 border-[#D4AF37]/15" : "bg-[#320A17] border-amber-400/50"}">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <p class="font-extrabold text-xs text-[#F3E5AB] truncate">${n.icon || "🔔"} ${n.title}</p>
+              <p class="font-extrabold text-xs text-[#F3E5AB] truncate">${n.icon || "&#128276;"} ${n.title}</p>
               <p class="text-[11px] text-rose-100/90 mt-0.5">${n.message}</p>
             </div>
             <span class="text-[9px] text-rose-200/60 shrink-0">${n.timeStr || ""}</span>
@@ -3760,7 +3975,7 @@
       if (!banner || !titleEl || !subEl) return;
 
       adminActiveToastOrderId = orderId || "";
-      if (iconEl) iconEl.textContent = icon || "🛍️";
+      if (iconEl) iconEl.innerHTML = icon || "&#128717;&#65039;";
       titleEl.textContent = title;
       subEl.textContent = sub;
       banner.classList.remove("hidden");
@@ -3771,7 +3986,7 @@
       }, 6500);
     }
 
-    function pushAdminNotification({ kind = "new_order", icon = "🛍️", title, message, orderId = "", silent = false }) {
+    function pushAdminNotification({ kind = "new_order", icon = "&#128717;&#65039;", title, message, orderId = "", silent = false }) {
       const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
       const entry = {
         id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -3872,9 +4087,9 @@
     window.triggerTestAdminOrderAlert = function () {
       pushAdminNotification({
         kind: "new_order",
-        icon: "🛍️",
-        title: "New Order • RHB-TEST",
-        message: "Demo Customer (₹399 • COD) — Test order alert sound & banner.",
+        icon: "&#128717;&#65039;",
+        title: "New Order \u2022 RHB-TEST",
+        message: "Demo Customer (\u20b9399 \u2022 COD) - Test order alert sound & banner.",
         orderId: ""
       });
     };
@@ -3902,17 +4117,17 @@
         if (!prev) {
           pushAdminNotification({
             kind: "new_order",
-            icon: "🛍️",
-            title: `New Order • ${cur.orderCode}`,
-            message: `${cur.customerName} placed an order of ₹${cur.total} (${cur.status}).`,
+            icon: "&#128717;&#65039;",
+            title: `New Order \u2022 ${cur.orderCode}`,
+            message: `${cur.customerName} placed an order of \u20b9${cur.total} (${cur.status}).`,
             orderId: id
           });
         } else if (prev.status !== cur.status) {
           pushAdminNotification({
             kind: "status_update",
-            icon: cur.status === "Delivered" ? "✅" : (cur.status === "Cancelled" ? "❌" : "📦"),
-            title: `Status Updated • ${cur.orderCode}`,
-            message: `${cur.customerName}'s order is now "${cur.status}" (₹${cur.total}).`,
+            icon: cur.status === "Delivered" ? "&#9989;" : (cur.status === "Cancelled" ? "&#10060;" : "&#128230;"),
+            title: `Status Updated \u2022 ${cur.orderCode}`,
+            message: `${cur.customerName}'s order is now "${cur.status}" (\u20b9${cur.total}).`,
             orderId: id
           });
         }
@@ -3933,8 +4148,63 @@
     onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), handleOrdersSnapshot, () => {
       onSnapshot(collection(db, "orders"), handleOrdersSnapshot);
     });
+
+    // --- Flipkart-Style Step-by-Step Back Button Navigation ---
+    let currentAdminTabName = "upload";
+    const origSwitchAdminTab = window.switchAdminTab;
+    window.switchAdminTab = function (tab, fromPop = false) {
+      if (!fromPop && tab && tab !== currentAdminTabName) {
+        try { window.history.pushState({ adminTab: tab }, ""); } catch (_) {}
+      }
+      currentAdminTabName = tab || "upload";
+      origSwitchAdminTab(tab);
+    };
+
+    function pushAdminModalHistory(modalName) {
+      try { window.history.pushState({ adminModal: modalName }, ""); } catch (_) {}
+    }
+
+    const origOpenStats = window.openStatsAdjustModal;
+    window.openStatsAdjustModal = function (f) { pushAdminModalHistory("stats"); origOpenStats(f); };
+    const origOpenEditOrd = window.openEditOrderModal;
+    window.openEditOrderModal = function (id) { pushAdminModalHistory("editOrd"); origOpenEditOrd(id); };
+    const origOpenItemMod = window.openAdminOrderItemModal;
+    window.openAdminOrderItemModal = function (oid, idx) { pushAdminModalHistory("itemMod"); origOpenItemMod(oid, idx); };
+    const origOpenInv = window.openAdminBillInvoice;
+    window.openAdminBillInvoice = function (oid) { pushAdminModalHistory("invoice"); origOpenInv(oid); };
+    const origOpenSs = window.openPaymentScreenshotModal;
+    window.openPaymentScreenshotModal = function (oid) { pushAdminModalHistory("paySs"); origOpenSs(oid); };
+    const origToggleNotif = window.toggleAdminNotifDrawer;
+    window.toggleAdminNotifDrawer = function () {
+      const bd = document.getElementById("adminNotifDrawerBackdrop");
+      const wasHidden = bd && bd.classList.contains("hidden");
+      if (wasHidden) pushAdminModalHistory("notifDrawer");
+      origToggleNotif();
+    };
+
+    try { window.history.replaceState({ adminRoot: true, adminTab: "upload" }, ""); } catch (_) {}
+
+    window.addEventListener("popstate", (ev) => {
+      const openModals = [
+        { id: "paymentScreenshotModal", close: closePaymentScreenshotModal },
+        { id: "adminInvoiceModal", close: closeAdminInvoiceModal },
+        { id: "orderItemDetailModal", close: closeOrderItemModal },
+        { id: "editOrderModal", close: closeEditOrderModal },
+        { id: "statsAdjustModal", close: closeStatsAdjustModal },
+        { id: "adminNotifDrawerBackdrop", close: closeAdminNotifDrawer }
+      ];
+      for (const m of openModals) {
+        const el = document.getElementById(m.id);
+        if (el && !el.classList.contains("hidden")) {
+          m.close();
+          return;
+        }
+      }
+      const targetTab = (ev.state && ev.state.adminTab) || "upload";
+      if (targetTab !== currentAdminTabName) {
+        window.switchAdminTab(targetTab, true);
+      }
+    });
   </script>
-</body>
-</html>
 </body>
 </html>
