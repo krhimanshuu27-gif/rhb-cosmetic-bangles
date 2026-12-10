@@ -621,7 +621,7 @@
               </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">Pincode *</label>
-                <input id="addrPincode" type="tel" maxlength="6" oninput="handlePincodeAutoFill(this.value)" placeholder="e.g. 812001" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+                <input id="addrPincode" type="tel" maxlength="6" oninput="handlePincodeAutoFill(this.value); syncAddressZoneAndMappingUI();" placeholder="e.g. 812001" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">Alternate Phone (Optional)</label>
@@ -633,11 +633,11 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="text-[10px] font-bold text-stone-600">Road Name, Area, Colony / Mohalla *</label>
-                <input id="addrArea" type="text" placeholder="e.g. Adampur, Khalifabagh, Tilkamanjhi" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+                <input id="addrArea" type="text" oninput="syncAddressZoneAndMappingUI();" placeholder="e.g. Adampur, Khalifabagh, Tilkamanjhi" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">City / District *</label>
-                <input id="addrCity" type="text" value="Bhagalpur" placeholder="City" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+                <input id="addrCity" type="text" value="Bhagalpur" oninput="syncAddressZoneAndMappingUI();" placeholder="City" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="text-[10px] font-bold text-stone-600">State *</label>
@@ -647,28 +647,31 @@
                 <label class="text-[10px] font-bold text-stone-600">Landmark (Optional)</label>
                 <input id="addrLandmark" type="text" placeholder="e.g. Near Kali Mandir / Station Chowk" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
-              <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">Google Maps Location Link (Optional / Auto-filled by GPS or Pin)</label>
-                <input id="addrMapLink" type="url" placeholder="https://maps.google.com/?q=..." class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
-              </div>
 
-              <!-- Automatic Zone Status + Blinkit-Style Ghar Ka Mapping (For Bhagalpur Local Delivery) -->
+              <!-- Zone Status Banner: Same-Day Bhagalpur Local vs. Normal Parcel Address -->
               <div class="sm:col-span-2 space-y-2 pt-1">
                 <div id="addrZoneDetectionBanner" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/90 border border-[#D4AF37]/60 text-[10px]">
-                  <span id="addrZoneStatusText" class="font-extrabold text-[#5A0E24]">&#128757; Bhagalpur Local Delivery Zone (Same-Day / Tomorrow)</span>
-                  <span id="addrZoneModePill" class="px-2 py-0.5 rounded-full bg-[#6B142F] text-white font-extrabold shrink-0">LOCAL EXPRESS</span>
+                  <span id="addrZoneStatusText" class="font-extrabold text-[#5A0E24]">&#128757; Bhagalpur Same-Day Delivery Zone &bull; Live Pin Active</span>
+                  <span id="addrZoneModePill" class="px-2 py-0.5 rounded-full bg-[#6B142F] text-white font-extrabold shrink-0">SAME-DAY LOCAL</span>
                 </div>
 
+                <!-- Normal Address Mode Notice (Shown when outside Bhagalpur same-day delivery area) -->
+                <div id="normalAddressModeBox" class="hidden bg-white border border-stone-200 rounded-2xl p-2.5 text-[10px] text-stone-600 space-y-1">
+                  <p class="font-extrabold text-[#3B0918]">&#128230; Normal Delivery Address Mode</p>
+                  <p>Yeh area Bhagalpur same-day local delivery zone mein nahi aata. Kripya upar normal pincode, house/building, area, city aur state bhar kar address save karein (standard parcel/courier delivery ke liye).</p>
+                </div>
+
+                <!-- Blinkit-Style Live Location & Interactive Pin Map (Shown ONLY for Bhagalpur same-day delivery area) -->
                 <div id="blinkitGharMappingBox" class="bg-white border border-[#D4AF37]/60 rounded-2xl p-2.5 space-y-2 shadow-2xs">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                      <p class="text-[11px] font-extrabold text-[#3B0918]">&#128205; Ghar Ka Mapping (Exact Pin / Gate Location)</p>
-                      <p class="text-[9px] text-stone-500">Tap anywhere on map or drag pin to mark your exact house/lane in Bhagalpur</p>
+                      <p class="text-[11px] font-extrabold text-[#3B0918]">&#128205; Live Blinkit Location &amp; Pin Map (Bhagalpur Same-Day)</p>
+                      <p id="gharLiveAddressLabel" class="text-[10px] font-semibold text-[#5A0E24] truncate max-w-[240px]">Bhagalpur, Bihar</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                       <button type="button" onclick="centerGharMapOnCurrentLocation()" id="gharMapCenterBtn"
-                        class="px-2 py-1 rounded-lg bg-[#6B142F] hover:bg-[#4F0D22] text-white text-[10px] font-extrabold">
-                        &#127919; Center Pin
+                        class="px-2.5 py-1 rounded-lg bg-[#2874f0] hover:bg-blue-700 text-white text-[10px] font-extrabold shadow-2xs">
+                        &#127919; Detect Live GPS
                       </button>
                       <button type="button" onclick="resetGharMapPinDefault()"
                         class="px-2 py-1 rounded-lg bg-[#FBF4E9] hover:bg-amber-100 text-[#5A0E24] border border-[#D4AF37]/50 text-[10px] font-bold">
@@ -699,7 +702,7 @@
                       style="left: 50%; top: 50%;"
                       class="absolute -translate-x-1/2 -translate-y-full flex flex-col items-center cursor-grab active:cursor-grabbing z-10">
                       <span class="px-2 py-0.5 rounded-full bg-[#3B0918] text-[#F3E5AB] border border-[#D4AF37] text-[9px] font-extrabold whitespace-nowrap shadow mb-0.5">
-                        Aapka Ghar
+                        Deliver Here
                       </span>
                       <span class="w-7 h-7 rounded-full bg-[#6B142F] text-white border-2 border-[#D4AF37] flex items-center justify-center text-xs font-extrabold shadow-lg">
                         &#128205;
@@ -710,6 +713,11 @@
                       <span id="gharMapCoordBadge" class="font-mono font-bold truncate">Lat: 25.242500, Lng: 86.984200</span>
                       <span class="font-extrabold text-[#6B142F] shrink-0">Drag / Tap Pin</span>
                     </div>
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600">Google Maps Pin Link (Auto-updated on GPS / Pin Move)</label>
+                    <input id="addrMapLink" type="url" placeholder="https://maps.google.com/?q=25.242500,86.984200" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-1.5 text-[11px] bg-[#FCF9F6] font-mono" />
                   </div>
                 </div>
               </div>
@@ -3285,6 +3293,7 @@
           }
           if (addr.state) document.getElementById("addrState").value = addr.state;
           if (addr.postcode) document.getElementById("addrPincode").value = addr.postcode.replace(/\D/g, "").slice(0, 6);
+          syncAddressZoneAndMappingUI();
         } catch (_) {}
         if (btn) btn.innerHTML = "&#127919; Use My Current Location";
       }, () => {
@@ -4123,7 +4132,7 @@
       }
     }, (err) => console.error("Orders sync:", err));
 
-    // --- Automatic Bhagalpur Local Pincode/Area Detection & Blinkit Ghar Ka Mapping ---
+    // --- Automatic Bhagalpur Same-Day Local Zone + Blinkit Live Pin vs. Normal Address ---
     const DEFAULT_LOCAL_PINCODES = ["812001", "812002", "812003", "812004", "812005", "812006", "812007", "812010", "813210"];
     const DEFAULT_LOCAL_AREAS = [
       "adampur", "khalifabagh", "tilkamanjhi", "zero mile", "nathnagar",
@@ -4134,6 +4143,8 @@
     let gharPinPercentX = 50;
     let gharPinPercentY = 50;
     let gharDraggingPin = false;
+    let gharLatVal = 25.242500;
+    let gharLngVal = 86.984200;
 
     function getConfiguredLocalPincodes() {
       const raw = String(settings.localPincodes || DEFAULT_LOCAL_PINCODES.join(", "));
@@ -4150,23 +4161,38 @@
     function isBhagalpurLocalAddress(pincodeVal = "", areaVal = "", cityVal = "", fullAddrVal = "") {
       const pin = String(pincodeVal || "").replace(/\D/g, "").trim();
       const localPins = getConfiguredLocalPincodes();
-      if (pin.length >= 6 && localPins.includes(pin)) return true;
-      if (pin.length >= 6 && !localPins.includes(pin)) {
-        const areaText = `${areaVal} ${cityVal} ${fullAddrVal}`.toLowerCase();
-        const localAreas = getConfiguredLocalAreas();
-        const hasLocalArea = localAreas.some(a => a && areaText.includes(a));
-        if (!hasLocalArea) return false;
-      }
       const combined = `${areaVal} ${cityVal} ${fullAddrVal}`.toLowerCase();
       const localAreas = getConfiguredLocalAreas();
-      return localAreas.some(a => a && combined.includes(a));
+      const hasLocalArea = localAreas.some(a => a && combined.includes(a));
+
+      if (pin.length >= 6) {
+        if (localPins.includes(pin)) return true;
+        // If user entered a non-Bhagalpur city/state or a pincode outside Bhagalpur local list without a local area match
+        const cityLow = String(cityVal || "").toLowerCase();
+        if (cityLow && !cityLow.includes("bhagalpur") && !hasLocalArea) return false;
+        return hasLocalArea;
+      }
+      if (!pin.trim() && !areaVal.trim() && !cityVal.trim()) {
+        return true; // Default Bhagalpur in form
+      }
+      return hasLocalArea;
     }
 
     function coordsFromPinPercent(px, py) {
-      // Bhagalpur center ~ (25.2425, 86.9842) with subtle local offset
-      const lat = (25.2425 + (50 - py) * 0.00065).toFixed(6);
-      const lon = (86.9842 + (px - 50) * 0.00075).toFixed(6);
+      const lat = (gharLatVal + (50 - py) * 0.00065).toFixed(6);
+      const lon = (gharLngVal + (px - 50) * 0.00075).toFixed(6);
       return { lat, lon };
+    }
+
+    function refreshLivePinAddressPreview() {
+      const lbl = document.getElementById("gharLiveAddressLabel");
+      if (!lbl) return;
+      const house = (document.getElementById("addrHouse")?.value || "").trim();
+      const area = (document.getElementById("addrArea")?.value || "").trim();
+      const city = (document.getElementById("addrCity")?.value || "").trim() || "Bhagalpur";
+      const pin = (document.getElementById("addrPincode")?.value || "").trim();
+      const summary = [house, area, city, pin].filter(Boolean).join(", ");
+      lbl.textContent = summary || "Bhagalpur Same-Day Delivery Area";
     }
 
     function applyGharPinToForm(px, py, updateMapInput = true) {
@@ -4188,6 +4214,7 @@
           mapInp.value = `https://www.google.com/maps?q=${lat},${lon}`;
         }
       }
+      refreshLivePinAddressPreview();
     }
 
     window.handleGharMapCanvasClick = function (ev) {
@@ -4223,14 +4250,74 @@
     };
 
     window.centerGharMapOnCurrentLocation = function () {
-      if (typeof window.useMyCurrentLocationForAddress === "function") {
-        window.useMyCurrentLocationForAddress();
+      const btn = document.getElementById("gharMapCenterBtn");
+      const statusEl = document.getElementById("gpsStatusMsg");
+      if (!navigator.geolocation) {
+        return alert("Location access is not supported on this browser.");
       }
-      applyGharPinToForm(50, 50, true);
-      syncAddressZoneAndMappingUI();
+      if (btn) btn.textContent = "Locating...";
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const latNum = Number(pos.coords.latitude);
+        const lonNum = Number(pos.coords.longitude);
+        const lat = latNum.toFixed(6);
+        const lon = lonNum.toFixed(6);
+        gharLatVal = latNum;
+        gharLngVal = lonNum;
+
+        let detectedCity = "";
+        let detectedState = "";
+        let detectedPin = "";
+        let detectedArea = "";
+        try {
+          const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+          const data = await resp.json();
+          const addr = data && data.address ? data.address : {};
+          const areaParts = [addr.road, addr.suburb, addr.neighbourhood, addr.village].filter(Boolean);
+          detectedArea = areaParts.join(", ");
+          detectedCity = addr.city || addr.town || addr.county || "";
+          detectedState = addr.state || "";
+          detectedPin = (addr.postcode || "").replace(/\D/g, "").slice(0, 6);
+        } catch (_) {}
+
+        const isLocalLive = isBhagalpurLocalAddress(detectedPin, detectedArea, detectedCity, `${detectedArea} ${detectedCity}`);
+        if (!isLocalLive) {
+          if (btn) btn.innerHTML = "&#127919; Detect Live GPS";
+          if (detectedPin && document.getElementById("addrPincode")) document.getElementById("addrPincode").value = detectedPin;
+          if (detectedCity && document.getElementById("addrCity")) document.getElementById("addrCity").value = detectedCity;
+          if (detectedState && document.getElementById("addrState")) document.getElementById("addrState").value = detectedState;
+          if (detectedArea && document.getElementById("addrArea") && !document.getElementById("addrArea").value.trim()) {
+            document.getElementById("addrArea").value = detectedArea;
+          }
+          syncAddressZoneAndMappingUI();
+          alert("Aapki live GPS location Bhagalpur same-day delivery area se bahar hai. Normal address mode aktiv kar diya gaya hai.");
+          return;
+        }
+
+        if (detectedArea && document.getElementById("addrArea") && !document.getElementById("addrArea").value.trim()) {
+          document.getElementById("addrArea").value = detectedArea;
+        }
+        if (detectedCity && document.getElementById("addrCity")) document.getElementById("addrCity").value = detectedCity || "Bhagalpur";
+        if (detectedState && document.getElementById("addrState")) document.getElementById("addrState").value = detectedState || "Bihar";
+        if (detectedPin && document.getElementById("addrPincode")) document.getElementById("addrPincode").value = detectedPin;
+
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+        if (document.getElementById("addrMapLink")) document.getElementById("addrMapLink").value = mapsUrl;
+        if (statusEl) {
+          statusEl.innerHTML = `&#128205; Live GPS Pin Set (${lat}, ${lon}) &bull; Same-Day Bhagalpur Delivery`;
+          statusEl.classList.remove("hidden");
+        }
+        applyGharPinToForm(50, 50, true);
+        syncAddressZoneAndMappingUI();
+        if (btn) btn.innerHTML = "&#127919; Detect Live GPS";
+      }, () => {
+        if (btn) btn.innerHTML = "&#127919; Detect Live GPS";
+        alert("Please allow Location permission in browser settings to pin your exact live location.");
+      }, { enableHighAccuracy: true, timeout: 10000 });
     };
 
     window.resetGharMapPinDefault = function () {
+      gharLatVal = 25.242500;
+      gharLngVal = 86.984200;
       applyGharPinToForm(50, 50, true);
     };
 
@@ -4243,26 +4330,35 @@
       const statusEl = document.getElementById("addrZoneStatusText");
       const pillEl = document.getElementById("addrZoneModePill");
       const mapBox = document.getElementById("blinkitGharMappingBox");
-      const etaTxt = settings.localEtaText || "Same-Day / Tomorrow Local Delivery";
+      const normalBox = document.getElementById("normalAddressModeBox");
+      const gpsTopBtn = document.getElementById("gpsLocationBtn");
+      const mapLinkInp = document.getElementById("addrMapLink");
+      const etaTxt = settings.localEtaText || "Same-Day Delivery";
 
       if (isLocal) {
-        if (statusEl) statusEl.innerHTML = `&#128757; Bhagalpur Local (${etaTxt}) &bull; Ghar Ka Mapping Active`;
+        if (statusEl) statusEl.innerHTML = `&#128757; Bhagalpur ${etaTxt} Zone &bull; Live Blinkit Pin Active`;
         if (pillEl) {
-          pillEl.textContent = "LOCAL EXPRESS";
+          pillEl.textContent = "SAME-DAY LOCAL";
           pillEl.className = "px-2 py-0.5 rounded-full bg-[#6B142F] text-white font-extrabold shrink-0";
         }
         if (mapBox) mapBox.classList.remove("hidden");
+        if (normalBox) normalBox.classList.add("hidden");
+        if (gpsTopBtn) gpsTopBtn.classList.remove("hidden");
+        refreshLivePinAddressPreview();
       } else {
-        if (statusEl) statusEl.innerHTML = "&#128230; Outside Bhagalpur Local Zone &bull; Standard Parcel / Courier";
+        if (statusEl) statusEl.innerHTML = "&#128230; Outside Bhagalpur Same-Day Zone &bull; Normal Address Mode";
         if (pillEl) {
-          pillEl.textContent = "PARCEL MODE";
+          pillEl.textContent = "NORMAL ADDRESS";
           pillEl.className = "px-2 py-0.5 rounded-full bg-stone-700 text-white font-extrabold shrink-0";
         }
         if (mapBox) mapBox.classList.add("hidden");
+        if (normalBox) normalBox.classList.remove("hidden");
+        if (gpsTopBtn) gpsTopBtn.classList.add("hidden");
+        if (mapLinkInp) mapLinkInp.value = "";
       }
     }
 
-    ["addrPincode", "addrArea", "addrCity"].forEach(id => {
+    ["addrPincode", "addrArea", "addrCity", "addrHouse"].forEach(id => {
       document.addEventListener("input", (ev) => {
         if (ev.target && ev.target.id === id) syncAddressZoneAndMappingUI();
       });
@@ -4286,7 +4382,7 @@
       const city = cityVal.trim() || "Bhagalpur";
       const state = document.getElementById("addrState").value.trim() || "Bihar";
       const landmark = document.getElementById("addrLandmark").value.trim();
-      const mapLink = document.getElementById("addrMapLink").value.trim();
+      const mapLink = isLocal ? (document.getElementById("addrMapLink")?.value || "").trim() : "";
 
       if (!fullName || phone.length < 10) return alert("Please enter Receiver Full Name and 10-digit Mobile Number.");
       if (!house || !area) return alert("Please enter House/Building and Road/Area/Colony.");
