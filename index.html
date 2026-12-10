@@ -648,8 +648,70 @@
                 <input id="addrLandmark" type="text" placeholder="e.g. Near Kali Mandir / Station Chowk" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
               </div>
               <div class="sm:col-span-2">
-                <label class="text-[10px] font-bold text-stone-600">Google Maps Location Link (Optional / Auto-filled by GPS)</label>
+                <label class="text-[10px] font-bold text-stone-600">Google Maps Location Link (Optional / Auto-filled by GPS or Pin)</label>
                 <input id="addrMapLink" type="url" placeholder="https://maps.google.com/?q=..." class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs bg-white" />
+              </div>
+
+              <!-- Automatic Zone Status + Blinkit-Style Ghar Ka Mapping (For Bhagalpur Local Delivery) -->
+              <div class="sm:col-span-2 space-y-2 pt-1">
+                <div id="addrZoneDetectionBanner" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/90 border border-[#D4AF37]/60 text-[10px]">
+                  <span id="addrZoneStatusText" class="font-extrabold text-[#5A0E24]">&#128757; Bhagalpur Local Delivery Zone (Same-Day / Tomorrow)</span>
+                  <span id="addrZoneModePill" class="px-2 py-0.5 rounded-full bg-[#6B142F] text-white font-extrabold shrink-0">LOCAL EXPRESS</span>
+                </div>
+
+                <div id="blinkitGharMappingBox" class="bg-white border border-[#D4AF37]/60 rounded-2xl p-2.5 space-y-2 shadow-2xs">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                      <p class="text-[11px] font-extrabold text-[#3B0918]">&#128205; Ghar Ka Mapping (Exact Pin / Gate Location)</p>
+                      <p class="text-[9px] text-stone-500">Tap anywhere on map or drag pin to mark your exact house/lane in Bhagalpur</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="centerGharMapOnCurrentLocation()" id="gharMapCenterBtn"
+                        class="px-2 py-1 rounded-lg bg-[#6B142F] hover:bg-[#4F0D22] text-white text-[10px] font-extrabold">
+                        &#127919; Center Pin
+                      </button>
+                      <button type="button" onclick="resetGharMapPinDefault()"
+                        class="px-2 py-1 rounded-lg bg-[#FBF4E9] hover:bg-amber-100 text-[#5A0E24] border border-[#D4AF37]/50 text-[10px] font-bold">
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="gharMappingCanvasWrap"
+                    onclick="handleGharMapCanvasClick(event)"
+                    onpointermove="handleGharMapPointerMove(event)"
+                    onpointerup="handleGharMapPointerUp(event)"
+                    class="relative w-full h-44 rounded-xl overflow-hidden border border-[#E8D8C8] bg-[#FBF4E9] select-none touch-none cursor-crosshair">
+                    <svg viewBox="0 0 400 220" preserveAspectRatio="none" class="w-full h-full block pointer-events-none">
+                      <rect width="400" height="220" fill="#F8F1E7" />
+                      <path d="M0 45 L400 52 M0 112 L400 108 M0 175 L400 178" stroke="#E5D3C1" stroke-width="6" fill="none" />
+                      <path d="M82 0 L78 220 M198 0 L204 220 M318 0 L312 220" stroke="#E5D3C1" stroke-width="5" fill="none" />
+                      <path d="M0 78 L400 78" stroke="#D4AF37" stroke-width="3" stroke-dasharray="6 4" opacity="0.55" fill="none" />
+                      <path d="M198 0 L198 220" stroke="#6B142F" stroke-width="2.5" opacity="0.22" fill="none" />
+                      <rect x="98" y="58" width="88" height="42" rx="6" fill="#EFE3D6" opacity="0.65" />
+                      <rect x="216" y="120" width="86" height="44" rx="6" fill="#EFE3D6" opacity="0.65" />
+                      <text x="16" y="34" font-size="9" font-weight="700" fill="#8E6518" opacity="0.85">Station / Khalifabagh Rd</text>
+                      <text x="215" y="102" font-size="9" font-weight="700" fill="#6B142F" opacity="0.75">Tilkamanjhi / Adampur Ln</text>
+                    </svg>
+
+                    <div id="gharMapPinMarker"
+                      onpointerdown="handleGharMapPinPointerDown(event)"
+                      style="left: 50%; top: 50%;"
+                      class="absolute -translate-x-1/2 -translate-y-full flex flex-col items-center cursor-grab active:cursor-grabbing z-10">
+                      <span class="px-2 py-0.5 rounded-full bg-[#3B0918] text-[#F3E5AB] border border-[#D4AF37] text-[9px] font-extrabold whitespace-nowrap shadow mb-0.5">
+                        Aapka Ghar
+                      </span>
+                      <span class="w-7 h-7 rounded-full bg-[#6B142F] text-white border-2 border-[#D4AF37] flex items-center justify-center text-xs font-extrabold shadow-lg">
+                        &#128205;
+                      </span>
+                    </div>
+
+                    <div class="absolute bottom-1.5 left-2 right-2 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-xs border border-[#E8D8C8] rounded-lg px-2 py-1 text-[9px] text-[#3B0918]">
+                      <span id="gharMapCoordBadge" class="font-mono font-bold truncate">Lat: 25.242500, Lng: 86.984200</span>
+                      <span class="font-extrabold text-[#6B142F] shrink-0">Drag / Tap Pin</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -4051,6 +4113,299 @@
         if (trPhone.length >= 10) searchCustomerOrders();
       }
     }, (err) => console.error("Orders sync:", err));
-  </script>
+
+    // --- Automatic Bhagalpur Local Pincode/Area Detection & Blinkit Ghar Ka Mapping ---
+    const DEFAULT_LOCAL_PINCODES = ["812001", "812002", "812003", "812004", "812005", "812006", "812007", "812010", "813210"];
+    const DEFAULT_LOCAL_AREAS = [
+      "adampur", "khalifabagh", "tilkamanjhi", "zero mile", "nathnagar",
+      "sabour", "barari", "khanjarpur", "mundichak", "bhikhanpur",
+      "tatarpur", "mirjanhat", "aliganj", "champanagar", "university road", "bhagalpur"
+    ];
+
+    let gharPinPercentX = 50;
+    let gharPinPercentY = 50;
+    let gharDraggingPin = false;
+
+    function getConfiguredLocalPincodes() {
+      const raw = String(settings.localPincodes || DEFAULT_LOCAL_PINCODES.join(", "));
+      const list = raw.split(/[\s,]+/).map(s => s.replace(/\D/g, "").trim()).filter(Boolean);
+      return list.length > 0 ? list : DEFAULT_LOCAL_PINCODES;
+    }
+
+    function getConfiguredLocalAreas() {
+      const raw = String(settings.localAreas || DEFAULT_LOCAL_AREAS.join(", "));
+      const list = raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+      return list.length > 0 ? list : DEFAULT_LOCAL_AREAS;
+    }
+
+    function isBhagalpurLocalAddress(pincodeVal = "", areaVal = "", cityVal = "", fullAddrVal = "") {
+      const pin = String(pincodeVal || "").replace(/\D/g, "").trim();
+      const localPins = getConfiguredLocalPincodes();
+      if (pin.length >= 6 && localPins.includes(pin)) return true;
+      if (pin.length >= 6 && !localPins.includes(pin)) {
+        const areaText = `${areaVal} ${cityVal} ${fullAddrVal}`.toLowerCase();
+        const localAreas = getConfiguredLocalAreas();
+        const hasLocalArea = localAreas.some(a => a && areaText.includes(a));
+        if (!hasLocalArea) return false;
+      }
+      const combined = `${areaVal} ${cityVal} ${fullAddrVal}`.toLowerCase();
+      const localAreas = getConfiguredLocalAreas();
+      return localAreas.some(a => a && combined.includes(a));
+    }
+
+    function coordsFromPinPercent(px, py) {
+      // Bhagalpur center ~ (25.2425, 86.9842) with subtle local offset
+      const lat = (25.2425 + (50 - py) * 0.00065).toFixed(6);
+      const lon = (86.9842 + (px - 50) * 0.00075).toFixed(6);
+      return { lat, lon };
+    }
+
+    function applyGharPinToForm(px, py, updateMapInput = true) {
+      gharPinPercentX = Math.max(10, Math.min(90, Number(px) || 50));
+      gharPinPercentY = Math.max(14, Math.min(86, Number(py) || 50));
+      const marker = document.getElementById("gharMapPinMarker");
+      const badge = document.getElementById("gharMapCoordBadge");
+      if (marker) {
+        marker.style.left = `${gharPinPercentX}%`;
+        marker.style.top = `${gharPinPercentY}%`;
+      }
+      const { lat, lon } = coordsFromPinPercent(gharPinPercentX, gharPinPercentY);
+      if (badge) {
+        badge.textContent = `Lat: ${lat}, Lng: ${lon}`;
+      }
+      if (updateMapInput) {
+        const mapInp = document.getElementById("addrMapLink");
+        if (mapInp) {
+          mapInp.value = `https://www.google.com/maps?q=${lat},${lon}`;
+        }
+      }
+    }
+
+    window.handleGharMapCanvasClick = function (ev) {
+      if (gharDraggingPin) return;
+      const wrap = document.getElementById("gharMappingCanvasWrap");
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = ((ev.clientX - rect.left) / rect.width) * 100;
+      const py = ((ev.clientY - rect.top) / rect.height) * 100;
+      applyGharPinToForm(px, py, true);
+    };
+
+    window.handleGharMapPinPointerDown = function (ev) {
+      ev.stopPropagation();
+      gharDraggingPin = true;
+      try { ev.currentTarget.setPointerCapture?.(ev.pointerId); } catch (_) {}
+    };
+
+    window.handleGharMapPointerMove = function (ev) {
+      if (!gharDraggingPin) return;
+      const wrap = document.getElementById("gharMappingCanvasWrap");
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = ((ev.clientX - rect.left) / rect.width) * 100;
+      const py = ((ev.clientY - rect.top) / rect.height) * 100;
+      applyGharPinToForm(px, py, true);
+    };
+
+    window.handleGharMapPointerUp = function () {
+      gharDraggingPin = false;
+    };
+
+    window.centerGharMapOnCurrentLocation = function () {
+      if (typeof window.useMyCurrentLocationForAddress === "function") {
+        window.useMyCurrentLocationForAddress();
+      }
+      applyGharPinToForm(50, 50, true);
+      syncAddressZoneAndMappingUI();
+    };
+
+    window.resetGharMapPinDefault = function () {
+      applyGharPinToForm(50, 50, true);
+    };
+
+    function syncAddressZoneAndMappingUI() {
+      const pinVal = document.getElementById("addrPincode")?.value || "";
+      const areaVal = document.getElementById("addrArea")?.value || "";
+      const cityVal = document.getElementById("addrCity")?.value || "";
+      const isLocal = isBhagalpurLocalAddress(pinVal, areaVal, cityVal, "");
+
+      const statusEl = document.getElementById("addrZoneStatusText");
+      const pillEl = document.getElementById("addrZoneModePill");
+      const mapBox = document.getElementById("blinkitGharMappingBox");
+      const etaTxt = settings.localEtaText || "Same-Day / Tomorrow Local Delivery";
+
+      if (isLocal) {
+        if (statusEl) statusEl.innerHTML = `&#128757; Bhagalpur Local (${etaTxt}) &bull; Ghar Ka Mapping Active`;
+        if (pillEl) {
+          pillEl.textContent = "LOCAL EXPRESS";
+          pillEl.className = "px-2 py-0.5 rounded-full bg-[#6B142F] text-white font-extrabold shrink-0";
+        }
+        if (mapBox) mapBox.classList.remove("hidden");
+      } else {
+        if (statusEl) statusEl.innerHTML = "&#128230; Outside Bhagalpur Local Zone &bull; Standard Parcel / Courier";
+        if (pillEl) {
+          pillEl.textContent = "PARCEL MODE";
+          pillEl.className = "px-2 py-0.5 rounded-full bg-stone-700 text-white font-extrabold shrink-0";
+        }
+        if (mapBox) mapBox.classList.add("hidden");
+      }
+    }
+
+    ["addrPincode", "addrArea", "addrCity"].forEach(id => {
+      document.addEventListener("input", (ev) => {
+        if (ev.target && ev.target.id === id) syncAddressZoneAndMappingUI();
+      });
+    });
+
+    const origAddCustomerAddress = window.addCustomerAddress;
+    window.addCustomerAddress = function () {
+      const pinVal = document.getElementById("addrPincode")?.value || "";
+      const areaVal = document.getElementById("addrArea")?.value || "";
+      const cityVal = document.getElementById("addrCity")?.value || "";
+      const isLocal = isBhagalpurLocalAddress(pinVal, areaVal, cityVal, "");
+
+      const editIdx = Number(document.getElementById("editAddrIndex").value);
+      const label = document.getElementById("newAddrLabel").value || "Home";
+      const fullName = document.getElementById("addrFullName").value.trim() || customerAccount.name || "";
+      const phone = document.getElementById("addrPhone").value.replace(/\D/g, "").slice(-10) || customerAccount.phone || "";
+      const pincode = pinVal.replace(/\D/g, "").slice(0, 6);
+      const altPhone = document.getElementById("addrAltPhone").value.replace(/\D/g, "").slice(-10);
+      const house = document.getElementById("addrHouse").value.trim();
+      const area = areaVal.trim();
+      const city = cityVal.trim() || "Bhagalpur";
+      const state = document.getElementById("addrState").value.trim() || "Bihar";
+      const landmark = document.getElementById("addrLandmark").value.trim();
+      const mapLink = document.getElementById("addrMapLink").value.trim();
+
+      if (!fullName || phone.length < 10) return alert("Please enter Receiver Full Name and 10-digit Mobile Number.");
+      if (!house || !area) return alert("Please enter House/Building and Road/Area/Colony.");
+
+      if (!Array.isArray(customerAccount.addresses)) customerAccount.addresses = [];
+      const addrObj = {
+        label,
+        fullName,
+        phone,
+        altPhone,
+        pincode,
+        house,
+        area,
+        city,
+        state,
+        landmark,
+        mapLink,
+        deliveryZoneType: isLocal ? "local" : "parcel",
+        pinCoords: isLocal ? { x: gharPinPercentX, y: gharPinPercentY } : null,
+        text: formatFullAddressString({ house, area, landmark, city, state, pincode }),
+        isDefault: editIdx >= 0 ? Boolean(customerAccount.addresses[editIdx]?.isDefault) : customerAccount.addresses.length === 0
+      };
+
+      if (editIdx >= 0 && editIdx < customerAccount.addresses.length) {
+        customerAccount.addresses[editIdx] = addrObj;
+      } else {
+        customerAccount.addresses.unshift(addrObj);
+      }
+
+      resetAddressForm();
+      syncAddressZoneAndMappingUI();
+      persistCustomerAccount();
+    };
+
+    const origGetCartTotals = getCartTotals;
+    getCartTotals = function () {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const minFree = Number(settings.freeDeliveryMin ?? 499);
+      const addrText = (document.getElementById("custAddress")?.value || "").trim();
+      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
+      const detectedPin = pinMatch ? pinMatch[1] : "";
+      const isLocal = isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
+      const baseFee = isLocal
+        ? Number(settings.deliveryFee ?? 30)
+        : Number(settings.parcelFee ?? settings.deliveryFee ?? 60);
+      const deliveryFee = subtotal === 0 ? 0 : (minFree > 0 && subtotal >= minFree ? 0 : baseFee);
+      const grandTotal = subtotal + deliveryFee;
+      return { subtotal, minFree, deliveryFee, grandTotal, isLocal };
+    };
+
+    const origPlaceOrder = window.placeOrder;
+    window.placeOrder = async function () {
+      const rawAddr = (document.getElementById("custAddress")?.value || "").trim();
+      const pinMatch = rawAddr.match(/\b([1-9][0-9]{5})\b/);
+      const detectedPin = pinMatch ? pinMatch[1] : "";
+      const isLocalOrder = isBhagalpurLocalAddress(detectedPin, rawAddr, "Bhagalpur", rawAddr);
+      window.__lastDetectedOrderDeliveryType = isLocalOrder ? "local" : "parcel";
+      return origPlaceOrder();
+    };
+
+    // --- Flipkart-Style Step-by-Step Back Button Navigation ---
+    function pushStoreModalState(key) {
+      try { window.history.pushState({ rhbStoreModal: key }, ""); } catch (_) {}
+    }
+
+    const storeModalWrappers = [
+      ["openFilterDrawer", "filterDrawer"],
+      ["openShopDetailsModal", "shopDetails"],
+      ["openCategoryDrawer", "categoryDrawer"],
+      ["openProductDetail", "productDetail"],
+      ["openImageZoomLightbox", "zoomLightbox"],
+      ["openCart", "cart"],
+      ["openTrackModal", "track"],
+      ["openAccountModal", "account"],
+      ["openCustomerBillInvoice", "invoice"]
+    ];
+
+    storeModalWrappers.forEach(([fnName, key]) => {
+      if (typeof window[fnName] === "function") {
+        const prevFn = window[fnName];
+        window[fnName] = function (...args) {
+          pushStoreModalState(key);
+          const res = prevFn.apply(this, args);
+          if (key === "account") {
+            setTimeout(() => {
+              applyGharPinToForm(50, 50, false);
+              syncAddressZoneAndMappingUI();
+            }, 40);
+          }
+          return res;
+        };
+      }
+    });
+
+    const origToggleCustDrawer = window.toggleCustNotifDrawer;
+    window.toggleCustNotifDrawer = function () {
+      const bd = document.getElementById("custNotifDrawerBackdrop");
+      if (bd && bd.classList.contains("hidden")) pushStoreModalState("custNotifDrawer");
+      origToggleCustDrawer();
+    };
+
+    try { window.history.replaceState({ rhbStoreHome: true }, ""); } catch (_) {}
+
+    window.addEventListener("popstate", () => {
+      const layers = [
+        { id: "imageZoomLightbox", close: closeImageZoomLightbox },
+        { id: "customerInvoiceModal", close: closeCustomerInvoiceModal },
+        { id: "productDetailModal", close: closeProductDetail },
+        { id: "cartModal", close: closeCart },
+        { id: "trackModal", close: closeTrackModal },
+        { id: "customerAccountModal", close: closeAccountModal },
+        { id: "categoryDrawerModal", close: closeCategoryDrawer },
+        { id: "filterDrawerModal", close: closeFilterDrawer },
+        { id: "shopDetailsModal", close: closeShopDetailsModal },
+        { id: "custNotifDrawerBackdrop", close: closeCustNotifDrawer }
+      ];
+      for (const layer of layers) {
+        const el = document.getElementById(layer.id);
+        if (el && !el.classList.contains("hidden")) {
+          layer.close();
+          return;
+        }
+      }
+    });
+
+    // Initialize map pin & zone status on load
+    applyGharPinToForm(50, 50, false);
+    syncAddressZoneAndMappingUI();
+
 </body>
 </html>
