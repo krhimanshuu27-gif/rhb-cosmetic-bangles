@@ -2915,6 +2915,46 @@
       document.getElementById("trackModal").classList.add("hidden");
       document.getElementById("trackModal").classList.remove("flex");
     };
+    
+        function isBhagalpurLocalCustomerOrder(o) {
+      if (!o) return false;
+      if (o.deliveryType === "parcel") return false;
+      if (o.deliveryType === "local") return true;
+      const addrText = String(o.address || "").trim();
+      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
+      const detectedPin = pinMatch ? pinMatch[1] : "";
+      if (typeof isBhagalpurLocalAddress === "function") {
+        return isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
+      }
+      return true;
+    }
+
+    function getCustomerOrderDeliveryOtp(o) {
+      if (o && o.deliveryOtp && String(o.deliveryOtp).trim().length === 4) {
+        return String(o.deliveryOtp).trim();
+      }
+      const digits = String(o?.orderCode || o?.customerPhone || o?.id || "4829").replace(/\D/g, "");
+      const num = parseInt(digits.slice(-4) || "4829", 10);
+      return String(1000 + (num % 9000)).padStart(4, "0");
+    }
+
+    function renderCustomerOtpStrip(o) {
+      if (!isBhagalpurLocalCustomerOrder(o)) return "";
+      const st = String(o?.status || "Order Placed").trim();
+      if (st === "Cancelled") return "";
+      const otp = getCustomerOrderDeliveryOtp(o);
+      if (st === "Delivered") {
+        return `<div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 text-[10px] font-bold text-emerald-800">
+          <span>&#9989; Local Delivery OTP Verified</span>
+          <span class="font-mono font-extrabold">${otp}</span>
+        </div>`;
+      }
+      return `<div class="flex items-center justify-between bg-amber-50 border border-[#D4AF37]/60 rounded-xl px-2.5 py-1.5 text-[10px]">
+        <span class="font-bold text-[#5A0E24]">&#128272; Local Delivery OTP (Rider ko batayein):</span>
+        <span class="font-mono font-extrabold text-sm text-[#3B0918] tracking-widest bg-white px-2 py-0.5 rounded-lg border border-[#D4AF37]/50">${otp}</span>
+      </div>`;
+    }
+
     window.searchCustomerOrders = function () {
       const phone = document.getElementById("trackPhoneInput").value.trim();
       const box = document.getElementById("trackResultsBox");
@@ -2950,6 +2990,7 @@
               </div>
             `).join("")}
           </div>
+          ${renderCustomerOtpStrip(o)}
           <div class="text-[10px] text-stone-500 font-semibold">&#128338; Ordered: ${formatOrderDateTime(o)}</div>
           <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EFE3D6]">
             <p class="font-extrabold text-xs text-[#3B0918]">Total: &#8377;${o.total} &bull; ${o.paymentMethod || "WhatsApp"}</p>
@@ -3437,6 +3478,7 @@
               </div>
             `).join("")}
           </div>
+          ${renderCustomerOtpStrip(o)}
           <div class="text-[10px] text-stone-500 font-semibold">&#128338; Ordered: ${formatOrderDateTime(o)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-[#EFE3D6]">
             <span class="text-[11px] font-extrabold text-[#3B0918]">Total: &#8377;${o.total} &bull; ${o.paymentMethod || "WhatsApp"}</span>
