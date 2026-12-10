@@ -1054,6 +1054,54 @@
     </div>
   </div>
 
+  <script>
+    (function ensureEarlyAdminAuth() {
+      const PASS_KEY = "1625@rhbkaveri";
+      const SESS_KEY = "rhb_admin_unlocked_v1";
+
+      function applyLockUI() {
+        const unlocked = sessionStorage.getItem(SESS_KEY) === "1";
+        const lockScreen = document.getElementById("adminLockScreen");
+        const dash = document.getElementById("adminDashboard");
+        const lockBtn = document.getElementById("lockAdminBtn");
+        if (lockScreen) lockScreen.classList.toggle("hidden", unlocked);
+        if (dash) dash.classList.toggle("hidden", !unlocked);
+        if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
+      }
+
+      window.unlockAdminPanel = function () {
+        const inp = document.getElementById("adminPasswordInput");
+        const errEl = document.getElementById("adminLockError");
+        const val = (inp ? inp.value : "").trim();
+        if (val === PASS_KEY) {
+          try {
+            sessionStorage.setItem(SESS_KEY, "1");
+          } catch (_) {}
+          if (errEl) errEl.classList.add("hidden");
+          applyLockUI();
+          if (typeof window.__rhbAfterUnlock === "function") {
+            window.__rhbAfterUnlock();
+          }
+        } else {
+          if (errEl) {
+            errEl.textContent = "Incorrect password. Please try again.";
+            errEl.classList.remove("hidden");
+          }
+        }
+      };
+
+      window.lockAdminSession = function () {
+        try {
+          sessionStorage.removeItem(SESS_KEY);
+        } catch (_) {}
+        const inp = document.getElementById("adminPasswordInput");
+        if (inp) inp.value = "";
+        applyLockUI();
+      };
+
+      document.addEventListener("DOMContentLoaded", applyLockUI);
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1351,7 +1399,7 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function getDeliveryPartnersList() {
@@ -1576,6 +1624,7 @@
       if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
     }
 
+    window.__rhbAfterUnlock = openDashboardAfterUnlock;
     function openDashboardAfterUnlock() {
       applySessionVisibility();
       populateAdminCategoryDropdowns();
