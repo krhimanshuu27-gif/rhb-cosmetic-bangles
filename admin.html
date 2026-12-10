@@ -231,9 +231,10 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Auto-Upload to Cloudinary — Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload — Max 5)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+              <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
               <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
             </div>
             <div>
@@ -393,7 +394,7 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Auto-Upload From Gallery (Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Upload From Gallery (Max 5)</label>
               <input id="festProdImageFile" type="file" accept="image/*" multiple onchange="handleFestProdImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
               <p id="festCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
@@ -1054,54 +1055,6 @@
     </div>
   </div>
 
-  <script>
-    (function ensureEarlyAdminAuth() {
-      const PASS_KEY = "1625@rhbkaveri";
-      const SESS_KEY = "rhb_admin_unlocked_v1";
-
-      function applyLockUI() {
-        const unlocked = sessionStorage.getItem(SESS_KEY) === "1";
-        const lockScreen = document.getElementById("adminLockScreen");
-        const dash = document.getElementById("adminDashboard");
-        const lockBtn = document.getElementById("lockAdminBtn");
-        if (lockScreen) lockScreen.classList.toggle("hidden", unlocked);
-        if (dash) dash.classList.toggle("hidden", !unlocked);
-        if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
-      }
-
-      window.unlockAdminPanel = function () {
-        const inp = document.getElementById("adminPasswordInput");
-        const errEl = document.getElementById("adminLockError");
-        const val = (inp ? inp.value : "").trim();
-        if (val === PASS_KEY) {
-          try {
-            sessionStorage.setItem(SESS_KEY, "1");
-          } catch (_) {}
-          if (errEl) errEl.classList.add("hidden");
-          applyLockUI();
-          if (typeof window.__rhbAfterUnlock === "function") {
-            window.__rhbAfterUnlock();
-          }
-        } else {
-          if (errEl) {
-            errEl.textContent = "Incorrect password. Please try again.";
-            errEl.classList.remove("hidden");
-          }
-        }
-      };
-
-      window.lockAdminSession = function () {
-        try {
-          sessionStorage.removeItem(SESS_KEY);
-        } catch (_) {}
-        const inp = document.getElementById("adminPasswordInput");
-        if (inp) inp.value = "";
-        applyLockUI();
-      };
-
-      document.addEventListener("DOMContentLoaded", applyLockUI);
-    })();
-  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1402,6 +1355,8 @@
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
+
+
     function getDeliveryPartnersList() {
       if (Array.isArray(settings.deliveryPartners) && settings.deliveryPartners.length > 0) {
         return settings.deliveryPartners;
@@ -1479,6 +1434,7 @@
       settings.deliveryBoy = list[0];
       await setDoc(doc(db, "config", "storeSettings"), settings);
       renderDeliveryPartnersList();
+      renderDeliveryPartnersList();
       refreshDeliveryAppDiagnostics();
       alert(`Delivery Partner "${entry.name}" (${entry.id}) saved!`);
     };
@@ -1553,8 +1509,7 @@
     window.copyDeliveryAppLink = function () {
       const url = new URL("./delivery.html", window.location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
-      alert("Delivery App Link copied:
-" + url);
+      alert("Delivery App Link copied:\n" + url);
     };
 
     window.refreshDeliveryAppDiagnostics = function () {
@@ -1624,7 +1579,6 @@
       if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
     }
 
-    window.__rhbAfterUnlock = openDashboardAfterUnlock;
     function openDashboardAfterUnlock() {
       applySessionVisibility();
       populateAdminCategoryDropdowns();
@@ -1968,6 +1922,7 @@
       tempAdminShades.splice(idx, 1);
       renderAdminShades();
     };
+
 
     let tempFestProdImages = [];
 
@@ -2427,6 +2382,8 @@
         </div>
       `).join("");
     };
+
+
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
@@ -2934,6 +2891,8 @@
       `).join("");
     }
 
+
+
     window.closePaymentScreenshotModal = function () {
       const m = document.getElementById("paymentScreenshotModal");
       if (m) {
@@ -3082,6 +3041,7 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     };
+
 
     function formatOrderDateTime(ord) {
       try {
