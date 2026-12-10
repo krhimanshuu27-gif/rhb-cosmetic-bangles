@@ -53,20 +53,25 @@
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm shrink-0 shadow">🛵</div>
+        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm shrink-0 shadow">ðŸ›µ</div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-extrabold text-white truncate">RHB Bhagalpur Delivery</h1>
-          <p id="deliveryShopSub" class="text-[10px] text-amber-300/90 font-semibold truncate">Connected to Live Store • Local Delivery</p>
+          <p id="deliveryShopSub" class="text-[10px] text-amber-300/90 font-semibold truncate">Connected to Live Store â€¢ Local Delivery</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="delNotifBellBtn" type="button" onclick="toggleDelNotifDrawer()" title="Delivery Alerts & Notifications"
+          class="relative px-2.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-extrabold border border-slate-700 flex items-center gap-1">
+          <span>ðŸ””</span>
+          <span id="delNotifBadge" class="hidden min-w-[17px] h-[17px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
         <button type="button" onclick="installDeliveryApp()" id="installDeliveryBtn"
           class="hidden px-2.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow">
           Install App
         </button>
         <button type="button" onclick="shareMyLiveRiderLocation()" id="riderLiveShareBtn"
           class="px-2.5 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-extrabold shadow">
-          📡 My GPS
+          ðŸ“¡ My GPS
         </button>
         <button type="button" id="lockDeliveryBtn" onclick="lockDeliverySession()"
           class="hidden px-2.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-bold">
@@ -74,12 +79,55 @@
         </button>
       </div>
     </div>
+
+    <!-- Top Slide-Down Delivery Alert Banner -->
+    <div id="delNotifToastBanner" class="hidden max-w-3xl mx-auto mt-2.5 bg-blue-950 border border-amber-400/70 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2.5">
+      <div onclick="handleDelToastClick()" class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+        <span id="delNotifToastIcon" class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center shrink-0">ðŸ›µ</span>
+        <div class="min-w-0">
+          <p id="delNotifToastTitle" class="text-xs font-extrabold text-amber-300 truncate">New Delivery Task</p>
+          <p id="delNotifToastSub" class="text-[11px] text-slate-100 truncate">Order ready for local delivery</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="handleDelToastClick()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-extrabold">Open</button>
+        <button type="button" onclick="dismissDelNotifToast()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold flex items-center justify-center">&times;</button>
+      </div>
+    </div>
   </header>
+
+  <!-- Delivery Notification Inbox Drawer -->
+  <div id="delNotifDrawerBackdrop" onclick="closeDelNotifDrawer()" class="fixed inset-0 z-40 bg-black/75 hidden justify-end">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-slate-900 border-l border-slate-700 h-full flex flex-col shadow-2xl">
+      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Delivery Alerts &amp; Inbox</h3>
+          <p class="text-[10px] text-amber-300/85">Live Shipped Tasks &amp; Delivery Status Updates</p>
+        </div>
+        <button type="button" onclick="closeDelNotifDrawer()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="delToggleAlertsBtn" onclick="toggleDelAlertsEnabled()"
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]">Alerts: ON</button>
+          <button type="button" id="delToggleSoundBtn" onclick="toggleDelSoundEnabled()"
+            class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[10px]">Chime: ON</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="triggerTestDelOrderAlert()" class="text-amber-300 font-bold underline text-[10px]">Test</button>
+          <button type="button" onclick="clearDelNotifications()" class="text-rose-400 font-bold underline text-[10px]">Clear</button>
+        </div>
+      </div>
+
+      <div id="delNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
 
   <main class="max-w-3xl w-full mx-auto px-3.5 py-4 flex-1">
     <!-- Rider PIN / Password Lock -->
     <div id="deliveryLockBox" class="max-w-sm mx-auto mt-8 bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-extrabold shadow">🛵</div>
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-extrabold shadow">ðŸ›µ</div>
       <div>
         <h2 class="text-xl font-extrabold text-white">Delivery Partner Login</h2>
         <p class="text-xs text-slate-400 mt-1">Bhagalpur local orders, customer map pins &amp; delivery status</p>
@@ -91,7 +139,7 @@
           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-center text-sm text-white focus:outline-none focus:border-amber-400" />
         <p id="deliveryLockErr" class="hidden text-xs text-rose-400 font-bold">Invalid PIN. Please check with store owner.</p>
         <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
-          Open Delivery Orders →
+          Open Delivery Orders â†’
         </button>
       </form>
     </div>
@@ -106,7 +154,7 @@
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <p class="text-[10px] uppercase font-bold text-slate-400">COD To Collect</p>
-          <p id="delCodAmount" class="text-xl font-extrabold text-emerald-400 mt-0.5">₹0</p>
+          <p id="delCodAmount" class="text-xl font-extrabold text-emerald-400 mt-0.5">â‚¹0</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <p class="text-[10px] uppercase font-bold text-slate-400">Delivered</p>
@@ -117,11 +165,11 @@
       <!-- Rider Live GPS Banner -->
       <div id="riderGpsStatusCard" class="hidden bg-blue-950/60 border border-blue-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
         <div class="min-w-0">
-          <p class="font-extrabold text-blue-200 truncate">📡 Rider Live GPS Ready</p>
+          <p class="font-extrabold text-blue-200 truncate">ðŸ“¡ Rider Live GPS Ready</p>
           <p id="riderGpsCoordsText" class="text-[10px] text-blue-300/80 truncate"></p>
         </div>
         <a id="riderGpsMapLink" href="#" target="_blank" rel="noopener"
-          class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-[10px] font-extrabold shrink-0">My Pin ↗</a>
+          class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-[10px] font-extrabold shrink-0">My Pin â†—</a>
       </div>
 
       <!-- Search & Filter Tabs -->
@@ -292,7 +340,7 @@
         .reduce((s, o) => s + Number(o.total || 0), 0);
 
       document.getElementById("delCountActive").textContent = String(activeList.length);
-      document.getElementById("delCodAmount").textContent = `₹${codSum}`;
+      document.getElementById("delCodAmount").textContent = `â‚¹${codSum}`;
       document.getElementById("delCountDone").textContent = String(doneList.length);
     }
 
@@ -302,9 +350,9 @@
       const listEl = document.getElementById("deliveryOrdersList");
 
       const tabs = [
-        { key: "Active", label: "🛵 Active Delivery", count: orders.filter(isActiveDeliveryOrder).length },
-        { key: "Out for Delivery", label: "🚚 Out for Delivery", count: orders.filter(o => (o.status || "") === "Out for Delivery").length },
-        { key: "Delivered", label: "✅ Delivered", count: orders.filter(o => (o.status || "") === "Delivered").length },
+        { key: "Active", label: "ðŸ›µ Active Delivery", count: orders.filter(isActiveDeliveryOrder).length },
+        { key: "Out for Delivery", label: "ðŸšš Out for Delivery", count: orders.filter(o => (o.status || "") === "Out for Delivery").length },
+        { key: "Delivered", label: "âœ… Delivered", count: orders.filter(o => (o.status || "") === "Delivered").length },
         { key: "All", label: "All", count: orders.length }
       ];
 
@@ -353,12 +401,12 @@
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${st === "Delivered" ? "bg-emerald-500/20 text-emerald-300" : st === "Out for Delivery" ? "bg-blue-500/20 text-blue-300" : "bg-amber-500/20 text-amber-200"}">${st}</span>
                 </div>
                 <p class="text-sm font-extrabold text-white mt-1">${o.customerName || "Customer"}</p>
-                <p class="text-[11px] text-slate-300 mt-0.5">📍 ${o.address || "Bhagalpur"}</p>
-                <p class="text-[10px] text-slate-400 mt-0.5">🕒 ${formatOrderTime(o)} • 💳 ${o.paymentMethod || "COD"}</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">ðŸ“ ${o.address || "Bhagalpur"}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">ðŸ•’ ${formatOrderTime(o)} â€¢ ðŸ’³ ${o.paymentMethod || "COD"}</p>
               </div>
               <div class="text-right shrink-0">
                 <p class="text-[10px] text-slate-400 uppercase font-bold">Collect / Total</p>
-                <p class="text-lg font-extrabold text-emerald-400">₹${o.total || 0}</p>
+                <p class="text-lg font-extrabold text-emerald-400">â‚¹${o.total || 0}</p>
               </div>
             </div>
 
@@ -366,29 +414,29 @@
             <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5 space-y-1">
               ${(o.items || []).map(it => `
                 <div class="flex justify-between items-center text-xs">
-                  <span class="text-slate-200 font-semibold truncate">${it.name} × ${it.qty}${it.variant ? ` <span class="text-amber-300/90 text-[10px]">(${it.variant})</span>` : ""}</span>
-                  <span class="text-slate-300 font-bold shrink-0 ml-2">₹${Number(it.price || 0) * Number(it.qty || 1)}</span>
+                  <span class="text-slate-200 font-semibold truncate">${it.name} Ã— ${it.qty}${it.variant ? ` <span class="text-amber-300/90 text-[10px]">(${it.variant})</span>` : ""}</span>
+                  <span class="text-slate-300 font-bold shrink-0 ml-2">â‚¹${Number(it.price || 0) * Number(it.qty || 1)}</span>
                 </div>
               `).join("")}
             </div>
 
             <!-- Action Buttons: Call, Google Maps Pin, Out for Delivery, Delivered -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
-              ${cleanPhone ? `<a href="tel:+91${cleanPhone}" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs text-center border border-slate-700">📞 Call</a>` : `<button type="button" disabled class="py-2.5 px-3 rounded-xl bg-slate-800/40 text-slate-500 font-bold text-xs">No Phone</button>`}
+              ${cleanPhone ? `<a href="tel:+91${cleanPhone}" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs text-center border border-slate-700">ðŸ“ž Call</a>` : `<button type="button" disabled class="py-2.5 px-3 rounded-xl bg-slate-800/40 text-slate-500 font-bold text-xs">No Phone</button>`}
 
               <a href="${navUrl}" target="_blank" rel="noopener"
                 class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs text-center shadow">
-                🗺️ ${mapUrl ? "GPS Pin" : "Maps"} ↗
+                ðŸ—ºï¸ ${mapUrl ? "GPS Pin" : "Maps"} â†—
               </a>
 
               <button type="button" onclick="markDeliveryStatus('${escAttr(o.id)}', 'Out for Delivery')"
                 class="py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-extrabold text-xs">
-                🚚 Out for Del
+                ðŸšš Out for Del
               </button>
 
               <button type="button" onclick="markDeliveryStatus('${escAttr(o.id)}', 'Delivered')"
                 class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
-                ✅ Delivered
+                âœ… Delivered
               </button>
             </div>
 
@@ -443,12 +491,320 @@
     onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
       if (snap.exists()) {
         settings = { ...settings, ...snap.data() };
-        document.getElementById("deliveryShopSub").textContent = `${settings.shopName} • Bhagalpur Local Delivery`;
+        document.getElementById("deliveryShopSub").textContent = `${settings.shopName} â€¢ Bhagalpur Local Delivery`;
       }
     });
 
+    // --- Delivery Partner Notification Engine (Sound + Toast + Bell Inbox) ---
+    const DEL_NOTIF_PREFS_KEY = "rhb_del_notif_prefs_v1";
+    const DEL_NOTIF_HISTORY_KEY = "rhb_del_notif_history_v1";
+    let delNotifPrefs = { alertsEnabled: true, soundEnabled: true };
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(DEL_NOTIF_PREFS_KEY) || "null");
+      if (savedPrefs && typeof savedPrefs === "object") {
+        delNotifPrefs = {
+          alertsEnabled: savedPrefs.alertsEnabled !== false,
+          soundEnabled: savedPrefs.soundEnabled !== false
+        };
+      }
+    } catch (_) {}
+
+    let delNotifHistory = [];
+    try {
+      const savedHist = JSON.parse(localStorage.getItem(DEL_NOTIF_HISTORY_KEY) || "[]");
+      if (Array.isArray(savedHist)) delNotifHistory = savedHist.slice(0, 40);
+    } catch (_) {}
+
+    let delUnreadCount = delNotifHistory.filter(n => !n.read).length;
+    let delToastTimer = null;
+    let hasSeenInitialDelSnapshot = false;
+    let knownDelOrderSnapshots = new Map();
+    let delAudioCtx = null;
+
+    function persistDelNotifPrefs() {
+      try { localStorage.setItem(DEL_NOTIF_PREFS_KEY, JSON.stringify(delNotifPrefs)); } catch (_) {}
+    }
+
+    function persistDelNotifHistory() {
+      try { localStorage.setItem(DEL_NOTIF_HISTORY_KEY, JSON.stringify(delNotifHistory.slice(0, 40))); } catch (_) {}
+    }
+
+    function playDelAlertChime() {
+      if (!delNotifPrefs.alertsEnabled || !delNotifPrefs.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!delAudioCtx) delAudioCtx = new AudioContextClass();
+        if (delAudioCtx.state === "suspended") {
+          delAudioCtx.resume().catch(() => {});
+        }
+        const now = delAudioCtx.currentTime;
+        const notes = [587.33, 783.99, 987.77]; // D5 -> G5 -> B5 crisp delivery chime
+        notes.forEach((freq, idx) => {
+          const osc = delAudioCtx.createOscillator();
+          const gain = delAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.30);
+          osc.connect(gain);
+          gain.connect(delAudioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.32);
+        });
+      } catch (_) {}
+    }
+
+    ["click", "keydown", "touchstart"].forEach(evName => {
+      window.addEventListener(evName, () => {
+        try {
+          if (delAudioCtx && delAudioCtx.state === "suspended") {
+            delAudioCtx.resume().catch(() => {});
+          }
+        } catch (_) {}
+      }, { passive: true });
+    });
+
+    function syncDelNotifBadgeAndControls() {
+      const badge = document.getElementById("delNotifBadge");
+      if (badge) {
+        if (delUnreadCount > 0) {
+          badge.textContent = delUnreadCount > 99 ? "99+" : String(delUnreadCount);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      const alertsBtn = document.getElementById("delToggleAlertsBtn");
+      if (alertsBtn) {
+        alertsBtn.textContent = delNotifPrefs.alertsEnabled ? "Alerts: ON" : "Alerts: OFF";
+        alertsBtn.className = delNotifPrefs.alertsEnabled
+          ? "px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-extrabold text-[10px]";
+      }
+      const soundBtn = document.getElementById("delToggleSoundBtn");
+      if (soundBtn) {
+        soundBtn.textContent = delNotifPrefs.soundEnabled ? "Chime: ON" : "Chime: OFF";
+        soundBtn.className = delNotifPrefs.soundEnabled
+          ? "px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-extrabold text-[10px]";
+      }
+    }
+
+    function renderDelNotifInbox() {
+      const listEl = document.getElementById("delNotifInboxList");
+      if (!listEl) return;
+      if (delNotifHistory.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Abhi koi nayi delivery alert nahi hai. Admin jab order <b>Shipped</b> karega to yahan alert aayegi.</p>`;
+        return;
+      }
+      listEl.innerHTML = delNotifHistory.map((n, idx) => `
+        <div onclick="jumpFromDelNotification(${idx})"
+          class="p-3 rounded-2xl border cursor-pointer transition ${n.read ? "bg-slate-950/80 border-slate-800" : "bg-blue-950/60 border-amber-400/60"}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-extrabold text-xs text-amber-300 truncate">${n.icon || "ðŸ›µ"} ${n.title}</p>
+              <p class="text-[11px] text-slate-200 mt-0.5">${n.message}</p>
+            </div>
+            <span class="text-[9px] text-slate-400 shrink-0">${n.timeStr || ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showDelTopToast(icon, title, sub) {
+      if (!delNotifPrefs.alertsEnabled) return;
+      const banner = document.getElementById("delNotifToastBanner");
+      const iconEl = document.getElementById("delNotifToastIcon");
+      const titleEl = document.getElementById("delNotifToastTitle");
+      const subEl = document.getElementById("delNotifToastSub");
+      if (!banner || !titleEl || !subEl) return;
+
+      if (iconEl) iconEl.textContent = icon || "ðŸ›µ";
+      titleEl.textContent = title;
+      subEl.textContent = sub;
+      banner.classList.remove("hidden");
+
+      if (delToastTimer) clearTimeout(delToastTimer);
+      delToastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 6500);
+    }
+
+    function pushDelNotification({ icon = "ðŸ›µ", title, message, targetFilter = "Active", silent = false }) {
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      const entry = {
+        id: "del_notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        icon,
+        title,
+        message,
+        targetFilter,
+        timeStr,
+        read: false
+      };
+      delNotifHistory.unshift(entry);
+      if (delNotifHistory.length > 40) delNotifHistory = delNotifHistory.slice(0, 40);
+      delUnreadCount = delNotifHistory.filter(n => !n.read).length;
+      persistDelNotifHistory();
+      syncDelNotifBadgeAndControls();
+      renderDelNotifInbox();
+
+      if (!silent && delNotifPrefs.alertsEnabled) {
+        showDelTopToast(icon, title, message);
+        playDelAlertChime();
+      }
+    }
+
+    window.dismissDelNotifToast = function () {
+      const banner = document.getElementById("delNotifToastBanner");
+      if (banner) banner.classList.add("hidden");
+    };
+
+    window.handleDelToastClick = function () {
+      dismissDelNotifToast();
+      if (sessionStorage.getItem(DEL_SESSION_KEY) === "1") {
+        setDelFilter("Active");
+      }
+    };
+
+    window.toggleDelNotifDrawer = function () {
+      const backdrop = document.getElementById("delNotifDrawerBackdrop");
+      if (!backdrop) return;
+      const isOpen = !backdrop.classList.contains("hidden");
+      if (isOpen) {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      } else {
+        backdrop.classList.remove("hidden");
+        backdrop.classList.add("flex");
+        delNotifHistory = delNotifHistory.map(n => ({ ...n, read: true }));
+        delUnreadCount = 0;
+        persistDelNotifHistory();
+        syncDelNotifBadgeAndControls();
+        renderDelNotifInbox();
+      }
+    };
+
+    window.closeDelNotifDrawer = function () {
+      const backdrop = document.getElementById("delNotifDrawerBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    };
+
+    window.jumpFromDelNotification = function (idx) {
+      const item = delNotifHistory[idx];
+      if (!item) return;
+      item.read = true;
+      delUnreadCount = delNotifHistory.filter(n => !n.read).length;
+      persistDelNotifHistory();
+      syncDelNotifBadgeAndControls();
+      renderDelNotifInbox();
+      closeDelNotifDrawer();
+      if (sessionStorage.getItem(DEL_SESSION_KEY) === "1") {
+        setDelFilter(item.targetFilter || "Active");
+      }
+    };
+
+    window.toggleDelAlertsEnabled = function () {
+      delNotifPrefs.alertsEnabled = !delNotifPrefs.alertsEnabled;
+      persistDelNotifPrefs();
+      syncDelNotifBadgeAndControls();
+      if (!delNotifPrefs.alertsEnabled) dismissDelNotifToast();
+    };
+
+    window.toggleDelSoundEnabled = function () {
+      delNotifPrefs.soundEnabled = !delNotifPrefs.soundEnabled;
+      persistDelNotifPrefs();
+      syncDelNotifBadgeAndControls();
+      if (delNotifPrefs.soundEnabled && delNotifPrefs.alertsEnabled) {
+        playDelAlertChime();
+      }
+    };
+
+    window.clearDelNotifications = function () {
+      delNotifHistory = [];
+      delUnreadCount = 0;
+      persistDelNotifHistory();
+      syncDelNotifBadgeAndControls();
+      renderDelNotifInbox();
+    };
+
+    window.triggerTestDelOrderAlert = function () {
+      pushDelNotification({
+        icon: "ðŸ›µ",
+        title: "New Delivery Task â€¢ RHB-TEST",
+        message: "Demo Customer (Bhagalpur â€¢ â‚¹399 COD) ready for delivery!",
+        targetFilter: "Active"
+      });
+    };
+
+    function processOrdersForDeliveryNotifications(currentOrders) {
+      const nextMap = new Map();
+      currentOrders.forEach(o => {
+        if (!o || !o.id) return;
+        nextMap.set(o.id, {
+          status: (o.status || "Order Placed").trim(),
+          total: Number(o.total || 0),
+          customerName: o.customerName || "Customer",
+          address: o.address || "Bhagalpur",
+          paymentMethod: o.paymentMethod || "COD",
+          orderCode: o.orderCode || ("RHB-" + String(o.id).slice(-4).toUpperCase())
+        });
+      });
+
+      if (!hasSeenInitialDelSnapshot) {
+        knownDelOrderSnapshots = nextMap;
+        hasSeenInitialDelSnapshot = true;
+        return;
+      }
+
+      const isUnlocked = sessionStorage.getItem(DEL_SESSION_KEY) === "1";
+
+      nextMap.forEach((cur, id) => {
+        const prev = knownDelOrderSnapshots.get(id);
+        const isDeliveryStage = cur.status === "Shipped" || cur.status === "Out for Delivery";
+        const wasDeliveryStage = prev && (prev.status === "Shipped" || prev.status === "Out for Delivery");
+
+        if (!prev && isDeliveryStage) {
+          pushDelNotification({
+            icon: "ðŸ›µ",
+            title: `New Delivery â€¢ ${cur.orderCode}`,
+            message: `${cur.customerName} (${cur.address}) â€¢ â‚¹${cur.total} (${cur.paymentMethod})`,
+            targetFilter: "Active",
+            silent: !isUnlocked
+          });
+        } else if (prev && prev.status !== cur.status) {
+          if (!wasDeliveryStage && isDeliveryStage) {
+            pushDelNotification({
+              icon: "ðŸ“¦",
+              title: `Ready to Deliver â€¢ ${cur.orderCode}`,
+              message: `${cur.customerName} (${cur.address}) is now "${cur.status}" â€¢ â‚¹${cur.total}`,
+              targetFilter: "Active",
+              silent: !isUnlocked
+            });
+          } else if (cur.status === "Out for Delivery" || cur.status === "Delivered" || cur.status === "Cancelled") {
+            pushDelNotification({
+              icon: cur.status === "Delivered" ? "âœ…" : (cur.status === "Cancelled" ? "âŒ" : "ðŸšš"),
+              title: `${cur.status} â€¢ ${cur.orderCode}`,
+              message: `${cur.customerName}'s order marked "${cur.status}" (â‚¹${cur.total}).`,
+              targetFilter: cur.status === "Delivered" ? "Delivered" : "Active",
+              silent: !isUnlocked
+            });
+          }
+        }
+      });
+
+      knownDelOrderSnapshots = nextMap;
+    }
+
+    syncDelNotifBadgeAndControls();
+    renderDelNotifInbox();
+
     onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snapshot) => {
       orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      processOrdersForDeliveryNotifications(orders);
       if (sessionStorage.getItem(DEL_SESSION_KEY) === "1") {
         renderDeliveryStats();
         renderDeliveryOrders();
