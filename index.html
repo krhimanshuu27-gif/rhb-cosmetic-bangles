@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RHB Cosmatic & Bangles | Bhagalpur • Bridal & Beauty Store</title>
+  <title>RHB Cosmatic &amp; Bangles | Bhagalpur &bull; Bridal &amp; Beauty Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" id="pwaManifestLink" />
@@ -114,7 +115,7 @@
           <div class="inline-flex flex-col items-center">
             <span class="brand-serif text-2xl sm:text-3xl font-bold tracking-wider text-[#5A0E24] leading-none">RHB</span>
             <span id="storeNameDisplay" class="brand-serif text-lg sm:text-xl font-bold text-[#8E6518] leading-tight">Cosmatic &amp; Bangles</span>
-            <span id="storeTaglineDisplay" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-stone-500 mt-0.5">BHAGALPUR • BRIDAL &amp; BEAUTY STORE</span>
+            <span id="storeTaglineDisplay" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-stone-500 mt-0.5">BHAGALPUR &bull; BRIDAL &amp; BEAUTY STORE</span>
           </div>
         </div>
         <button type="button" onclick="shareStoreLink()" id="topRightShareBtn" title="Share Store Link"
@@ -133,6 +134,11 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </span>
         </div>
+        <button type="button" onclick="toggleCustNotifDrawer()" id="custNotifBellBtn" title="Order Updates & Offers"
+          class="relative w-9 h-9 rounded-full bg-white border border-[#DFCBB7] flex items-center justify-center text-[#6B142F] hover:bg-rose-50 transition shrink-0">
+          <span class="text-sm">&#128276;</span>
+          <span id="custNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#6B142F] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+        </button>
         <button onclick="toggleWishlistFilter()" id="wishlistHeaderBtn" title="Wishlist"
           class="relative w-9 h-9 rounded-full bg-white border border-[#DFCBB7] flex items-center justify-center text-[#6B142F] hover:bg-rose-50 transition shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -142,6 +148,21 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
           <span id="cartCountTop" class="bg-[#6B142F] text-white px-1.5 py-0.5 rounded-full text-[10px]">0</span>
         </button>
+      </div>
+
+      <!-- Top Slide-Down Customer Notification Banner -->
+      <div id="custNotifToastBanner" class="hidden mt-2.5 bg-[#3B0918] text-white border border-[#D4AF37] rounded-2xl px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-2.5">
+        <div onclick="handleCustToastClick()" class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+          <span id="custNotifToastIcon" class="w-8 h-8 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-sm flex items-center justify-center shrink-0">&#128230;</span>
+          <div class="min-w-0">
+            <p id="custNotifToastTitle" class="text-xs font-extrabold text-[#F3E5AB] truncate">Order Status Update</p>
+            <p id="custNotifToastSub" class="text-[11px] text-rose-100 truncate">Your order stage has been updated</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="handleCustToastClick()" class="px-2.5 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold">Track</button>
+          <button type="button" onclick="dismissCustNotifToast()" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex items-center justify-center">&times;</button>
+        </div>
       </div>
     </div>
 
@@ -156,13 +177,41 @@
     </div>
   </header>
 
+  <!-- Customer Notification Inbox Drawer -->
+  <div id="custNotifDrawerBackdrop" onclick="closeCustNotifDrawer()" class="fixed inset-0 z-50 bg-black/65 hidden justify-end">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-[#FCF9F6] border-l border-[#E8D8C8] h-full flex flex-col shadow-2xl">
+      <div class="p-4 maroon-gradient text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#F3E5AB]">Notifications &amp; Order Alerts</h3>
+          <p class="text-[10px] text-rose-100/90">Live Order Tracking &amp; Festive Store Offers</p>
+        </div>
+        <button type="button" onclick="closeCustNotifDrawer()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-[#FBF4E9] border-b border-[#E8D8C8] flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="custToggleAlertsBtn" onclick="toggleCustAlertsEnabled()"
+            class="px-2.5 py-1 rounded-lg bg-[#6B142F] text-white font-extrabold text-[10px]">Alerts: ON</button>
+          <button type="button" id="custToggleSoundBtn" onclick="toggleCustSoundEnabled()"
+            class="px-2.5 py-1 rounded-lg gold-gradient text-[#2A0711] font-extrabold text-[10px]">Chime: ON</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="triggerTestCustOrderAlert()" class="text-[#5A0E24] font-bold underline text-[10px]">Test</button>
+          <button type="button" onclick="clearCustNotifications()" class="text-rose-600 font-bold underline text-[10px]">Clear</button>
+        </div>
+      </div>
+
+      <div id="custNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
   <!-- 5-Slide Interactive Hero Carousel -->
   <section class="max-w-6xl mx-auto w-full px-3.5 pt-4">
     <div id="heroCarouselCard" class="maroon-gradient rounded-3xl p-5 sm:p-8 text-center text-white relative overflow-hidden shadow-lg border border-[#D4AF37]/35 transition-all duration-500">
       <button type="button" onclick="prevHeroSlide()" aria-label="Previous Slide"
-        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">‹</button>
+        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">&lsaquo;</button>
       <button type="button" onclick="nextHeroSlide()" aria-label="Next Slide"
-        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">›</button>
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white/90 flex items-center justify-center text-sm font-bold z-10">&rsaquo;</button>
       <div id="heroSlideContent" class="px-4"></div>
       <div id="heroDots" class="mt-4 flex items-center justify-center gap-2"></div>
     </div>
@@ -172,7 +221,7 @@
   <section id="brandShowcaseSection" class="max-w-6xl mx-auto w-full px-3.5 pt-4">
     <div class="flex items-center justify-between mb-2">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">🏷️ Shop by Brand</span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">&#127991;&#65039; Shop by Brand</span>
         <span id="activeBrandChip" class="hidden text-[10px] font-bold bg-[#6B142F] text-white px-2.5 py-0.5 rounded-full"></span>
       </div>
       <button id="clearBrandBtn" onclick="selectBrand('All')" class="hidden text-[11px] font-bold text-[#6B142F] underline">All Brands</button>
@@ -204,13 +253,13 @@
     </div>
 
     <div id="quickFilterStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
-      <button type="button" onclick="openFilterDrawer('brand')" id="qfBrandBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Brand ▾</button>
-      <button type="button" onclick="openFilterDrawer('category')" id="qfCatBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Category ▾</button>
-      <button type="button" onclick="openFilterDrawer('subType')" id="qfSubTypeBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Type ▾</button>
-      <button type="button" onclick="openFilterDrawer('price')" id="qfPriceBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Price ▾</button>
+      <button type="button" onclick="openFilterDrawer('brand')" id="qfBrandBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Brand &#9662;</button>
+      <button type="button" onclick="openFilterDrawer('category')" id="qfCatBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Category &#9662;</button>
+      <button type="button" onclick="openFilterDrawer('subType')" id="qfSubTypeBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Type &#9662;</button>
+      <button type="button" onclick="openFilterDrawer('price')" id="qfPriceBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">Price &#9662;</button>
       <button type="button" onclick="toggleQuickFilter('inStock')" id="qfStockBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">In Stock Only</button>
       <button type="button" onclick="toggleQuickFilter('discount30')" id="qfDiscountBtn" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0">30%+ Off</button>
-      <button type="button" onclick="resetAllFilters()" id="qfClearAllBtn" class="hidden px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-[#6B142F] whitespace-nowrap shrink-0">Clear All ×</button>
+      <button type="button" onclick="resetAllFilters()" id="qfClearAllBtn" class="hidden px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-[#6B142F] whitespace-nowrap shrink-0">Clear All &times;</button>
     </div>
 
     <div id="loadingState" class="text-center py-14 text-stone-500 text-sm">Loading live RHB store catalog...</div>
@@ -279,7 +328,7 @@
           <p class="text-[10px] text-stone-500">found matching your filters</p>
         </div>
         <button type="button" onclick="closeFilterDrawer()" class="px-7 py-3 rounded-2xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">
-          Apply Filters →
+          Apply Filters &rarr;
         </button>
       </div>
     </div>
@@ -297,26 +346,26 @@
       </div>
       <div class="p-4 space-y-3 text-xs text-stone-700">
         <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8] space-y-1">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">📍 Store Address</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">&#128205; Store Address</p>
           <p id="modalShopAddress" class="font-semibold text-sm text-[#241016]">Bhagalpur, Bihar</p>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">⏰ Shop Timings</p>
-            <p id="modalShopHours" class="font-bold text-[#241016] mt-0.5">10:00 AM – 9:00 PM (All Days)</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">&#9200; Shop Timings</p>
+            <p id="modalShopHours" class="font-bold text-[#241016] mt-0.5">10:00 AM &ndash; 9:00 PM (All Days)</p>
           </div>
           <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">🚚 Delivery Policy</p>
-            <p id="modalDeliveryPolicy" class="font-bold text-emerald-700 mt-0.5">Free Above ₹499</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#8E6518]">&#128666; Delivery Policy</p>
+            <p id="modalDeliveryPolicy" class="font-bold text-emerald-700 mt-0.5">Free Above &#8377;499</p>
           </div>
         </div>
         <div class="bg-[#FBF4E9] p-3 rounded-2xl border border-[#D4AF37]/40 space-y-1">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5A0E24]">✨ Why Shop With Us?</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5A0E24]">&#10024; Why Shop With Us?</p>
           <p class="text-[11px] text-stone-600">100% Genuine Branded Cosmetics, Custom Bridal Chooda Sizing, Same-Day Bhagalpur Dispatch &amp; Direct WhatsApp Support.</p>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <a id="modalCallBtn" href="tel:+919876543210" class="py-3 rounded-2xl bg-[#3B0918] text-[#F3E5AB] font-extrabold text-center">📞 Call Store</a>
-          <button onclick="closeShopDetailsModal(); openDirectWhatsApp();" class="py-3 rounded-2xl bg-[#25D366] text-white font-extrabold">💬 WhatsApp Us</button>
+          <a id="modalCallBtn" href="tel:+919876543210" class="py-3 rounded-2xl bg-[#3B0918] text-[#F3E5AB] font-extrabold text-center">&#128222; Call Store</a>
+          <button onclick="closeShopDetailsModal(); openDirectWhatsApp();" class="py-3 rounded-2xl bg-[#25D366] text-white font-extrabold">&#128172; WhatsApp Us</button>
         </div>
       </div>
     </div>
@@ -359,14 +408,14 @@
     <div class="flex items-center justify-between text-white">
       <span id="zoomCounterBadge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-[#F3E5AB]">🔍 2x Zoom</button>
+        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-[#F3E5AB]">&#128269; 2x Zoom</button>
         <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
       </div>
     </div>
     <div class="flex-1 flex items-center justify-center overflow-auto my-3 relative">
-      <button type="button" onclick="prevLightboxImg()" class="fixed left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">‹</button>
+      <button type="button" onclick="prevLightboxImg()" class="fixed left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">&lsaquo;</button>
       <img id="lightboxMainImg" src="" alt="Zoomed Product" onclick="toggleLightboxZoomLevel()" class="max-h-[75vh] max-w-full object-contain rounded-xl transition-transform duration-200 cursor-zoom-in" />
-      <button type="button" onclick="nextLightboxImg()" class="fixed right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">›</button>
+      <button type="button" onclick="nextLightboxImg()" class="fixed right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">&rsaquo;</button>
     </div>
     <div id="lightboxThumbStrip" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
   </div>
@@ -377,14 +426,14 @@
       <div class="p-4 maroon-gradient text-white flex justify-between items-center">
         <div>
           <h3 class="brand-serif text-xl font-bold">Your Shopping Bag</h3>
-          <p class="text-[11px] text-[#F3E5AB]">0% Commission • Direct Store Order</p>
+          <p class="text-[11px] text-[#F3E5AB]">0% Commission &bull; Direct Store Order</p>
         </div>
         <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
       </div>
       <div id="freeDeliveryBanner" class="px-4 py-2.5 bg-[#FBF4E9] border-b border-[#D4AF37]/40 space-y-1.5">
         <div class="flex items-center justify-between text-xs">
-          <span id="freeDeliveryText" class="font-bold text-[#3B0918]">Add ₹499 more for FREE Home Delivery!</span>
-          <span id="freeDeliveryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]">₹499 Goal</span>
+          <span id="freeDeliveryText" class="font-bold text-[#3B0918]">Add &#8377;499 more for FREE Home Delivery!</span>
+          <span id="freeDeliveryBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]">&#8377;499 Goal</span>
         </div>
         <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
           <div id="freeDeliveryProgress" class="h-full bg-[#6B142F] rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -424,23 +473,23 @@
               <span id="checkoutUpiText" class="text-xs font-mono font-bold text-[#3B0918] bg-stone-100 px-2.5 py-1 rounded-lg">rhbcosmatic@upi</span>
               <button type="button" onclick="copyUpiId()" class="text-[11px] font-bold text-[#6B142F] underline">Copy ID</button>
             </div>
-            <a id="directUpiAppLink" href="#" class="block w-full gold-gradient text-[#2A0711] font-extrabold text-xs py-2.5 rounded-xl shadow-xs">Open GPay / PhonePe / Paytm App →</a>
+            <a id="directUpiAppLink" href="#" class="block w-full gold-gradient text-[#2A0711] font-extrabold text-xs py-2.5 rounded-xl shadow-xs">Open GPay / PhonePe / Paytm App &rarr;</a>
             <div class="text-left pt-1">
               <label id="paymentScreenshotLabel" class="text-[11px] font-semibold text-stone-600 block mb-1">Optional: Attach Payment Screenshot</label>
               <input id="paymentScreenshotInput" type="file" accept="image/*" onchange="handlePaymentScreenshot(event)" class="w-full text-[11px] text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-50 file:text-[#6B142F]" />
-              <p id="screenshotStatus" class="text-[10px] text-emerald-700 font-semibold mt-1 hidden">Screenshot attached ✓</p>
-              <p id="screenshotRequiredHint" class="text-[10px] text-rose-600 font-bold mt-1 hidden">⚠️ Pay Online ke liye payment screenshot attach karna zaroori hai.</p>
+              <p id="screenshotStatus" class="text-[10px] text-emerald-700 font-semibold mt-1 hidden">Screenshot attached &#10003;</p>
+              <p id="screenshotRequiredHint" class="text-[10px] text-rose-600 font-bold mt-1 hidden">&#9888;&#65039; Pay Online ke liye payment screenshot attach karna zaroori hai.</p>
             </div>
           </div>
         </div>
       </div>
       <div class="p-4 border-t border-stone-200 bg-white space-y-2.5">
         <div class="space-y-1 text-xs">
-          <div class="flex justify-between text-stone-500"><span>Items Subtotal</span><span id="cartSubtotal" class="font-semibold text-stone-800">₹0</span></div>
-          <div class="flex justify-between text-stone-500"><span>Delivery Charge</span><span id="cartDeliveryFee" class="font-bold text-stone-700">₹30</span></div>
-          <div class="flex justify-between items-center pt-1 border-t border-stone-100"><span class="text-xs font-bold text-stone-700">Grand Total</span><span id="cartTotal" class="text-xl font-extrabold text-[#5A0E24]">₹0</span></div>
+          <div class="flex justify-between text-stone-500"><span>Items Subtotal</span><span id="cartSubtotal" class="font-semibold text-stone-800">&#8377;0</span></div>
+          <div class="flex justify-between text-stone-500"><span>Delivery Charge</span><span id="cartDeliveryFee" class="font-bold text-stone-700">&#8377;30</span></div>
+          <div class="flex justify-between items-center pt-1 border-t border-stone-100"><span class="text-xs font-bold text-stone-700">Grand Total</span><span id="cartTotal" class="text-xl font-extrabold text-[#5A0E24]">&#8377;0</span></div>
         </div>
-        <button id="placeOrderBtn" onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">Place Order on WhatsApp →</button>
+        <button id="placeOrderBtn" onclick="placeOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-md transition">Place Order on WhatsApp &rarr;</button>
       </div>
     </div>
   </div>
@@ -472,7 +521,7 @@
     <div class="bg-[#FCF9F6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
       <div class="p-4 maroon-gradient text-white flex justify-between items-center">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="accAvatarCircle" class="w-11 h-11 rounded-full gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-base shrink-0 shadow">👤</div>
+          <div id="accAvatarCircle" class="w-11 h-11 rounded-full gold-gradient text-[#2A0711] flex items-center justify-center font-extrabold text-base shrink-0 shadow">&#128100;</div>
           <div class="min-w-0">
             <h3 id="accHeaderName" class="brand-serif text-xl font-bold leading-tight truncate">Welcome, Guest</h3>
             <p id="accHeaderSub" class="text-[11px] text-[#F3E5AB] truncate">Login to manage orders, addresses &amp; profile</p>
@@ -485,24 +534,24 @@
           <div class="flex items-center justify-between">
             <div>
               <p class="text-sm font-extrabold text-[#3B0918]">Customer Login / Quick Sign Up</p>
-              <p class="text-[11px] text-stone-500">Apne mobile number se login karein — orders &amp; address auto-save honge</p>
+              <p class="text-[11px] text-stone-500">Apne mobile number se login karein &mdash; orders &amp; address auto-save honge</p>
             </div>
-            <span class="text-xl">🛍️</span>
+            <span class="text-xl">&#128717;&#65039;</span>
           </div>
           <div class="space-y-2">
             <input id="accLoginName" type="text" placeholder="Your Full Name *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
             <input id="accLoginPhone" type="tel" maxlength="10" placeholder="10-Digit Mobile Number *" class="w-full border border-[#DFCBB7] rounded-xl px-3.5 py-2.5 text-xs bg-[#FCF9F6] focus:outline-none focus:border-[#6B142F]" />
           </div>
-          <button type="button" onclick="loginCustomerAccount()" class="w-full py-3 rounded-xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">Continue to My Account →</button>
+          <button type="button" onclick="loginCustomerAccount()" class="w-full py-3 rounded-xl bg-[#6B142F] hover:bg-[#4F0D22] text-white font-extrabold text-xs shadow">Continue to My Account &rarr;</button>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="openAccountSubSection('orders')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
-            <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#6B142F] flex items-center justify-center text-base shrink-0">📦</span>
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-[#6B142F] flex items-center justify-center text-base shrink-0">&#128230;</span>
             <div class="min-w-0"><p data-i18n="accMyOrders" class="font-extrabold text-[#241016] text-xs truncate">My Orders</p><p id="accOrderCountSub" class="text-[10px] text-stone-500 truncate">Track &amp; view items</p></div>
           </button>
           <button type="button" onclick="closeAccountModal(); toggleWishlistFilter(); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-[#E8D8C8] hover:border-[#6B142F] text-left shadow-2xs transition">
-            <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#8E6518] flex items-center justify-center text-base shrink-0">❤️</span>
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#8E6518] flex items-center justify-center text-base shrink-0">&#10084;&#65039;</span>
             <div class="min-w-0"><p data-i18n="accWishlist" class="font-extrabold text-[#241016] text-xs truncate">Wishlist</p><p id="accWishCountSub" class="text-[10px] text-stone-500 truncate">0 saved items</p></div>
           </button>
         </div>
@@ -510,26 +559,26 @@
         <div class="bg-white rounded-2xl border border-[#E8D8C8] divide-y divide-[#EFE3D6] overflow-hidden shadow-2xs">
           <div class="px-3.5 py-2 bg-[#FBF4E9] text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">Account Settings</div>
           <button type="button" onclick="openAccountSubSection('profile')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
-            <div class="flex items-center gap-2.5"><span class="text-base">👤</span><div><p data-i18n="accEditProfile" class="font-bold text-[#241016]">Edit Profile</p><p id="accProfileSummary" class="text-[10px] text-stone-500">Name, mobile number &amp; email</p></div></div>
-            <span class="text-stone-400 font-bold">›</span>
+            <div class="flex items-center gap-2.5"><span class="text-base">&#128100;</span><div><p data-i18n="accEditProfile" class="font-bold text-[#241016]">Edit Profile</p><p id="accProfileSummary" class="text-[10px] text-stone-500">Name, mobile number &amp; email</p></div></div>
+            <span class="text-stone-400 font-bold">&rsaquo;</span>
           </button>
           <button type="button" onclick="openAccountSubSection('address')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
-            <div class="flex items-center gap-2.5"><span class="text-base">📍</span><div><p data-i18n="accSavedAddress" class="font-bold text-[#241016]">Saved Addresses</p><p id="accAddressSummary" class="text-[10px] text-stone-500">Manage delivery addresses</p></div></div>
-            <span class="text-stone-400 font-bold">›</span>
+            <div class="flex items-center gap-2.5"><span class="text-base">&#128205;</span><div><p data-i18n="accSavedAddress" class="font-bold text-[#241016]">Saved Addresses</p><p id="accAddressSummary" class="text-[10px] text-stone-500">Manage delivery addresses</p></div></div>
+            <span class="text-stone-400 font-bold">&rsaquo;</span>
           </button>
           <button type="button" onclick="openAccountSubSection('language')" class="w-full px-3.5 py-3 flex items-center justify-between hover:bg-rose-50/40 text-left">
-            <div class="flex items-center gap-2.5"><span class="text-base">🌐</span><div><p data-i18n="accLanguage" class="font-bold text-[#241016]">Select Language</p><p id="accLangSummary" class="text-[10px] text-stone-500">English / हिंदी (Hindi)</p></div></div>
+            <div class="flex items-center gap-2.5"><span class="text-base">&#127760;</span><div><p data-i18n="accLanguage" class="font-bold text-[#241016]">Select Language</p><p id="accLangSummary" class="text-[10px] text-stone-500">English / &#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</p></div></div>
             <span class="text-[11px] font-extrabold text-[#6B142F] bg-rose-50 px-2 py-0.5 rounded-full" id="accCurrentLangBadge">English</span>
           </button>
         </div>
 
         <div id="accPanelOrders" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
-          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">📦 My Orders</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button></div>
+          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">&#128230; My Orders</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close &times;</button></div>
           <div id="accOrdersList" class="space-y-2 max-h-64 overflow-y-auto"></div>
         </div>
 
         <div id="accPanelProfile" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
-          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">👤 Edit Profile</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button></div>
+          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">&#128100; Edit Profile</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close &times;</button></div>
           <div class="space-y-2">
             <div><label class="text-[10px] font-bold text-stone-500">Full Name *</label><input id="editProfName" type="text" placeholder="Enter your name" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" /></div>
             <div><label class="text-[10px] font-bold text-stone-500">Mobile Number *</label><input id="editProfPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="w-full mt-0.5 border border-[#DFCBB7] rounded-xl px-3 py-2 text-xs" /></div>
@@ -541,10 +590,10 @@
         <div id="accPanelAddress" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <p class="font-extrabold text-sm text-[#3B0918]">📍 My Saved Addresses</p>
+              <p class="font-extrabold text-sm text-[#3B0918]">&#128205; My Saved Addresses</p>
               <p class="text-[10px] text-stone-500">Flipkart-style full address, GPS location &amp; Google Maps link</p>
             </div>
-            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button>
+            <button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close &times;</button>
           </div>
 
           <div id="accSavedAddressesList" class="space-y-2"></div>
@@ -554,7 +603,7 @@
               <p id="addrFormHeading" class="text-xs font-extrabold text-[#5A0E24]">+ Add a New Address</p>
               <button type="button" onclick="useMyCurrentLocationForAddress()" id="gpsLocationBtn"
                 class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2874f0] hover:bg-blue-700 text-white text-[10px] font-extrabold shadow-2xs transition">
-                <span>🎯 Use My Current Location</span>
+                <span>&#127919; Use My Current Location</span>
               </button>
             </div>
             <p id="gpsStatusMsg" class="hidden text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200"></p>
@@ -608,11 +657,11 @@
               <label class="text-[10px] font-bold text-stone-600 block">Type of Address</label>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" onclick="selectAddressTypeChip('Home')" id="addrTypeBtnHome"
-                  class="py-2 rounded-xl border-2 border-[#6B142F] bg-rose-50/70 text-[#5A0E24] font-extrabold text-xs">🏠 Home</button>
+                  class="py-2 rounded-xl border-2 border-[#6B142F] bg-rose-50/70 text-[#5A0E24] font-extrabold text-xs">&#127968; Home</button>
                 <button type="button" onclick="selectAddressTypeChip('Work')" id="addrTypeBtnWork"
-                  class="py-2 rounded-xl border border-[#DFCBB7] bg-white text-stone-700 font-bold text-xs">🏢 Work</button>
+                  class="py-2 rounded-xl border border-[#DFCBB7] bg-white text-stone-700 font-bold text-xs">&#127970; Work</button>
                 <button type="button" onclick="selectAddressTypeChip('Other')" id="addrTypeBtnOther"
-                  class="py-2 rounded-xl border border-[#DFCBB7] bg-white text-stone-700 font-bold text-xs">📍 Other</button>
+                  class="py-2 rounded-xl border border-[#DFCBB7] bg-white text-stone-700 font-bold text-xs">&#128205; Other</button>
               </div>
               <input type="hidden" id="newAddrLabel" value="Home" />
             </div>
@@ -627,23 +676,23 @@
         </div>
 
         <div id="accPanelLanguage" class="hidden bg-white p-3.5 rounded-2xl border border-[#D4AF37]/50 space-y-2.5">
-          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">🌐 Choose Language / भाषा चुनें</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close ×</button></div>
+          <div class="flex items-center justify-between"><p class="font-extrabold text-sm text-[#3B0918]">&#127760; Choose Language / &#2349;&#2366;&#2359;&#2366; &#2330;&#2369;&#2344;&#2375;&#2306;</p><button type="button" onclick="closeAllAccountPanels()" class="text-[11px] font-bold text-stone-400">Close &times;</button></div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="setStoreLanguage('en')" id="langBtnEn" class="p-3 rounded-xl border-2 border-[#6B142F] bg-rose-50/60 text-left"><p class="font-extrabold text-xs text-[#3B0918]">English</p><p class="text-[10px] text-stone-500">Default Store Language</p></button>
-            <button type="button" onclick="setStoreLanguage('hi')" id="langBtnHi" class="p-3 rounded-xl border border-[#DFCBB7] bg-white text-left"><p class="font-extrabold text-xs text-[#3B0918]">हिंदी (Hindi)</p><p class="text-[10px] text-stone-500">आसान हिंदी में देखें</p></button>
+            <button type="button" onclick="setStoreLanguage('hi')" id="langBtnHi" class="p-3 rounded-xl border border-[#DFCBB7] bg-white text-left"><p class="font-extrabold text-xs text-[#3B0918]">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</p><p class="text-[10px] text-stone-500">&#2310;&#2360;&#2366;&#2344; &#2361;&#2367;&#2306;&#2342;&#2368; &#2350;&#2375;&#2306; &#2342;&#2375;&#2326;&#2375;&#2306;</p></button>
           </div>
         </div>
 
         <div class="bg-white p-3.5 rounded-2xl border border-[#E8D8C8] space-y-2.5 shadow-2xs">
           <p data-i18n="accFollowUs" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A0E24]">Follow Us On</p>
           <div class="grid grid-cols-3 gap-2 text-center">
-            <a id="socialIgLink" href="https://instagram.com" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-gradient-to-tr from-amber-50 via-rose-50 to-purple-50 border border-rose-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">📸</span><span class="text-[11px] font-extrabold text-[#5A0E24]">Instagram</span></a>
-            <a id="socialFbLink" href="https://facebook.com" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">📘</span><span class="text-[11px] font-extrabold text-blue-900">Facebook</span></a>
-            <button type="button" onclick="openDirectWhatsApp()" class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">💬</span><span class="text-[11px] font-extrabold text-emerald-900">WhatsApp</span></button>
+            <a id="socialIgLink" href="https://instagram.com" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-gradient-to-tr from-amber-50 via-rose-50 to-purple-50 border border-rose-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">&#128248;</span><span class="text-[11px] font-extrabold text-[#5A0E24]">Instagram</span></a>
+            <a id="socialFbLink" href="https://facebook.com" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">&#128216;</span><span class="text-[11px] font-extrabold text-blue-900">Facebook</span></a>
+            <button type="button" onclick="openDirectWhatsApp()" class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 flex flex-col items-center gap-1 hover:scale-[1.02] transition"><span class="text-base">&#128172;</span><span class="text-[11px] font-extrabold text-emerald-900">WhatsApp</span></button>
           </div>
         </div>
 
-        <button type="button" id="accLogoutBtn" onclick="logoutCustomerAccount()" class="hidden w-full py-3 rounded-2xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-extrabold text-xs shadow-2xs transition">🚪 Log Out from Account</button>
+        <button type="button" id="accLogoutBtn" onclick="logoutCustomerAccount()" class="hidden w-full py-3 rounded-2xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-extrabold text-xs shadow-2xs transition">&#128682; Log Out from Account</button>
       </div>
     </div>
   </div>
@@ -663,11 +712,11 @@
       <div class="p-3.5 bg-white border-t border-[#E8D8C8] grid grid-cols-2 gap-2.5">
         <button type="button" id="custDownloadInvoiceBtn"
           class="py-3 rounded-2xl bg-[#2874f0] hover:bg-blue-700 text-white font-extrabold text-xs shadow">
-          ⬇ Download Bill Invoice
+          &#11015; Download Bill Invoice
         </button>
         <button type="button" id="custPrintInvoiceBtn"
           class="py-3 rounded-2xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">
-          🖨️ Print / Save PDF
+          &#128424;&#65039; Print / Save PDF
         </button>
       </div>
     </div>
@@ -694,24 +743,24 @@
     const db = getFirestore(app);
 
     const CATEGORIES = [
-      { id: "All", name: "All Items", icon: "✨" },
-      { id: "99 Store", name: "₹99 Store", icon: "🏷️" },
-      { id: "Bangles & Chooda", name: "Bangles & Chooda", icon: "⭕" },
-      { id: "Bridal Special", name: "Bridal Special", icon: "👰" },
-      { id: "Lipsticks & Gloss", name: "Lipsticks & Gloss", icon: "💄" },
-      { id: "Face & Foundation", name: "Face & Foundation", icon: "🧴" },
-      { id: "Eye Makeup", name: "Eye Makeup", icon: "👁️" },
-      { id: "Artificial Jewellery", name: "Artificial Jewellery", icon: "📿" },
-      { id: "Earrings & Jhumka", name: "Earrings & Jhumka", icon: "✨" },
-      { id: "Skin Care", name: "Skin Care", icon: "🌿" },
-      { id: "Hair Care", name: "Hair Care", icon: "💇‍♀️" },
-      { id: "Nails & Mehndi", name: "Nails & Mehndi", icon: "💅" },
-      { id: "Perfume & Deo", name: "Perfume & Deo", icon: "🌸" },
-      { id: "Gifts & Combos", name: "Gifts & Combos", icon: "🎁" }
+      { id: "All", name: "All Items", icon: "&#10024;" },
+      { id: "99 Store", name: "&#8377;99 Store", icon: "&#127991;&#65039;" },
+      { id: "Bangles & Chooda", name: "Bangles & Chooda", icon: "&#11093;" },
+      { id: "Bridal Special", name: "Bridal Special", icon: "&#128112;" },
+      { id: "Lipsticks & Gloss", name: "Lipsticks & Gloss", icon: "&#128132;" },
+      { id: "Face & Foundation", name: "Face & Foundation", icon: "&#129524;" },
+      { id: "Eye Makeup", name: "Eye Makeup", icon: "&#128065;&#65039;" },
+      { id: "Artificial Jewellery", name: "Artificial Jewellery", icon: "&#128255;" },
+      { id: "Earrings & Jhumka", name: "Earrings & Jhumka", icon: "&#10024;" },
+      { id: "Skin Care", name: "Skin Care", icon: "&#127807;" },
+      { id: "Hair Care", name: "Hair Care", icon: "&#128135;&#8205;&#9792;&#65039;" },
+      { id: "Nails & Mehndi", name: "Nails & Mehndi", icon: "&#128133;" },
+      { id: "Perfume & Deo", name: "Perfume & Deo", icon: "&#127800;" },
+      { id: "Gifts & Combos", name: "Gifts & Combos", icon: "&#127873;" }
     ];
 
     const DEFAULT_SUBTYPES = {
-      "99 Store": ["Under ₹49 Deals", "₹50 – ₹79 Picks", "₹80 – ₹99 Bestsellers"],
+      "99 Store": ["Under \u20b949 Deals", "\u20b950 - \u20b979 Picks", "\u20b980 - \u20b999 Bestsellers"],
       "Bangles & Chooda": ["Bridal Chooda Set", "Glass Bangles", "Velvet Bangles", "Kundan & Rajwadi Kada", "AD Diamond Bangles", "Lakh & Seep Chooda", "Silk Thread Bangles"],
       "Bridal Special": ["Dulhan Complete Set", "Bridal Kaleere", "Bridal Nath & Maang Tikka", "Bridal Makeup Kit"],
       "Lipsticks & Gloss": ["Liquid Matte Lipstick", "Bullet Creamy Lipstick", "Lip Gloss & Tint", "Lip Liner"],
@@ -729,50 +778,50 @@
     const DEFAULT_BANNERS = [
       {
         theme: "maroon-gradient",
-        badge: "FREE DELIVERY ABOVE ₹499 • SAME-DAY DISPATCH",
+        badge: "FREE DELIVERY ABOVE \u20b9499 \u2022 SAME-DAY DISPATCH",
         title: "Sparkle & Glow This Season",
-        subtitle: "Free Home Delivery in Bhagalpur on Orders Above ₹499 • Authentic Cosmetics & Bridal Bangles",
-        btnText: "Shop Collection →",
+        subtitle: "Free Home Delivery in Bhagalpur on Orders Above \u20b9499 \u2022 Authentic Cosmetics & Bridal Bangles",
+        btnText: "Shop Collection \u2192",
         action: "catalog",
         secText: "Track Order",
         secAction: "trackOrder"
       },
       {
         theme: "royal-plum-gradient",
-        badge: "BUDGET STEALS • ITEMS UNDER ₹99",
-        title: "The ₹99 & Under Store",
+        badge: "BUDGET STEALS \u2022 ITEMS UNDER \u20b999",
+        title: "The \u20b999 & Under Store",
         subtitle: "Jhumkas, Lipsticks, Kajal, Nail Paints & Daily Beauty Essentials at Unbeatable Prices",
-        btnText: "Explore ₹99 Store →",
+        btnText: "Explore \u20b999 Store \u2192",
         action: "99 Store",
         secText: "All Items",
         secAction: "catalog"
       },
       {
         theme: "bridal-wine-gradient",
-        badge: "WEDDING & FESTIVE SPECIAL • CUSTOM SIZES",
+        badge: "WEDDING & FESTIVE SPECIAL \u2022 CUSTOM SIZES",
         title: "Royal Bridal Chooda & Combos",
         subtitle: "Handpicked Rajwadi Kundan Bangles, Dulhan Sets & Luxury Gift Hampers",
-        btnText: "Bridal Collection →",
+        btnText: "Bridal Collection \u2192",
         action: "Bridal Special",
         secText: "Bangles & Chooda",
         secAction: "Bangles & Chooda"
       },
       {
         theme: "emerald-luxe-gradient",
-        badge: "FESTIVE GIFTING • READY TO GIFT BOXES",
+        badge: "FESTIVE GIFTING \u2022 READY TO GIFT BOXES",
         title: "Makeup & Jewellery Gift Combos",
         subtitle: "Curated Beauty & Bangle Hampers for Weddings, Karwa Chauth & Special Occasions",
-        btnText: "View Gift Combos →",
+        btnText: "View Gift Combos \u2192",
         action: "Gifts & Combos",
         secText: "Lipsticks & Gloss",
         secAction: "Lipsticks & Gloss"
       },
       {
         theme: "heritage-gold-gradient",
-        badge: "ABOUT OUR STORE • DIRECT OWNER SUPPORT",
+        badge: "ABOUT OUR STORE \u2022 DIRECT OWNER SUPPORT",
         title: "RHB Cosmatic & Bangles",
-        subtitle: "Main Market, Bhagalpur, Bihar • 10:00 AM – 9:00 PM (All Days)",
-        btnText: "My Shop Details →",
+        subtitle: "Main Market, Bhagalpur, Bihar \u2022 10:00 AM - 9:00 PM (All Days)",
+        btnText: "My Shop Details \u2192",
         action: "shopDetails",
         secText: "Chat on WhatsApp",
         secAction: "whatsapp"
@@ -780,14 +829,14 @@
     ];
 
     const DEFAULT_BRANDS = [
-      { name: "RHB Bridal", logo: "", icon: "👑" },
-      { name: "Lakmé", logo: "", icon: "💄" },
-      { name: "Maybelline", logo: "", icon: "✨" },
-      { name: "Swiss Beauty", logo: "", icon: "🌸" },
-      { name: "Mamaearth", logo: "", icon: "🌿" },
-      { name: "SUGAR", logo: "", icon: "💋" },
-      { name: "FACES CANADA", logo: "", icon: "💎" },
-      { name: "Blue Heaven", logo: "", icon: "🦋" }
+      { name: "RHB Bridal", logo: "", icon: "&#128081;" },
+      { name: "Lakm\u00e9", logo: "", icon: "&#128132;" },
+      { name: "Maybelline", logo: "", icon: "&#10024;" },
+      { name: "Swiss Beauty", logo: "", icon: "&#127800;" },
+      { name: "Mamaearth", logo: "", icon: "&#127807;" },
+      { name: "SUGAR", logo: "", icon: "&#128139;" },
+      { name: "FACES CANADA", logo: "", icon: "&#128142;" },
+      { name: "Blue Heaven", logo: "", icon: "&#129419;" }
     ];
 
     const SAMPLE_PRODUCTS = [
@@ -891,8 +940,8 @@
       freeDeliveryMin: 499,
       deliveryFee: 30,
       physicalAddress: "Main Market, Bhagalpur, Bihar",
-      shopHours: "10:00 AM – 9:00 PM (All Days)",
-      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
+      shopHours: "10:00 AM - 9:00 PM (All Days)",
+      tagline: "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE",
       instagramUrl: "https://instagram.com",
       facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
@@ -907,11 +956,11 @@
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
-        name: "🔱 Durga Puja / Navratri",
+        name: "&#128305; Durga Puja / Navratri",
         defaultBadge: "DURGA PUJA & NAVRATRI SPECIAL",
         defaultTitle: "Puja Pandal Glow & Chooda Offer",
-        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
-        defaultBtnText: "Explore Puja Offer →",
+        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
+        defaultBtnText: "Explore Puja Offer \u2192",
         defaultAction: "Bridal Special",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -925,11 +974,11 @@
         </svg>`)
       },
       diwali: {
-        name: "🪔 Diwali / Dhanteras",
+        name: "&#129684; Diwali / Dhanteras",
         defaultBadge: "SHUBH DIWALI & DHANTERAS OFFER",
         defaultTitle: "Festive Diya & Bridal Dhamaka",
-        defaultSubtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
-        defaultBtnText: "Shop Diwali Offer →",
+        defaultSubtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
+        defaultBtnText: "Shop Diwali Offer \u2192",
         defaultAction: "Gifts & Combos",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -942,11 +991,11 @@
         </svg>`)
       },
       teej_karwa: {
-        name: "🌙 Teej & Karwa Chauth",
+        name: "&#127769; Teej & Karwa Chauth",
         defaultBadge: "TEEJ & KARWA CHAUTH SHRINGAR",
         defaultTitle: "Bridal Chooda, Mehndi & Suhaag Edit",
         defaultSubtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
-        defaultBtnText: "Shop Shringar Offer →",
+        defaultBtnText: "Shop Shringar Offer \u2192",
         defaultAction: "Bangles & Chooda",
         theme: "maroon-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -957,11 +1006,11 @@
         </svg>`)
       },
       holi: {
-        name: "🎨 Holi Festive Rang",
+        name: "&#127912; Holi Festive Rang",
         defaultBadge: "HOLI RANG & BEAUTY OFFER",
-        defaultTitle: "Holi Glow, Lip Tints & ₹99 Steals",
-        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under ₹99",
-        defaultBtnText: "Explore Holi Offer →",
+        defaultTitle: "Holi Glow, Lip Tints & \u20b999 Steals",
+        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under \u20b999",
+        defaultBtnText: "Explore Holi Offer \u2192",
         defaultAction: "99 Store",
         theme: "royal-plum-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -972,11 +1021,11 @@
         </svg>`)
       },
       feb_valentine: {
-        name: "💕 Feb Valentine / Rose Special",
+        name: "&#128149; Feb Valentine / Rose Special",
         defaultBadge: "FEBRUARY LOVE & GIFTING SPECIAL",
         defaultTitle: "Rose & Valentine Gift Combos",
         defaultSubtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
-        defaultBtnText: "View Gift Combos →",
+        defaultBtnText: "View Gift Combos \u2192",
         defaultAction: "Gifts & Combos",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -987,11 +1036,11 @@
         </svg>`)
       },
       shaadi_bridal: {
-        name: "💍 Shaadi / Bridal Season",
+        name: "&#128141; Shaadi / Bridal Season",
         defaultBadge: "WEDDING & BRIDAL SEASON OFFER",
         defaultTitle: "Royal Dulhan Chooda & Makeup Edit",
-        defaultSubtitle: "Sizes 2.2–2.10, Kundan Sets & Bridal Combos For Wedding Season",
-        defaultBtnText: "Shop Bridal Edit →",
+        defaultSubtitle: "Sizes 2.2-2.10, Kundan Sets & Bridal Combos For Wedding Season",
+        defaultBtnText: "Shop Bridal Edit \u2192",
         defaultAction: "Bridal Special",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1011,8 +1060,8 @@
         customBg: "",
         badge: "DURGA PUJA & NAVRATRI SPECIAL",
         title: "Puja Pandal Glow & Chooda Offer",
-        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos — Special Puja Deals",
-        btnText: "Explore Puja Offer →",
+        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
+        btnText: "Explore Puja Offer \u2192",
         action: "Bridal Special"
       },
       {
@@ -1022,8 +1071,8 @@
         customBg: "",
         badge: "SHUBH DIWALI & DHANTERAS OFFER",
         title: "Festive Diya & Bridal Dhamaka",
-        subtitle: "Chooda Sets, Makeup Combos & ₹99 Steals — Celebrate With Sparkle",
-        btnText: "Shop Diwali Offer →",
+        subtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
+        btnText: "Shop Diwali Offer \u2192",
         action: "Gifts & Combos"
       }
     ];
@@ -1127,7 +1176,7 @@
           <div class="mt-4 flex items-center justify-center gap-2.5 flex-wrap">
             <button onclick="executeBannerAction('${escAttr(s.action)}')"
               class="gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md hover:opacity-95 transition">
-              ${s.btnText || "Shop Now →"}
+              ${s.btnText || "Shop Now &rarr;"}
             </button>
             ${s.secText ? `
               <button onclick="executeBannerAction('${escAttr(s.secAction)}')"
@@ -1178,8 +1227,8 @@
       const waClean = (settings.whatsapp || "919876543210").replace(/\D/g, "");
       document.getElementById("modalShopTitle").textContent = settings.shopName || "RHB Cosmatic & Bangles";
       document.getElementById("modalShopAddress").textContent = settings.physicalAddress || "Bhagalpur, Bihar";
-      document.getElementById("modalShopHours").textContent = settings.shopHours || "10:00 AM – 9:00 PM (All Days)";
-      document.getElementById("modalDeliveryPolicy").textContent = minFree > 0 ? `Free Above ₹${minFree}` : "Same-Day Bhagalpur Delivery";
+      document.getElementById("modalShopHours").textContent = settings.shopHours || "10:00 AM - 9:00 PM (All Days)";
+      document.getElementById("modalDeliveryPolicy").innerHTML = minFree > 0 ? `Free Above &#8377;${minFree}` : "Same-Day Bhagalpur Delivery";
       document.getElementById("modalCallBtn").href = `tel:+${waClean}`;
       document.getElementById("shopDetailsModal").classList.remove("hidden");
       document.getElementById("shopDetailsModal").classList.add("flex");
@@ -1193,7 +1242,7 @@
     function applySettingsUI() {
       document.getElementById("storeNameDisplay").textContent = (settings.shopName || "Cosmatic & Bangles").replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
       if (document.getElementById("storeTaglineDisplay")) {
-        document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+        document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE";
       }
       document.getElementById("checkoutUpiText").textContent = settings.upiId || "rhbcosmatic@upi";
       if (document.getElementById("socialIgLink")) document.getElementById("socialIgLink").href = settings.instagramUrl || "https://instagram.com";
@@ -1243,7 +1292,7 @@
       const allCard = `
         <button type="button" onclick="selectBrand('All')"
           class="flex flex-col items-center gap-1.5 min-w-[74px] max-w-[82px] p-2 rounded-2xl border transition shrink-0 ${activeBrand === "All" ? "bg-[#6B142F] text-white border-[#6B142F] shadow-xs" : "bg-white text-[#3B0918] border-[#E8D8C8] hover:border-[#6B142F]"}">
-          <div class="w-12 h-12 rounded-full ${activeBrand === "All" ? "bg-white/15 text-[#F3E5AB]" : "bg-[#FBF4E9] text-[#6B142F]"} border border-[#D4AF37]/50 flex items-center justify-center text-lg font-extrabold">✨</div>
+          <div class="w-12 h-12 rounded-full ${activeBrand === "All" ? "bg-white/15 text-[#F3E5AB]" : "bg-[#FBF4E9] text-[#6B142F]"} border border-[#D4AF37]/50 flex items-center justify-center text-lg font-extrabold">&#10024;</div>
           <span class="text-[10px] font-extrabold truncate w-full text-center">All Brands</span>
         </button>`;
 
@@ -1372,7 +1421,7 @@
 
       const brandBtn = document.getElementById("qfBrandBtn");
       if (brandBtn) {
-        brandBtn.textContent = activeBrand !== "All" ? `Brand: ${activeBrand} ▾` : "Brand ▾";
+        brandBtn.innerHTML = activeBrand !== "All" ? `Brand: ${activeBrand} &#9662;` : "Brand &#9662;";
         brandBtn.className = activeBrand !== "All"
           ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
           : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
@@ -1380,7 +1429,7 @@
 
       const catBtn = document.getElementById("qfCatBtn");
       if (catBtn) {
-        catBtn.textContent = activeCategory !== "All" ? `${activeCategory} ▾` : "Category ▾";
+        catBtn.innerHTML = activeCategory !== "All" ? `${activeCategory} &#9662;` : "Category &#9662;";
         catBtn.className = activeCategory !== "All"
           ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
           : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
@@ -1388,16 +1437,16 @@
 
       const subTypeBtn = document.getElementById("qfSubTypeBtn");
       if (subTypeBtn) {
-        subTypeBtn.textContent = activeSubType !== "All" ? `${activeSubType} ▾` : "Type ▾";
+        subTypeBtn.innerHTML = activeSubType !== "All" ? `${activeSubType} &#9662;` : "Type &#9662;";
         subTypeBtn.className = activeSubType !== "All"
           ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
           : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
       }
 
-      const priceLabels = { under99: "Under ₹99", "100to299": "₹100–₹299", "300to599": "₹300–₹599", "600plus": "₹600+" };
+      const priceLabels = { under99: "Under &#8377;99", "100to299": "&#8377;100&ndash;&#8377;299", "300to599": "&#8377;300&ndash;&#8377;599", "600plus": "&#8377;600+" };
       const priceBtn = document.getElementById("qfPriceBtn");
       if (priceBtn) {
-        priceBtn.textContent = filterPriceRange !== "all" ? `${priceLabels[filterPriceRange]} ▾` : "Price ▾";
+        priceBtn.innerHTML = filterPriceRange !== "all" ? `${priceLabels[filterPriceRange]} &#9662;` : "Price &#9662;";
         priceBtn.className = filterPriceRange !== "all"
           ? "px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#6B142F] text-white whitespace-nowrap shrink-0"
           : "px-3 py-1 rounded-full text-[11px] font-bold bg-white border border-[#DFCBB7] text-[#3B0918] whitespace-nowrap shrink-0";
@@ -1481,13 +1530,13 @@
         const storeBrands = getStoreBrands();
         const brandList = Array.from(brandCounts.entries()).map(([name, cnt]) => {
           const found = storeBrands.find(sb => (sb.name || "").toLowerCase() === name.toLowerCase());
-          return { name, count: cnt, logo: found ? found.logo : "", icon: found ? found.icon : "🏷️" };
+          return { name, count: cnt, logo: found ? found.logo : "", icon: found ? found.icon : "&#127991;&#65039;" };
         });
 
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Brands (${brandList.length})</p>` +
           `<label onclick="applyFacetChoice('brand', 'All')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${activeBrand === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
-            <span>✨ All Brands <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
-            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeBrand === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeBrand === "All" ? "✓" : ""}</span>
+            <span>&#10024; All Brands <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeBrand === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeBrand === "All" ? "&#10003;" : ""}</span>
           </label>` +
           brandList.map(b => {
             const checked = activeBrand.toLowerCase() === b.name.toLowerCase();
@@ -1497,7 +1546,7 @@
                   ${b.logo ? `<img src="${b.logo}" class="w-6 h-6 rounded-full object-cover border border-[#D4AF37]" />` : `<span>${b.icon}</span>`}
                   <span class="truncate">${b.name} <span class="text-[10px] text-stone-400">(${b.count})</span></span>
                 </div>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "category") {
@@ -1517,7 +1566,7 @@
             return `
               <label onclick="applyFacetChoice('category', '${escAttr(c.id)}')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
                 <span class="truncate">${c.icon} ${c.name} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "subType") {
@@ -1529,23 +1578,23 @@
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Types / Varieties</p>` +
           `<label onclick="applyFacetChoice('subType', 'All')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${activeSubType === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
             <span>All Types <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
-            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeSubType === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeSubType === "All" ? "✓" : ""}</span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${activeSubType === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${activeSubType === "All" ? "&#10003;" : ""}</span>
           </label>` +
           Array.from(subCounts.entries()).map(([st, cnt]) => {
             const checked = activeSubType === st;
             return `
               <label onclick="applyFacetChoice('subType', '${escAttr(st)}')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
                 <span class="truncate">${st} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "price") {
         const allRanges = [
           { id: "all", label: "All Prices", test: () => true },
-          { id: "under99", label: "₹99 & Under", test: p => (Number(p.price) || 0) <= 99 },
-          { id: "100to299", label: "₹100 – ₹299", test: p => { const pr = Number(p.price) || 0; return pr >= 100 && pr <= 299; } },
-          { id: "300to599", label: "₹300 – ₹599", test: p => { const pr = Number(p.price) || 0; return pr >= 300 && pr <= 599; } },
-          { id: "600plus", label: "₹600 & Above", test: p => (Number(p.price) || 0) >= 600 }
+          { id: "under99", label: "&#8377;99 & Under", test: p => (Number(p.price) || 0) <= 99 },
+          { id: "100to299", label: "&#8377;100 &ndash; &#8377;299", test: p => { const pr = Number(p.price) || 0; return pr >= 100 && pr <= 299; } },
+          { id: "300to599", label: "&#8377;300 &ndash; &#8377;599", test: p => { const pr = Number(p.price) || 0; return pr >= 300 && pr <= 599; } },
+          { id: "600plus", label: "&#8377;600 & Above", test: p => (Number(p.price) || 0) >= 600 }
         ];
         const validRanges = allRanges.filter(r => r.id === "all" || filterPriceRange === r.id || scopeForFacet.some(r.test));
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Price Range</p>` +
@@ -1555,7 +1604,7 @@
             return `
               <label onclick="applyFacetChoice('price', '${r.id}')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
                 <span>${r.label} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "size") {
@@ -1572,14 +1621,14 @@
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Sizes</p>` +
           `<label onclick="applyFacetChoice('size', 'All')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${filterSize === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
             <span>All Sizes <span class="text-[10px] text-stone-400">(${scopeForFacet.length})</span></span>
-            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${filterSize === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterSize === "All" ? "✓" : ""}</span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${filterSize === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterSize === "All" ? "&#10003;" : ""}</span>
           </label>` +
           sortedSizes.map(([sz, cnt]) => {
             const checked = filterSize === sz;
             return `
               <label onclick="applyFacetChoice('size', '${escAttr(sz)}')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
                 <span>Size ${sz} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "shade") {
@@ -1598,7 +1647,7 @@
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Available Shades / Colors</p>` +
           `<label onclick="applyFacetChoice('shade', 'All')" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${filterShade === "All" ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
             <span>All Shades</span>
-            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${filterShade === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterShade === "All" ? "✓" : ""}</span>
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center ${filterShade === "All" ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterShade === "All" ? "&#10003;" : ""}</span>
           </label>` +
           Array.from(shadeMap.entries()).map(([sName, info]) => {
             const checked = filterShade.toLowerCase() === sName.toLowerCase();
@@ -1608,7 +1657,7 @@
                   <span class="w-4 h-4 rounded-full border border-black/20 shrink-0" style="background:${info.hex}"></span>
                   <span class="truncate">${sName} <span class="text-[10px] text-stone-400">(${info.count})</span></span>
                 </div>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "discount") {
@@ -1641,7 +1690,7 @@
             return `
               <label onclick="applyFacetChoice('discount', ${d.val})" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer ${checked ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
                 <span>${d.label} <span class="text-[10px] text-stone-400">(${cnt})</span></span>
-                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "✓" : ""}</span>
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center ${checked ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${checked ? "&#10003;" : ""}</span>
               </label>`;
           }).join("");
       } else if (facet === "availability") {
@@ -1649,7 +1698,7 @@
         box.innerHTML = `<p class="text-[11px] font-bold text-stone-500 mb-2">Availability</p>
           <label onclick="applyFacetChoice('availability', ${!filterInStockOnly})" class="flex items-center justify-between gap-2 p-3 rounded-xl border cursor-pointer ${filterInStockOnly ? "border-[#6B142F] bg-rose-50/70 font-extrabold text-[#6B142F]" : "border-[#EFE3D6] bg-white text-stone-800"}">
             <span>Exclude Out of Stock <span class="text-[10px] text-stone-400">(${inStockCnt})</span></span>
-            <span class="w-4 h-4 rounded border flex items-center justify-center ${filterInStockOnly ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterInStockOnly ? "✓" : ""}</span>
+            <span class="w-4 h-4 rounded border flex items-center justify-center ${filterInStockOnly ? "border-[#6B142F] bg-[#6B142F] text-white text-[10px]" : "border-stone-300"}">${filterInStockOnly ? "&#10003;" : ""}</span>
           </label>`;
       }
     };
@@ -1759,9 +1808,9 @@
       const price = Number(p.price) || 0;
       if (activeCategory === "99 Store") {
         if (price > 99) return false;
-        if (activeSubType === "Under ₹49 Deals") return price <= 49;
-        if (activeSubType === "₹50 – ₹79 Picks") return price >= 50 && price <= 79;
-        if (activeSubType === "₹80 – ₹99 Bestsellers") return price >= 80 && price <= 99;
+        if (activeSubType.includes("49")) return price <= 49;
+        if (activeSubType.includes("79")) return price >= 50 && price <= 79;
+        if (activeSubType.includes("80")) return price >= 80 && price <= 99;
         return true;
       }
       if (activeCategory !== "All" && p.category !== activeCategory) return false;
@@ -1842,14 +1891,14 @@
       }
 
       const baseTitle = activeCategory === "99 Store"
-        ? (activeSubType !== "All" ? `₹99 Store • ${activeSubType}` : "₹99 & Under Store")
+        ? (activeSubType !== "All" ? `\u20b999 Store \u2022 ${activeSubType}` : "\u20b999 & Under Store")
         : (activeSubType !== "All" ? activeSubType : (activeCategory === "All" ? "Trending Now" : activeCategory));
       const titleLabel = activeBrand !== "All"
-        ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} • ${baseTitle}`)
+        ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} \u2022 ${baseTitle}`)
         : baseTitle;
 
       const festHeading = window.activeFestivalSeasonFilter
-        ? (window.activeFestivalSeasonFilter === "ALL_ACTIVE_FESTIVAL" ? "🎪 Festival Special Offers" : `🎪 ${window.activeFestivalSeasonFilter} Special`)
+        ? (window.activeFestivalSeasonFilter === "ALL_ACTIVE_FESTIVAL" ? "Festival Special Offers" : `${window.activeFestivalSeasonFilter} Special`)
         : titleLabel;
       document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : festHeading;
       document.getElementById("activeSubHeading").textContent = `Showing ${list.length} authentic item${list.length === 1 ? "" : "s"}`;
@@ -1879,7 +1928,7 @@
         const imgHtml = p.image
           ? `<img src="${p.image}" alt="${p.name}" class="w-full h-40 sm:h-48 object-cover cursor-pointer" onclick="openProductDetail('${p.id}')" />`
           : `<div onclick="openProductDetail('${p.id}')" class="w-full h-40 sm:h-48 bg-gradient-to-br from-[#F7E7DC] via-[#FBF3E4] to-[#EED6C4] flex flex-col items-center justify-center p-3 text-center cursor-pointer">
-              <span class="text-2xl mb-1">${(CATEGORIES.find(c => c.id === p.category) || { icon: "✨" }).icon}</span>
+              <span class="text-2xl mb-1">${(CATEGORIES.find(c => c.id === p.category) || { icon: "&#10024;" }).icon}</span>
               <span class="text-[11px] font-extrabold text-[#5A0E24] uppercase tracking-wider">${p.subType || p.category}</span>
             </div>`;
 
@@ -1912,7 +1961,7 @@
                 ${imgHtml}
                 <div class="absolute top-2 left-2 flex flex-col gap-1">
                   ${offPct > 0 ? `<span class="bg-[#D4AF37] text-[#2A0711] text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">${offPct}% OFF</span>` : ""}
-                  ${isUnder99 ? `<span class="bg-[#3B0918] text-[#F3E5AB] text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">₹99 STORE</span>` : ""}
+                  ${isUnder99 ? `<span class="bg-[#3B0918] text-[#F3E5AB] text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">&#8377;99 STORE</span>` : ""}
                 </div>
                 <div class="absolute top-2 right-2 flex flex-col gap-1.5">
                   <button type="button" onclick="toggleWish('${p.id}')" title="Wishlist" class="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center shadow-2xs">
@@ -1931,13 +1980,13 @@
                   return `<div class="flex items-center gap-1.5 mb-0.5">
                     ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-4 h-4 rounded-full object-cover border border-[#D4AF37]/60 shrink-0 bg-white" />` : ""}
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6B142F] truncate">${bName}</span>
-                    <span class="text-[9px] text-stone-400 truncate">• ${p.subType || p.category}</span>
+                    <span class="text-[9px] text-stone-400 truncate">&bull; ${p.subType || p.category}</span>
                   </div>`;
                 })()}
                 <h3 onclick="openProductDetail('${p.id}')" class="font-bold text-xs sm:text-sm text-[#241016] line-clamp-2 mt-0.5 cursor-pointer hover:text-[#6B142F]">${p.name}</h3>
                 <div class="mt-1.5 flex items-baseline gap-1.5">
-                  <span class="font-extrabold text-sm sm:text-base text-[#5A0E24]">₹${price}</span>
-                  ${mrp > price ? `<span class="text-[11px] text-stone-400 line-through">₹${mrp}</span>` : ""}
+                  <span class="font-extrabold text-sm sm:text-base text-[#5A0E24]">&#8377;${price}</span>
+                  ${mrp > price ? `<span class="text-[11px] text-stone-400 line-through">&#8377;${mrp}</span>` : ""}
                 </div>
                 ${shadeHtml}
                 ${sizeHtml}
@@ -1976,12 +2025,12 @@
           <div class="rounded-2xl overflow-hidden bg-[#FCF9F6] border border-[#E8D8C8]">
             ${ordItem.image
               ? `<img src="${ordItem.image}" alt="${ordItem.name}" class="w-full max-h-72 object-contain mx-auto" />`
-              : `<div class="h-44 flex flex-col items-center justify-center text-[#5A0E24] font-bold"><span class="text-4xl mb-2">🛍️</span><span>${ordItem.name}</span></div>`}
+              : `<div class="h-44 flex flex-col items-center justify-center text-[#5A0E24] font-bold"><span class="text-4xl mb-2">&#128717;&#65039;</span><span>${ordItem.name}</span></div>`}
           </div>
           <div>
             <h3 class="brand-serif text-2xl font-bold text-[#241016]">${ordItem.name}</h3>
             <div class="flex items-baseline gap-2 mt-1">
-              <span class="text-2xl font-extrabold text-[#6B142F]">₹${Number(ordItem.price) || 0}</span>
+              <span class="text-2xl font-extrabold text-[#6B142F]">&#8377;${Number(ordItem.price) || 0}</span>
               <span class="text-xs font-bold text-stone-600 ml-auto">Ordered Qty: ${ordItem.qty || 1}</span>
             </div>
             ${ordItem.variant ? `<p class="text-xs font-bold text-[#8E6518] mt-1.5">Selected Shade / Size: ${ordItem.variant}</p>` : ""}
@@ -2102,8 +2151,6 @@
         applyDetailTransform();
       } else {
         detailInlineZoomed = false;
-      detailPanX = 0;
-      detailPanY = 0;
         detailPanX = 0;
         detailPanY = 0;
         applyDetailTransform();
@@ -2184,7 +2231,7 @@
         img.style.cursor = lightboxZoomed ? "zoom-out" : "zoom-in";
       }
       if (badge) badge.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
-      if (btn) btn.textContent = lightboxZoomed ? "🔍 Reset 1x" : "🔍 2x Zoom";
+      if (btn) btn.innerHTML = lightboxZoomed ? "&#128269; Reset 1x" : "&#128269; 2x Zoom";
       if (strip) {
         strip.innerHTML = activeDetailImages.map((u, i) => `
           <img src="${u}" onclick="activeDetailImgIndex=${i}; lightboxZoomed=false; updateLightboxUI();"
@@ -2197,7 +2244,7 @@
       const p = products.find(item => item.id === id);
       if (!p) return;
       detailInlineZoomed = false;
-      document.getElementById("detailCatBadge").textContent = `${p.category}${p.subType ? " • " + p.subType : ""}`;
+      document.getElementById("detailCatBadge").innerHTML = `${p.category}${p.subType ? " &bull; " + p.subType : ""}`;
       const detailShareBtn = document.getElementById("detailModalShareBtn");
       if (detailShareBtn) detailShareBtn.setAttribute("onclick", `shareProductWithStore('${escAttr(p.id)}')`);
       const mrp = Number(p.mrp) || 0;
@@ -2239,11 +2286,11 @@
                 <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
               <button type="button" onclick="openImageZoomLightbox(activeDetailImgIndex)" title="Zoom Fullscreen"
-                class="w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] text-[#3B0918] flex items-center justify-center shadow text-xs font-extrabold">🔍</button>
+                class="w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] text-[#3B0918] flex items-center justify-center shadow text-xs font-extrabold">&#128269;</button>
             </div>
             ${activeDetailImages.length > 1 ? `
-              <button type="button" onclick="event.stopPropagation(); setDetailGallerySlide(activeDetailImgIndex - 1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white font-bold flex items-center justify-center z-10">‹</button>
-              <button type="button" onclick="event.stopPropagation(); setDetailGallerySlide(activeDetailImgIndex + 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white font-bold flex items-center justify-center z-10">›</button>
+              <button type="button" onclick="event.stopPropagation(); setDetailGallerySlide(activeDetailImgIndex - 1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white font-bold flex items-center justify-center z-10">&lsaquo;</button>
+              <button type="button" onclick="event.stopPropagation(); setDetailGallerySlide(activeDetailImgIndex + 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 text-white font-bold flex items-center justify-center z-10">&rsaquo;</button>
               <span id="fkGalleryCounter" class="absolute bottom-2.5 right-3 bg-black/65 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full z-10">1 / ${activeDetailImages.length}</span>
             ` : `<span class="absolute bottom-2.5 right-3 bg-black/60 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full z-10">Tap to zoom</span>`}
           </div>
@@ -2261,7 +2308,7 @@
         </div>
       ` : `
         <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#F7E7DC] via-[#FBF3E4] to-[#EED6C4] border border-[#E8D8C8] h-52 flex flex-col items-center justify-center text-[#5A0E24] font-bold">
-          <span class="text-4xl mb-2">✨</span>
+          <span class="text-4xl mb-2">&#10024;</span>
           <span>${p.subType || p.category}</span>
           <button type="button" onclick="toggleWish('${p.id}'); openProductDetail('${p.id}');" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 border border-[#E8D8C8] flex items-center justify-center shadow">
             <svg class="w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-stone-600"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -2277,20 +2324,20 @@
             const bObj = getStoreBrands().find(b => (b.name || "").toLowerCase() === bName.toLowerCase());
             if (!bName) return "";
             return `<div class="inline-flex items-center gap-2 bg-[#FBF4E9] border border-[#D4AF37]/50 px-2.5 py-1 rounded-full">
-              ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-5 h-5 rounded-full object-cover bg-white" />` : `<span class="text-xs">🏷️</span>`}
+              ${bObj && bObj.logo ? `<img src="${bObj.logo}" alt="${bName}" class="w-5 h-5 rounded-full object-cover bg-white" />` : `<span class="text-xs">&#127991;&#65039;</span>`}
               <span class="text-[11px] font-extrabold text-[#5A0E24]">${bName}</span>
             </div>`;
           })()}
           <h3 class="brand-serif text-2xl font-bold text-[#241016] leading-snug">${p.name}</h3>
           <div class="flex items-center gap-2 flex-wrap pt-0.5">
-            <span class="inline-flex items-center gap-1 bg-emerald-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">4.8 ★</span>
+            <span class="inline-flex items-center gap-1 bg-emerald-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">4.8 &#9733;</span>
             <span class="text-[11px] text-stone-500 font-semibold">Verified Store Quality</span>
-            <span class="inline-flex items-center gap-1 bg-[#3B0918] text-[#F3E5AB] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ml-auto">✓ RHB Assured</span>
+            <span class="inline-flex items-center gap-1 bg-[#3B0918] text-[#F3E5AB] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ml-auto">&#10003; RHB Assured</span>
           </div>
           <div class="bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8] flex items-baseline gap-2.5 flex-wrap">
-            ${offPct > 0 ? `<span class="text-sm font-extrabold text-emerald-700">↓ ${offPct}% off</span>` : ""}
-            ${mrp > price ? `<span class="text-sm text-stone-400 line-through">₹${mrp}</span>` : ""}
-            <span class="text-2xl font-extrabold text-[#5A0E24]">₹${price}</span>
+            ${offPct > 0 ? `<span class="text-sm font-extrabold text-emerald-700">&darr; ${offPct}% off</span>` : ""}
+            ${mrp > price ? `<span class="text-sm text-stone-400 line-through">&#8377;${mrp}</span>` : ""}
+            <span class="text-2xl font-extrabold text-[#5A0E24]">&#8377;${price}</span>
             <span class="text-[11px] font-bold ml-auto ${Number(p.stock) > 0 ? "text-emerald-700" : "text-rose-600"}">${Number(p.stock) > 0 ? `In Stock (${p.stock} left)` : "Sold Out"}</span>
           </div>
         </div>
@@ -2317,9 +2364,9 @@
             </div>
           </div>` : ""}
         <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
-          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">🚚</span><p class="font-extrabold text-[#3B0918] mt-0.5">${price >= minFree || minFree === 0 ? "FREE Delivery" : `Free Above ₹${minFree}`}</p><p class="text-[9px] text-stone-500">Same-Day Bhagalpur</p></div>
-          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">💵</span><p class="font-extrabold text-[#3B0918] mt-0.5">COD / UPI</p><p class="text-[9px] text-stone-500">Pay on Delivery</p></div>
-          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">🛡️</span><p class="font-extrabold text-[#3B0918] mt-0.5">100% Original</p><p class="text-[9px] text-stone-500">Direct Store Guarantee</p></div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128666;</span><p class="font-extrabold text-[#3B0918] mt-0.5">${price >= minFree || minFree === 0 ? "FREE Delivery" : `Free Above &#8377;${minFree}`}</p><p class="text-[9px] text-stone-500">Same-Day Bhagalpur</p></div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128181;</span><p class="font-extrabold text-[#3B0918] mt-0.5">COD / UPI</p><p class="text-[9px] text-stone-500">Pay on Delivery</p></div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128737;&#65039;</span><p class="font-extrabold text-[#3B0918] mt-0.5">100% Original</p><p class="text-[9px] text-stone-500">Direct Store Guarantee</p></div>
         </div>
         ${highlightEntries.length > 0 ? `
           <div class="border border-[#E8D8C8] rounded-2xl p-3.5 bg-white space-y-2">
@@ -2339,8 +2386,8 @@
           </tbody></table>
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-1 sticky bottom-0 bg-white pb-1">
-          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); alert('Added to your shopping bag!');" class="py-3.5 rounded-2xl border-2 border-[#6B142F] bg-white hover:bg-rose-50 text-[#6B142F] font-extrabold text-xs sm:text-sm transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">🛒 Add to Bag</button>
-          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); openCart();" class="py-3.5 rounded-2xl gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm shadow transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">⚡ Buy Now →</button>
+          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); alert('Added to your shopping bag!');" class="py-3.5 rounded-2xl border-2 border-[#6B142F] bg-white hover:bg-rose-50 text-[#6B142F] font-extrabold text-xs sm:text-sm transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">&#128722; Add to Bag</button>
+          <button ${Number(p.stock) <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}'); closeProductDetail(); openCart();" class="py-3.5 rounded-2xl gold-gradient text-[#2A0711] font-extrabold text-xs sm:text-sm shadow transition ${Number(p.stock) <= 0 ? "opacity-40 cursor-not-allowed" : ""}">&#9889; Buy Now &rarr;</button>
         </div>
       `;
       document.getElementById("productDetailModal").classList.remove("hidden");
@@ -2359,7 +2406,7 @@
       const sizes = Array.isArray(p.sizes) ? p.sizes : [];
       const shade = (selectedVariants[id] && selectedVariants[id].shade) || (shades[0] ? shades[0].name : "");
       const size = (selectedVariants[id] && selectedVariants[id].size) || (sizes[0] || "");
-      const variantLabel = [shade, size ? `Size ${size}` : ""].filter(Boolean).join(" • ");
+      const variantLabel = [shade, size ? `Size ${size}` : ""].filter(Boolean).join(" \u2022 ");
 
       const existing = cart.find(c => c.id === id && c.variant === variantLabel);
       if (existing) {
@@ -2383,7 +2430,6 @@
       updateCartUI();
     }
 
-    
     function doesCartAllowCod() {
       if (!Array.isArray(cart) || cart.length === 0) return true;
       return cart.every(item => {
@@ -2411,24 +2457,24 @@
       }
     }
 
-function updateCartUI() {
+    function updateCartUI() {
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const { subtotal, minFree, deliveryFee, grandTotal } = getCartTotals();
 
       document.getElementById("cartCountTop").textContent = count;
       document.getElementById("cartCountBottom").textContent = count;
-      document.getElementById("cartSubtotal").textContent = `₹${subtotal}`;
-      document.getElementById("cartTotal").textContent = `₹${grandTotal}`;
+      document.getElementById("cartSubtotal").innerHTML = `&#8377;${subtotal}`;
+      document.getElementById("cartTotal").innerHTML = `&#8377;${grandTotal}`;
 
       const feeEl = document.getElementById("cartDeliveryFee");
       if (subtotal === 0) {
-        feeEl.textContent = "₹0";
+        feeEl.innerHTML = "&#8377;0";
         feeEl.className = "font-semibold text-stone-500";
       } else if (deliveryFee === 0) {
-        feeEl.textContent = "FREE ✓";
+        feeEl.innerHTML = "FREE &#10003;";
         feeEl.className = "font-extrabold text-emerald-700";
       } else {
-        feeEl.textContent = `₹${deliveryFee}`;
+        feeEl.innerHTML = `&#8377;${deliveryFee}`;
         feeEl.className = "font-bold text-stone-700";
       }
 
@@ -2445,16 +2491,16 @@ function updateCartUI() {
 
         if (subtotal >= minFree) {
           bar.className = "h-full bg-emerald-600 rounded-full transition-all duration-300";
-          txt.textContent = "🎉 Congratulations! You unlocked FREE Home Delivery!";
+          txt.innerHTML = "&#127881; Congratulations! You unlocked FREE Home Delivery!";
           txt.className = "font-extrabold text-emerald-800";
           badge.textContent = "FREE Unlocked";
           badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
         } else {
           const rem = minFree - subtotal;
           bar.className = "h-full bg-[#6B142F] rounded-full transition-all duration-300";
-          txt.textContent = `Add ₹${rem} more for FREE Home Delivery!`;
+          txt.innerHTML = `Add &#8377;${rem} more for FREE Home Delivery!`;
           txt.className = "font-bold text-[#3B0918]";
-          badge.textContent = `₹${minFree} Goal`;
+          badge.innerHTML = `&#8377;${minFree} Goal`;
           badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#D4AF37]/30 text-[#5A0E24]";
         }
       }
@@ -2471,7 +2517,7 @@ function updateCartUI() {
           <div class="min-w-0 flex-1">
             <p class="font-bold text-xs sm:text-sm text-[#241016] truncate">${item.name}</p>
             ${item.variant ? `<p class="text-[11px] font-semibold text-[#8E6518]">${item.variant}</p>` : ""}
-            <p class="text-xs font-extrabold text-[#6B142F] mt-0.5">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+            <p class="text-xs font-extrabold text-[#6B142F] mt-0.5">&#8377;${item.price} &times; ${item.qty} = &#8377;${item.price * item.qty}</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold text-sm">-</button>
@@ -2510,7 +2556,7 @@ function updateCartUI() {
       strip.innerHTML = list.map((a, idx) => `
         <button type="button" onclick="selectCheckoutSavedAddress(${idx})"
           class="px-2.5 py-1.5 rounded-xl bg-white border border-[#D4AF37]/60 hover:border-[#6B142F] text-left shrink-0 max-w-[210px]">
-          <p class="text-[10px] font-extrabold text-[#5A0E24]">📍 ${a.label || "Home"}${a.pincode ? " • " + a.pincode : ""}</p>
+          <p class="text-[10px] font-extrabold text-[#5A0E24]">&#128205; ${a.label || "Home"}${a.pincode ? " &bull; " + a.pincode : ""}</p>
           <p class="text-[10px] text-stone-600 truncate">${formatFullAddressString(a)}</p>
         </button>
       `).join("");
@@ -2623,6 +2669,21 @@ function updateCartUI() {
       syncScreenshotRequirementUI();
     };
 
+    const RECENT_CUSTOMER_ORDERS_KEY = "rhb_recent_cust_orders_v1";
+    function recordCustomerOrderTracking(orderCode, phone) {
+      try {
+        const cleanPh = String(phone || "").replace(/\D/g, "").slice(-10);
+        const raw = JSON.parse(localStorage.getItem(RECENT_CUSTOMER_ORDERS_KEY) || "[]");
+        const list = Array.isArray(raw) ? raw : [];
+        list.unshift({ orderCode, phone: cleanPh, ts: Date.now() });
+        localStorage.setItem(RECENT_CUSTOMER_ORDERS_KEY, JSON.stringify(list.slice(0, 20)));
+        if (cleanPh.length >= 10) {
+          const trInp = document.getElementById("trackPhoneInput");
+          if (trInp && !trInp.value.trim()) trInp.value = cleanPh;
+        }
+      } catch (_) {}
+    }
+
     window.placeOrder = async function () {
       if (cart.length === 0) return alert("Please add at least 1 item to your bag.");
       const name = document.getElementById("custName").value.trim();
@@ -2645,6 +2706,7 @@ function updateCartUI() {
 
       const { subtotal, deliveryFee, grandTotal } = getCartTotals();
       const orderCode = "RHB-" + Math.floor(1000 + Math.random() * 9000);
+      recordCustomerOrderTracking(orderCode, phone);
 
       try {
         await addDoc(collection(db, "orders"), {
@@ -2675,10 +2737,10 @@ function updateCartUI() {
         console.error("Order save warning:", err);
       }
 
-      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
-      const deliveryLine = deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`;
+      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} x ${i.qty} = \u20b9${i.price * i.qty}`).join("\n");
+      const deliveryLine = deliveryFee === 0 ? "FREE" : `\u20b9${deliveryFee}`;
       const msg = [
-        `*New Order — ${settings.shopName}*`,
+        `*New Order - ${settings.shopName}*`,
         `Order ID: *${orderCode}*`,
         `Customer: ${name} (${phone})`,
         `Address: ${address || "Store Pickup"}`,
@@ -2687,13 +2749,20 @@ function updateCartUI() {
         `*Items:*`,
         itemLines,
         ``,
-        `Subtotal: ₹${subtotal}`,
+        `Subtotal: \u20b9${subtotal}`,
         `Delivery: *${deliveryLine}*`,
-        `*Grand Total: ₹${grandTotal}*`
+        `*Grand Total: \u20b9${grandTotal}*`
       ].join("\n");
 
       const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+
+      pushCustNotification({
+        icon: "&#128717;&#65039;",
+        title: `Order Placed \u2022 ${orderCode}`,
+        message: `Thank you ${name}! Order of \u20b9${grandTotal} (${selectedPaymentMethod}) placed.`,
+        phone
+      });
 
       cart = [];
       uploadedPaymentScreenshot = "";
@@ -2760,7 +2829,7 @@ function updateCartUI() {
         }
         return;
       }
-      alert("App install karne ke liye Chrome ke top-right ⋮ menu se 'Install app' ya 'Add to Home screen' chunein.");
+      alert("App install karne ke liye Chrome ke top-right menu se 'Install app' ya 'Add to Home screen' chunein.");
     };
 
     refreshInstallButtonVisibility();
@@ -2805,7 +2874,7 @@ function updateCartUI() {
       const shopTitle = settings.shopName || "RHB Cosmatic & Bangles";
       await triggerNativeOrFallbackShare({
         title: shopTitle,
-        text: `${shopTitle} — Bridal Bangles, Cosmetics & Beauty Store`,
+        text: `${shopTitle} - Bridal Bangles, Cosmetics & Beauty Store`,
         url: siteUrl
       });
     };
@@ -2816,7 +2885,7 @@ function updateCartUI() {
       const siteUrl = getCleanWebsiteUrl();
       const shopTitle = settings.shopName || "RHB Cosmatic & Bangles";
       const brandLabel = p.specs && p.specs.brand ? ` (${p.specs.brand})` : "";
-      const priceLabel = Number(p.price) ? ` — ₹${Number(p.price)}` : "";
+      const priceLabel = Number(p.price) ? ` - \u20b9${Number(p.price)}` : "";
       const text = `${p.name}${brandLabel}${priceLabel} | ${shopTitle}`;
       await triggerNativeOrFallbackShare({
         title: `${p.name} | ${shopTitle}`,
@@ -2830,9 +2899,18 @@ function updateCartUI() {
       window.open(`https://wa.me/${waNum}?text=${encodeURIComponent("Hello RHB Cosmatic & Bangles! I want to inquire about products.")}`, "_blank");
     };
 
-    window.openTrackModal = function () {
+    window.openTrackModal = function (prefillPhone = "") {
+      const inp = document.getElementById("trackPhoneInput");
+      if (prefillPhone && inp) {
+        inp.value = String(prefillPhone).replace(/\D/g, "").slice(-10);
+      } else if (inp && !inp.value.trim() && customerAccount && customerAccount.phone) {
+        inp.value = customerAccount.phone;
+      }
       document.getElementById("trackModal").classList.remove("hidden");
       document.getElementById("trackModal").classList.add("flex");
+      if (inp && inp.value.trim().length >= 10) {
+        searchCustomerOrders();
+      }
     };
     window.closeTrackModal = function () {
       document.getElementById("trackModal").classList.add("hidden");
@@ -2863,22 +2941,22 @@ function updateCartUI() {
                 <div class="flex items-center gap-2 min-w-0">
                   ${item.image
                     ? `<img src="${item.image}" alt="${item.name}" class="w-9 h-9 rounded-lg object-cover border border-[#E8D8C8] shrink-0" />`
-                    : `<span class="w-9 h-9 rounded-lg bg-[#FBF4E9] flex items-center justify-center shrink-0">🛍️</span>`}
+                    : `<span class="w-9 h-9 rounded-lg bg-[#FBF4E9] flex items-center justify-center shrink-0">&#128717;&#65039;</span>`}
                   <div class="min-w-0">
-                    <p class="font-bold text-[#241016] truncate">${item.name} × ${item.qty}</p>
+                    <p class="font-bold text-[#241016] truncate">${item.name} &times; ${item.qty}</p>
                     ${item.variant ? `<p class="text-[10px] font-semibold text-[#8E6518] truncate">${item.variant}</p>` : ""}
                   </div>
                 </div>
-                <span class="text-[11px] font-extrabold text-[#6B142F] shrink-0">View →</span>
+                <span class="text-[11px] font-extrabold text-[#6B142F] shrink-0">View &rarr;</span>
               </div>
             `).join("")}
           </div>
-          <div class="text-[10px] text-stone-500 font-semibold">🕒 Ordered: ${formatOrderDateTime(o)}</div>
+          <div class="text-[10px] text-stone-500 font-semibold">&#128338; Ordered: ${formatOrderDateTime(o)}</div>
           <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EFE3D6]">
-            <p class="font-extrabold text-xs text-[#3B0918]">Total: ₹${o.total} • ${o.paymentMethod || "WhatsApp"}</p>
+            <p class="font-extrabold text-xs text-[#3B0918]">Total: &#8377;${o.total} &bull; ${o.paymentMethod || "WhatsApp"}</p>
             <button type="button" onclick="openCustomerBillInvoice('${escAttr(o.id)}')"
               class="px-2.5 py-1 rounded-lg bg-[#2874f0] text-white text-[10px] font-extrabold">
-              🧾 Bill Invoice
+              &#129534; Bill Invoice
             </button>
           </div>
         </div>
@@ -2916,9 +2994,9 @@ function updateCartUI() {
         accLanguage: "Select Language", accFollowUs: "Follow Us On"
       },
       hi: {
-        navHome: "होम", navCategories: "कैटेगरी", navAccount: "अकाउंट", navTrack: "ऑर्डर ट्रैक", navBag: "बैग",
-        accMyOrders: "मेरे ऑर्डर", accWishlist: "विशलिस्ट", accEditProfile: "प्रोफ़ाइल बदलें", accSavedAddress: "सेव किए पते",
-        accLanguage: "भाषा बदलें", accFollowUs: "हमें फॉलो करें"
+        navHome: "\u0939\u094b\u092e", navCategories: "\u0915\u0948\u091f\u0947\u0917\u0930\u0940", navAccount: "\u0905\u0915\u093e\u0909\u0902\u091f", navTrack: "\u0911\u0930\u094d\u0921\u0930 \u091f\u094d\u0930\u0948\u0915", navBag: "\u092c\u0948\u0917",
+        accMyOrders: "\u092e\u0947\u0930\u0947 \u0911\u0930\u094d\u0921\u0930", accWishlist: "\u0935\u093f\u0936\u0932\u093f\u0938\u094d\u091f", accEditProfile: "\u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932 \u092c\u0926\u0932\u0947\u0902", accSavedAddress: "\u0938\u0947\u0935 \u0915\u093f\u090f \u092a\u0924\u0947",
+        accLanguage: "\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902", accFollowUs: "\u0939\u092e\u0947\u0902 \u092b\u0949\u0932\u094b \u0915\u0930\u0947\u0902"
       }
     };
 
@@ -2935,7 +3013,7 @@ function updateCartUI() {
         if (dict[key]) el.textContent = dict[key];
       });
       const badge = document.getElementById("accCurrentLangBadge");
-      if (badge) badge.textContent = lang === "hi" ? "हिंदी" : "English";
+      if (badge) badge.textContent = lang === "hi" ? "\u0939\u093f\u0902\u0926\u0940" : "English";
       const btnEn = document.getElementById("langBtnEn");
       const btnHi = document.getElementById("langBtnHi");
       if (btnEn && btnHi) {
@@ -2975,12 +3053,12 @@ function updateCartUI() {
         if (dot) dot.classList.remove("hidden");
         const firstName = (customerAccount.name || "Customer").trim();
         if (headerName) headerName.textContent = `Hello, ${firstName}`;
-        if (headerSub) headerSub.textContent = `📞 +91 ${customerAccount.phone}${customerAccount.email ? " • " + customerAccount.email : ""}`;
+        if (headerSub) headerSub.innerHTML = `&#128222; +91 ${customerAccount.phone}${customerAccount.email ? " &bull; " + customerAccount.email : ""}`;
         if (avatar) avatar.textContent = firstName.charAt(0).toUpperCase();
         const myOrds = getCustomerMatchedOrders();
         if (orderSub) orderSub.textContent = `${myOrds.length} order${myOrds.length === 1 ? "" : "s"} placed`;
         const profSum = document.getElementById("accProfileSummary");
-        if (profSum) profSum.textContent = `${firstName} • ${customerAccount.phone}`;
+        if (profSum) profSum.innerHTML = `${firstName} &bull; ${customerAccount.phone}`;
         const addrSum = document.getElementById("accAddressSummary");
         const addrCount = Array.isArray(customerAccount.addresses) ? customerAccount.addresses.length : 0;
         if (addrSum) addrSum.textContent = addrCount > 0 ? `${addrCount} saved address${addrCount === 1 ? "" : "es"}` : "No address saved yet";
@@ -2990,7 +3068,7 @@ function updateCartUI() {
         if (dot) dot.classList.add("hidden");
         if (headerName) headerName.textContent = "Welcome, Guest";
         if (headerSub) headerSub.textContent = "Login to manage orders, addresses & profile";
-        if (avatar) avatar.textContent = "👤";
+        if (avatar) avatar.innerHTML = "&#128100;";
         if (orderSub) orderSub.textContent = "Login to see your orders";
         const profSum = document.getElementById("accProfileSummary");
         if (profSum) profSum.textContent = "Name, mobile number & email";
@@ -3121,14 +3199,14 @@ function updateCartUI() {
       if (!navigator.geolocation) {
         return alert("Location access is not supported on this browser.");
       }
-      if (btn) btn.textContent = "⏳ Fetching GPS...";
+      if (btn) btn.textContent = "Fetching GPS...";
       navigator.geolocation.getCurrentPosition(async (pos) => {
         const lat = pos.coords.latitude.toFixed(6);
         const lon = pos.coords.longitude.toFixed(6);
         const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
         document.getElementById("addrMapLink").value = mapsUrl;
         if (statusEl) {
-          statusEl.textContent = `📍 GPS Location Captured (${lat}, ${lon}) & Google Maps link attached!`;
+          statusEl.innerHTML = `&#128205; GPS Location Captured (${lat}, ${lon}) &amp; Google Maps link attached!`;
           statusEl.classList.remove("hidden");
         }
         try {
@@ -3145,9 +3223,9 @@ function updateCartUI() {
           if (addr.state) document.getElementById("addrState").value = addr.state;
           if (addr.postcode) document.getElementById("addrPincode").value = addr.postcode.replace(/\D/g, "").slice(0, 6);
         } catch (_) {}
-        if (btn) btn.textContent = "🎯 Use My Current Location";
+        if (btn) btn.innerHTML = "&#127919; Use My Current Location";
       }, () => {
-        if (btn) btn.textContent = "🎯 Use My Current Location";
+        if (btn) btn.innerHTML = "&#127919; Use My Current Location";
         alert("Please allow Location permission in browser settings, or paste your Google Maps link below.");
       }, { enableHighAccuracy: true, timeout: 10000 });
     };
@@ -3176,7 +3254,7 @@ function updateCartUI() {
       const a = customerAccount.addresses && customerAccount.addresses[idx];
       if (!a) return;
       document.getElementById("editAddrIndex").value = String(idx);
-      document.getElementById("addrFormHeading").textContent = "✏️ Edit Saved Address";
+      document.getElementById("addrFormHeading").innerHTML = "&#9999;&#65039; Edit Saved Address";
       document.getElementById("saveAddrSubmitBtn").textContent = "Update Address";
       document.getElementById("cancelEditAddrBtn").classList.remove("hidden");
       document.getElementById("addrFullName").value = a.fullName || customerAccount.name || "";
@@ -3279,43 +3357,44 @@ function updateCartUI() {
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#D4AF37]/30 text-[#5A0E24] uppercase">${a.label || "Home"}</span>
               ${a.isDefault ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Default</span>` : ""}
-              ${a.mapLink ? `<a href="${a.mapLink}" target="_blank" rel="noopener" class="text-[10px] font-extrabold text-[#2874f0] underline">🗺️ Open Map</a>` : ""}
+              ${a.mapLink ? `<a href="${a.mapLink}" target="_blank" rel="noopener" class="text-[10px] font-extrabold text-[#2874f0] underline">&#128506;&#65039; Open Map</a>` : ""}
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="editCustomerAddress(${idx})" class="text-[10px] font-bold text-stone-600 underline">Edit</button>
               <button type="button" onclick="deleteCustomerAddress(${idx})" class="text-[10px] font-bold text-rose-500">Delete</button>
             </div>
           </div>
-          ${a.fullName || a.phone ? `<p class="text-xs font-extrabold text-[#241016]">${a.fullName || ""} ${a.phone ? "• " + a.phone : ""}</p>` : ""}
+          ${a.fullName || a.phone ? `<p class="text-xs font-extrabold text-[#241016]">${a.fullName || ""} ${a.phone ? "&bull; " + a.phone : ""}</p>` : ""}
           <p class="text-xs text-stone-700 leading-relaxed">${fullLine}</p>
           <div class="flex items-center justify-between pt-1 border-t border-[#EFE3D6]">
             ${!a.isDefault ? `<button type="button" onclick="setDefaultCustomerAddress(${idx})" class="text-[10px] font-bold text-stone-500 hover:text-[#5A0E24]">Set as Default</button>` : `<span></span>`}
-            <button type="button" onclick="useAddressForCheckout(${idx})" class="px-3 py-1 rounded-lg bg-[#6B142F] text-white text-[10px] font-extrabold">Deliver Here →</button>
+            <button type="button" onclick="useAddressForCheckout(${idx})" class="px-3 py-1 rounded-lg bg-[#6B142F] text-white text-[10px] font-extrabold">Deliver Here &rarr;</button>
           </div>
         </div>
       `;
       }).join("");
     }
 
+    // Flipkart-Style 5-Stage Order Timeline (Order Placed -> Packed -> Shipped -> Out for Delivery -> Delivered)
     function renderOrderStatusTimeline(statusStr) {
       const st = (statusStr || "Order Placed").trim();
       if (st === "Cancelled") {
-        return `<div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2 text-[10px] font-extrabold text-rose-700"><span>● Order Placed</span><span>✕ Cancelled</span></div>`;
+        return `<div class="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-2 text-[10px] font-extrabold text-rose-700"><span>&#9679; Order Placed</span><span>&#10005; Cancelled</span></div>`;
       }
-      const steps = ["Order Placed", "Packed", "Out for Delivery", "Delivered"];
+      const steps = ["Order Placed", "Packed", "Shipped", "Out for Delivery", "Delivered"];
       let activeIdx = steps.indexOf(st);
       if (activeIdx < 0) activeIdx = 0;
 
       return `<div class="bg-white border border-[#EFE3D6] rounded-xl px-2.5 py-2 space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] font-bold">
+        <div class="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-bold">
           ${steps.map((s, idx) => {
             const done = idx <= activeIdx;
-            const shortLbl = s === "Out for Delivery" ? "Out" : s;
-            return `<span class="${done ? "text-emerald-700 font-extrabold" : "text-stone-400"}">${done ? "●" : "○"} ${shortLbl}</span>`;
+            const shortLbl = s === "Order Placed" ? "Placed" : (s === "Out for Delivery" ? "Out" : s);
+            return `<span class="${done ? "text-emerald-700 font-extrabold" : "text-stone-400"}">${done ? "&#9679;" : "&#9675;"} ${shortLbl}</span>`;
           }).join("")}
         </div>
         <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-          <div class="h-full bg-emerald-600 rounded-full transition-all" style="width: ${Math.round(((activeIdx + 1) / steps.length) * 100)}%"></div>
+          <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${Math.round(((activeIdx + 1) / steps.length) * 100)}%"></div>
         </div>
       </div>`;
     }
@@ -3324,7 +3403,7 @@ function updateCartUI() {
       const st = (statusStr || "Order Placed").trim();
       if (st === "Delivered") return "bg-emerald-100 text-emerald-800 border border-emerald-300";
       if (st === "Cancelled") return "bg-rose-100 text-rose-700 border border-rose-300";
-      if (st === "Packed" || st === "Out for Delivery") return "bg-sky-100 text-sky-800 border border-sky-300";
+      if (st === "Packed" || st === "Shipped" || st === "Out for Delivery") return "bg-sky-100 text-sky-800 border border-sky-300";
       return "bg-[#D4AF37] text-[#2A0711]";
     }
 
@@ -3353,17 +3432,17 @@ function updateCartUI() {
             ${(o.items || []).map(it => `
               <div onclick="openOrderItemDetails('${escAttr(o.id)}', '${escAttr(it.id || "")}', '${escAttr(it.name || "")}')"
                 class="flex items-center justify-between gap-2 bg-white p-1.5 rounded-lg border border-[#EFE3D6] cursor-pointer hover:bg-rose-50/60">
-                <span class="font-bold text-[#241016] truncate">${it.name} × ${it.qty}</span>
-                <span class="text-[10px] font-extrabold text-[#6B142F] shrink-0">View →</span>
+                <span class="font-bold text-[#241016] truncate">${it.name} &times; ${it.qty}</span>
+                <span class="text-[10px] font-extrabold text-[#6B142F] shrink-0">View &rarr;</span>
               </div>
             `).join("")}
           </div>
-          <div class="text-[10px] text-stone-500 font-semibold">🕒 Ordered: ${formatOrderDateTime(o)}</div>
+          <div class="text-[10px] text-stone-500 font-semibold">&#128338; Ordered: ${formatOrderDateTime(o)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-[#EFE3D6]">
-            <span class="text-[11px] font-extrabold text-[#3B0918]">Total: ₹${o.total} • ${o.paymentMethod || "WhatsApp"}</span>
+            <span class="text-[11px] font-extrabold text-[#3B0918]">Total: &#8377;${o.total} &bull; ${o.paymentMethod || "WhatsApp"}</span>
             <button type="button" onclick="openCustomerBillInvoice('${escAttr(o.id)}')"
               class="px-2.5 py-1 rounded-lg bg-[#2874f0] text-white text-[10px] font-extrabold shadow-2xs">
-              🧾 Bill Invoice
+              &#129534; Bill Invoice
             </button>
           </div>
         </div>
@@ -3401,7 +3480,7 @@ function updateCartUI() {
 
     function buildFlipkartStyleInvoiceHtml(ord, shopSettings = {}) {
       const shopName = shopSettings.shopName || "RHB Cosmatic & Bangles";
-      const tagline = shopSettings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
+      const tagline = shopSettings.tagline || "BHAGALPUR &bull; BRIDAL & BEAUTY STORE";
       const address = shopSettings.physicalAddress || "Main Market, Bhagalpur, Bihar";
       const phone = shopSettings.whatsapp || "919876543210";
       const upiId = shopSettings.upiId || "rhbcosmatic@upi";
@@ -3424,8 +3503,8 @@ function updateCartUI() {
               ${it.variant ? `<div style="font-size:11px;color:#6b7280;margin-top:2px;">Variant: ${it.variant}</div>` : ""}
             </td>
             <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:600;color:#111827;">${q}</td>
-            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;color:#374151;">₹${uPrice}</td>
-            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;color:#111827;">₹${amt}</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;color:#374151;">&#8377;${uPrice}</td>
+            <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;color:#111827;">&#8377;${amt}</td>
           </tr>`;
       }).join("");
 
@@ -3436,7 +3515,7 @@ function updateCartUI() {
               <div style="font-size:10px;letter-spacing:1.4px;text-transform:uppercase;opacity:0.9;font-weight:700;">TAX / RETAIL BILL INVOICE</div>
               <div style="font-size:20px;font-weight:800;margin-top:2px;">${shopName}</div>
               <div style="font-size:11px;opacity:0.92;margin-top:2px;">${tagline}</div>
-              <div style="font-size:11px;opacity:0.85;margin-top:2px;">📍 ${address} • 📞 +${phone}</div>
+              <div style="font-size:11px;opacity:0.85;margin-top:2px;">&#128205; ${address} &bull; &#128222; +${phone}</div>
             </div>
             <div style="text-align:right;background:rgba(255,255,255,0.14);padding:8px 10px;border-radius:10px;">
               <div style="font-size:10px;text-transform:uppercase;opacity:0.85;">Invoice No.</div>
@@ -3449,8 +3528,8 @@ function updateCartUI() {
             <div>
               <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Billed To / Delivery Address</div>
               <div style="font-weight:700;color:#111827;">${ord.customerName || "Customer"}</div>
-              <div style="color:#374151;">📞 ${ord.customerPhone || ""}</div>
-              <div style="color:#4b5563;margin-top:2px;">📍 ${ord.address || "Bhagalpur Store Pickup"}</div>
+              <div style="color:#374151;">&#128222; ${ord.customerPhone || ""}</div>
+              <div style="color:#4b5563;margin-top:2px;">&#128205; ${ord.address || "Bhagalpur Store Pickup"}</div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Order &amp; Payment Info</div>
@@ -3481,15 +3560,15 @@ function updateCartUI() {
             <div style="width:100%;max-width:260px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:12px;">
               <div style="display:flex;justify-content:space-between;color:#4b5563;margin-bottom:4px;">
                 <span>Items Subtotal</span>
-                <span style="font-weight:600;color:#111827;">₹${subtotal}</span>
+                <span style="font-weight:600;color:#111827;">&#8377;${subtotal}</span>
               </div>
               <div style="display:flex;justify-content:space-between;color:#4b5563;margin-bottom:6px;">
                 <span>Delivery Charges</span>
-                <span style="font-weight:700;color:${deliveryFee === 0 ? "#15803d" : "#111827"};">${deliveryFee === 0 ? "FREE" : "₹" + deliveryFee}</span>
+                <span style="font-weight:700;color:${deliveryFee === 0 ? "#15803d" : "#111827"};">${deliveryFee === 0 ? "FREE" : "&#8377;" + deliveryFee}</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #d1d5db;padding-top:8px;font-size:14px;font-weight:800;color:#111827;">
                 <span>Grand Total</span>
-                <span style="color:#1d4ed8;">₹${grandTotal}</span>
+                <span style="color:#1d4ed8;">&#8377;${grandTotal}</span>
               </div>
             </div>
           </div>
@@ -3503,7 +3582,7 @@ function updateCartUI() {
           </div>` : ""}
 
           <div style="background:#f3f4f6;padding:10px 18px;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#4b5563;">
-            <span>UPI: <b>${upiId}</b> • Computer-generated store invoice</span>
+            <span>UPI: <b>${upiId}</b> &bull; Computer-generated store invoice</span>
             <span>Thank you for shopping with ${shopName}!</span>
           </div>
         </div>`;
@@ -3529,7 +3608,7 @@ function updateCartUI() {
 </head>
 <body>
   <div class="wrap">
-    <div class="print-bar"><button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button></div>
+    <div class="print-bar"><button class="print-btn" onclick="window.print()">&#128424;&#65039; Print / Save as PDF</button></div>
     ${invoiceInner}
   </div>
 </body>
@@ -3583,6 +3662,346 @@ function updateCartUI() {
       }
     };
 
+    // --- Customer Notification Engine (Sound + Top Banner + Bell Inbox) ---
+    const CUST_NOTIF_PREFS_KEY = "rhb_cust_notif_prefs_v1";
+    const CUST_NOTIF_HISTORY_KEY = "rhb_cust_notif_history_v1";
+    let custNotifPrefs = { alertsEnabled: true, soundEnabled: true };
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(CUST_NOTIF_PREFS_KEY) || "null");
+      if (savedPrefs && typeof savedPrefs === "object") {
+        custNotifPrefs = {
+          alertsEnabled: savedPrefs.alertsEnabled !== false,
+          soundEnabled: savedPrefs.soundEnabled !== false
+        };
+      }
+    } catch (_) {}
+
+    let custNotifHistory = [];
+    try {
+      const savedHist = JSON.parse(localStorage.getItem(CUST_NOTIF_HISTORY_KEY) || "[]");
+      if (Array.isArray(savedHist)) custNotifHistory = savedHist.slice(0, 40);
+    } catch (_) {}
+
+    let custUnreadCount = custNotifHistory.filter(n => !n.read).length;
+    let custToastTimer = null;
+    let custActiveToastPhone = "";
+    let hasSeenInitialCustOrders = false;
+    let knownCustOrderStates = new Map();
+    let knownActiveFestivalKeys = new Set();
+    let hasSeenInitialSettingsSnap = false;
+    let custAudioCtx = null;
+
+    function persistCustNotifPrefs() {
+      try { localStorage.setItem(CUST_NOTIF_PREFS_KEY, JSON.stringify(custNotifPrefs)); } catch (_) {}
+    }
+
+    function persistCustNotifHistory() {
+      try { localStorage.setItem(CUST_NOTIF_HISTORY_KEY, JSON.stringify(custNotifHistory.slice(0, 40))); } catch (_) {}
+    }
+
+    function playCustAlertChime() {
+      if (!custNotifPrefs.alertsEnabled || !custNotifPrefs.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!custAudioCtx) custAudioCtx = new AudioContextClass();
+        if (custAudioCtx.state === "suspended") {
+          custAudioCtx.resume().catch(() => {});
+        }
+        const now = custAudioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5 pleasant store chime
+        notes.forEach((freq, idx) => {
+          const osc = custAudioCtx.createOscillator();
+          const gain = custAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.30);
+          osc.connect(gain);
+          gain.connect(custAudioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.32);
+        });
+      } catch (_) {}
+    }
+
+    ["click", "keydown", "touchstart"].forEach(evName => {
+      window.addEventListener(evName, () => {
+        try {
+          if (custAudioCtx && custAudioCtx.state === "suspended") {
+            custAudioCtx.resume().catch(() => {});
+          }
+        } catch (_) {}
+      }, { passive: true });
+    });
+
+    function syncCustNotifBadgeAndControls() {
+      const badge = document.getElementById("custNotifBadge");
+      if (badge) {
+        if (custUnreadCount > 0) {
+          badge.textContent = custUnreadCount > 99 ? "99+" : String(custUnreadCount);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      const alertsBtn = document.getElementById("custToggleAlertsBtn");
+      if (alertsBtn) {
+        alertsBtn.textContent = custNotifPrefs.alertsEnabled ? "Alerts: ON" : "Alerts: OFF";
+        alertsBtn.className = custNotifPrefs.alertsEnabled
+          ? "px-2.5 py-1 rounded-lg bg-[#6B142F] text-white font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-stone-200 text-stone-700 font-extrabold text-[10px]";
+      }
+      const soundBtn = document.getElementById("custToggleSoundBtn");
+      if (soundBtn) {
+        soundBtn.textContent = custNotifPrefs.soundEnabled ? "Chime: ON" : "Chime: OFF";
+        soundBtn.className = custNotifPrefs.soundEnabled
+          ? "px-2.5 py-1 rounded-lg gold-gradient text-[#2A0711] font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-stone-200 text-stone-700 font-extrabold text-[10px]";
+      }
+    }
+
+    function renderCustNotifInbox() {
+      const listEl = document.getElementById("custNotifInboxList");
+      if (!listEl) return;
+      if (custNotifHistory.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-stone-500 text-center py-8">Abhi koi nayi notification nahi hai. Aapke order ka status badalte hi ya naya offer aane par yahan dikhega.</p>`;
+        return;
+      }
+      listEl.innerHTML = custNotifHistory.map((n, idx) => `
+        <div onclick="jumpFromCustNotification(${idx})"
+          class="p-3 rounded-2xl border cursor-pointer transition ${n.read ? "bg-white border-[#E8D8C8]" : "bg-[#FBF4E9] border-[#6B142F] shadow-2xs"}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-extrabold text-xs text-[#5A0E24] truncate">${n.icon || "&#128276;"} ${n.title}</p>
+              <p class="text-[11px] text-stone-700 mt-0.5">${n.message}</p>
+            </div>
+            <span class="text-[9px] text-stone-400 shrink-0">${n.timeStr || ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showCustTopToast(icon, title, sub, phone = "") {
+      if (!custNotifPrefs.alertsEnabled) return;
+      const banner = document.getElementById("custNotifToastBanner");
+      const iconEl = document.getElementById("custNotifToastIcon");
+      const titleEl = document.getElementById("custNotifToastTitle");
+      const subEl = document.getElementById("custNotifToastSub");
+      if (!banner || !titleEl || !subEl) return;
+
+      custActiveToastPhone = phone || "";
+      if (iconEl) iconEl.innerHTML = icon || "&#128230;";
+      titleEl.textContent = title;
+      subEl.textContent = sub;
+      banner.classList.remove("hidden");
+
+      if (custToastTimer) clearTimeout(custToastTimer);
+      custToastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 6500);
+    }
+
+    function pushCustNotification({ icon = "&#128230;", title, message, phone = "", kind = "order", silent = false }) {
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      const entry = {
+        id: "cust_notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        icon,
+        title,
+        message,
+        phone,
+        kind,
+        timeStr,
+        read: false
+      };
+      custNotifHistory.unshift(entry);
+      if (custNotifHistory.length > 40) custNotifHistory = custNotifHistory.slice(0, 40);
+      custUnreadCount = custNotifHistory.filter(n => !n.read).length;
+      persistCustNotifHistory();
+      syncCustNotifBadgeAndControls();
+      renderCustNotifInbox();
+
+      if (!silent && custNotifPrefs.alertsEnabled) {
+        showCustTopToast(icon, title, message, phone);
+        playCustAlertChime();
+      }
+    }
+
+    window.dismissCustNotifToast = function () {
+      const banner = document.getElementById("custNotifToastBanner");
+      if (banner) banner.classList.add("hidden");
+    };
+
+    window.handleCustToastClick = function () {
+      dismissCustNotifToast();
+      openTrackModal(custActiveToastPhone);
+    };
+
+    window.toggleCustNotifDrawer = function () {
+      const backdrop = document.getElementById("custNotifDrawerBackdrop");
+      if (!backdrop) return;
+      const isOpen = !backdrop.classList.contains("hidden");
+      if (isOpen) {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      } else {
+        backdrop.classList.remove("hidden");
+        backdrop.classList.add("flex");
+        custNotifHistory = custNotifHistory.map(n => ({ ...n, read: true }));
+        custUnreadCount = 0;
+        persistCustNotifHistory();
+        syncCustNotifBadgeAndControls();
+        renderCustNotifInbox();
+      }
+    };
+
+    window.closeCustNotifDrawer = function () {
+      const backdrop = document.getElementById("custNotifDrawerBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    };
+
+    window.jumpFromCustNotification = function (idx) {
+      const item = custNotifHistory[idx];
+      if (!item) return;
+      item.read = true;
+      custUnreadCount = custNotifHistory.filter(n => !n.read).length;
+      persistCustNotifHistory();
+      syncCustNotifBadgeAndControls();
+      renderCustNotifInbox();
+      closeCustNotifDrawer();
+      if (item.kind === "offer") {
+        document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        openTrackModal(item.phone || "");
+      }
+    };
+
+    window.toggleCustAlertsEnabled = function () {
+      custNotifPrefs.alertsEnabled = !custNotifPrefs.alertsEnabled;
+      persistCustNotifPrefs();
+      syncCustNotifBadgeAndControls();
+      if (!custNotifPrefs.alertsEnabled) dismissCustNotifToast();
+    };
+
+    window.toggleCustSoundEnabled = function () {
+      custNotifPrefs.soundEnabled = !custNotifPrefs.soundEnabled;
+      persistCustNotifPrefs();
+      syncCustNotifBadgeAndControls();
+      if (custNotifPrefs.soundEnabled && custNotifPrefs.alertsEnabled) {
+        playCustAlertChime();
+      }
+    };
+
+    window.clearCustNotifications = function () {
+      custNotifHistory = [];
+      custUnreadCount = 0;
+      persistCustNotifHistory();
+      syncCustNotifBadgeAndControls();
+      renderCustNotifInbox();
+    };
+
+    window.triggerTestCustOrderAlert = function () {
+      pushCustNotification({
+        icon: "&#128666;",
+        title: "Out for Delivery \u2022 RHB-TEST",
+        message: "Your RHB Cosmatic & Bangles order is out for delivery in Bhagalpur!",
+        phone: customerAccount.phone || "",
+        kind: "order"
+      });
+    };
+
+    function isOrderRelevantToThisCustomer(ord) {
+      const ordPhone = String(ord.customerPhone || "").replace(/\D/g, "").slice(-10);
+      const accPhone = String(customerAccount.phone || "").replace(/\D/g, "").slice(-10);
+      const trackPhone = String(document.getElementById("trackPhoneInput")?.value || "").replace(/\D/g, "").slice(-10);
+      if (accPhone.length >= 10 && ordPhone === accPhone) return true;
+      if (trackPhone.length >= 10 && ordPhone === trackPhone) return true;
+      try {
+        const recent = JSON.parse(localStorage.getItem(RECENT_CUSTOMER_ORDERS_KEY) || "[]");
+        if (Array.isArray(recent)) {
+          return recent.some(r =>
+            (r.orderCode && ord.orderCode && r.orderCode === ord.orderCode) ||
+            (r.phone && r.phone.length >= 10 && r.phone === ordPhone)
+          );
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function processOrdersForCustomerNotifications(currentOrders) {
+      const nextMap = new Map();
+      currentOrders.forEach(o => {
+        if (!o || !o.id) return;
+        nextMap.set(o.id, {
+          status: (o.status || "Order Placed").trim(),
+          orderCode: o.orderCode || ("RHB-" + String(o.id).slice(-4).toUpperCase()),
+          customerName: o.customerName || "Customer",
+          customerPhone: String(o.customerPhone || "").replace(/\D/g, "").slice(-10),
+          total: Number(o.total || 0)
+        });
+      });
+
+      if (!hasSeenInitialCustOrders) {
+        knownCustOrderStates = nextMap;
+        hasSeenInitialCustOrders = true;
+        return;
+      }
+
+      nextMap.forEach((cur, id) => {
+        const prev = knownCustOrderStates.get(id);
+        if (prev && prev.status !== cur.status && isOrderRelevantToThisCustomer(cur)) {
+          const iconMap = {
+            "Packed": "&#128230;",
+            "Shipped": "&#128666;",
+            "Out for Delivery": "&#128757;",
+            "Delivered": "&#9989;",
+            "Cancelled": "&#10060;"
+          };
+          pushCustNotification({
+            icon: iconMap[cur.status] || "&#128230;",
+            title: `Order ${cur.status} \u2022 ${cur.orderCode}`,
+            message: `Hi ${cur.customerName}, your order ${cur.orderCode} (\u20b9${cur.total}) is now "${cur.status}".`,
+            phone: cur.customerPhone,
+            kind: "order"
+          });
+        }
+      });
+
+      knownCustOrderStates = nextMap;
+    }
+
+    function checkFestivalOfferNotifications(storeData) {
+      const fests = Array.isArray(storeData?.festivalBanners) ? storeData.festivalBanners : [];
+      const activeNow = fests.filter(fb => fb && fb.enabled === true);
+      const nextKeys = new Set(activeNow.map(fb => `${fb.slot || 1}:${fb.title || ""}`));
+
+      if (!hasSeenInitialSettingsSnap) {
+        knownActiveFestivalKeys = nextKeys;
+        hasSeenInitialSettingsSnap = true;
+        return;
+      }
+
+      activeNow.forEach(fb => {
+        const key = `${fb.slot || 1}:${fb.title || ""}`;
+        if (!knownActiveFestivalKeys.has(key)) {
+          pushCustNotification({
+            icon: "&#127914;",
+            title: fb.title || "Special Festive Offer Live!",
+            message: fb.subtitle || "Explore special festive deals on RHB Cosmatic & Bangles!",
+            kind: "offer"
+          });
+        }
+      });
+
+      knownActiveFestivalKeys = nextKeys;
+    }
+
+    syncCustNotifBadgeAndControls();
+    renderCustNotifInbox();
+
     // Render initial UI immediately
     applySettingsUI();
     renderCustomerAccountUI();
@@ -3603,6 +4022,7 @@ function updateCartUI() {
           banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS),
           brands: (Array.isArray(data.brands) && data.brands.length > 0) ? data.brands : structuredClone(DEFAULT_BRANDS)
         };
+        checkFestivalOfferNotifications(settings);
       }
       applySettingsUI();
       renderCategoryPills();
@@ -3623,7 +4043,13 @@ function updateCartUI() {
 
     onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snapshot) => {
       orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      processOrdersForCustomerNotifications(orders);
       renderCustomerAccountUI();
+      const trackModal = document.getElementById("trackModal");
+      if (trackModal && !trackModal.classList.contains("hidden")) {
+        const trPhone = document.getElementById("trackPhoneInput")?.value?.trim() || "";
+        if (trPhone.length >= 10) searchCustomerOrders();
+      }
     }, (err) => console.error("Orders sync:", err));
   </script>
 </body>
