@@ -94,6 +94,11 @@
         <p class="text-[11px] text-rose-200/75">Live Firebase Cloud Sync • Catalog, Brands, Banners &amp; Orders</p>
       </div>
       <div class="flex items-center gap-2">
+        <button id="adminNotifBellBtn" type="button" onclick="toggleAdminNotifDrawer()" title="Order Alerts & Notifications"
+          class="relative px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-xs font-extrabold border border-[#D4AF37]/35 flex items-center gap-1">
+          <span>🔔</span>
+          <span id="adminNotifBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#2A0711] text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
         <a href="./index.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-xs font-bold border border-[#D4AF37]/30">
           Customer Store ↗
         </a>
@@ -101,6 +106,50 @@
           Lock
         </button>
       </div>
+    </div>
+
+    <!-- Top Slide-Down Alert Banner -->
+    <div id="adminNotifToastBanner" class="hidden max-w-5xl mx-auto mt-2.5 bg-[#3B0918] border border-amber-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2.5">
+      <div onclick="handleAdminToastClick()" class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+        <span id="adminNotifToastIcon" class="w-8 h-8 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-sm flex items-center justify-center shrink-0">🛍️</span>
+        <div class="min-w-0">
+          <p id="adminNotifToastTitle" class="text-xs font-extrabold text-[#F3E5AB] truncate">New Order Alert</p>
+          <p id="adminNotifToastSub" class="text-[11px] text-rose-100/90 truncate">Customer placed a new order</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="handleAdminToastClick()" class="px-2.5 py-1 rounded-lg gold-gradient text-[#2A0711] text-[10px] font-extrabold">View</button>
+        <button type="button" onclick="dismissAdminNotifToast()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold flex items-center justify-center">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Inbox Drawer -->
+  <div id="adminNotifDrawerBackdrop" onclick="closeAdminNotifDrawer()" class="fixed inset-0 z-40 bg-black/75 hidden justify-end">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-[#240710] border-l border-[#D4AF37]/40 h-full flex flex-col shadow-2xl">
+      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#F3E5AB]">Order Alerts &amp; Inbox</h3>
+          <p class="text-[10px] text-rose-200/75">Live New Orders &amp; Status Updates</p>
+        </div>
+        <button type="button" onclick="closeAdminNotifDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-[#16050A] border-b border-[#D4AF37]/20 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="adminToggleAlertsBtn" onclick="toggleAdminAlertsEnabled()"
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]">Alerts: ON</button>
+          <button type="button" id="adminToggleSoundBtn" onclick="toggleAdminSoundEnabled()"
+            class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#2A0711] font-extrabold text-[10px]">Chime: ON</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="triggerTestAdminOrderAlert()" class="text-[#F3E5AB] font-bold underline text-[10px]">Test</button>
+          <button type="button" onclick="clearAdminNotifications()" class="text-rose-300 font-bold underline text-[10px]">Clear</button>
+        </div>
+      </div>
+
+      <div id="adminNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
+    </div>
     </div>
   </header>
 
@@ -234,7 +283,6 @@
               <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload — Max 5)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
-              <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
               <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
             </div>
             <div>
@@ -538,7 +586,7 @@
             Save &amp; Update Home Page Banners Live
           </button>
         </div>
-      
+
         <!-- Dedicated Only 2 Festival Offer Banners (ON / OFF Only) -->
         <div class="bg-[#240710] p-4 rounded-2xl border border-amber-400/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -565,7 +613,6 @@
             </button>
           </div>
 
-          <!-- Festival Live Preview with Festive Backdrop Pic -->
           <div id="festBannerLivePreview" class="bridal-wine-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
@@ -628,11 +675,9 @@
             Save 2 Festival Banners (ON / OFF)
           </button>
         </div>
-
       </div>
 
-
-            <!-- TAB CATALOG -->
+      <!-- TAB CATALOG -->
       <div id="adminTabCatalog" class="hidden space-y-4">
         <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Manage Category Sub-Types</h4>
@@ -842,8 +887,6 @@
     </div>
   </main>
 
-  
-
   <!-- Edit Total Revenue / Total Orders Modal -->
   <div id="statsAdjustModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
@@ -1015,7 +1058,6 @@
       <div id="ordDetailBody" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
     </div>
   </div>
-
 
   <!-- Flipkart-Style Bill Invoice Modal inside Admin -->
   <div id="adminInvoiceModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
@@ -1355,8 +1397,6 @@
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
-
-
     function getDeliveryPartnersList() {
       if (Array.isArray(settings.deliveryPartners) && settings.deliveryPartners.length > 0) {
         return settings.deliveryPartners;
@@ -1433,7 +1473,6 @@
       settings.deliveryPartners = list;
       settings.deliveryBoy = list[0];
       await setDoc(doc(db, "config", "storeSettings"), settings);
-      renderDeliveryPartnersList();
       renderDeliveryPartnersList();
       refreshDeliveryAppDiagnostics();
       alert(`Delivery Partner "${entry.name}" (${entry.id}) saved!`);
@@ -1923,7 +1962,6 @@
       renderAdminShades();
     };
 
-
     let tempFestProdImages = [];
 
     window.addProductPhotoFromUrl = function () {
@@ -2382,8 +2420,6 @@
         </div>
       `).join("");
     };
-
-
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
@@ -2891,8 +2927,6 @@
       `).join("");
     }
 
-
-
     window.closePaymentScreenshotModal = function () {
       const m = document.getElementById("paymentScreenshotModal");
       if (m) {
@@ -3041,7 +3075,6 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     };
-
 
     function formatOrderDateTime(ord) {
       try {
@@ -3599,9 +3632,309 @@
       if (typeof window.refreshDeliveryAppDiagnostics === "function") window.refreshDeliveryAppDiagnostics();
     }
 
+    // --- Order & Status Notification Engine (Sound + Toast + Bell Inbox) ---
+    const ADMIN_NOTIF_PREFS_KEY = "rhb_admin_notif_prefs_v1";
+    const ADMIN_NOTIF_HISTORY_KEY = "rhb_admin_notif_history_v1";
+    let adminNotifPrefs = { alertsEnabled: true, soundEnabled: true };
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(ADMIN_NOTIF_PREFS_KEY) || "null");
+      if (savedPrefs && typeof savedPrefs === "object") {
+        adminNotifPrefs = {
+          alertsEnabled: savedPrefs.alertsEnabled !== false,
+          soundEnabled: savedPrefs.soundEnabled !== false
+        };
+      }
+    } catch (_) {}
+
+    let adminNotifHistory = [];
+    try {
+      const savedHist = JSON.parse(localStorage.getItem(ADMIN_NOTIF_HISTORY_KEY) || "[]");
+      if (Array.isArray(savedHist)) adminNotifHistory = savedHist.slice(0, 40);
+    } catch (_) {}
+
+    let adminUnreadCount = adminNotifHistory.filter(n => !n.read).length;
+    let adminToastTimer = null;
+    let adminActiveToastOrderId = "";
+    let hasSeenInitialOrdersSnapshot = false;
+    let knownOrderSnapshots = new Map();
+    let audioCtxInstance = null;
+
+    function persistAdminNotifPrefs() {
+      try { localStorage.setItem(ADMIN_NOTIF_PREFS_KEY, JSON.stringify(adminNotifPrefs)); } catch (_) {}
+    }
+
+    function persistAdminNotifHistory() {
+      try { localStorage.setItem(ADMIN_NOTIF_HISTORY_KEY, JSON.stringify(adminNotifHistory.slice(0, 40))); } catch (_) {}
+    }
+
+    function playAdminAlertChime() {
+      if (!adminNotifPrefs.alertsEnabled || !adminNotifPrefs.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtxInstance) audioCtxInstance = new AudioContextClass();
+        if (audioCtxInstance.state === "suspended") {
+          audioCtxInstance.resume().catch(() => {});
+        }
+        const now = audioCtxInstance.currentTime;
+        const notes = [659.25, 880]; // E5 -> A5 gentle notification chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtxInstance.createOscillator();
+          const gain = audioCtxInstance.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.32);
+          osc.connect(gain);
+          gain.connect(audioCtxInstance.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 0.34);
+        });
+      } catch (_) {}
+    }
+
+    ["click", "keydown", "touchstart"].forEach(evName => {
+      window.addEventListener(evName, () => {
+        try {
+          if (audioCtxInstance && audioCtxInstance.state === "suspended") {
+            audioCtxInstance.resume().catch(() => {});
+          }
+        } catch (_) {}
+      }, { passive: true });
+    });
+
+    function syncAdminNotifBadgeAndControls() {
+      const badge = document.getElementById("adminNotifBadge");
+      if (badge) {
+        if (adminUnreadCount > 0) {
+          badge.textContent = adminUnreadCount > 99 ? "99+" : String(adminUnreadCount);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      const alertsBtn = document.getElementById("adminToggleAlertsBtn");
+      if (alertsBtn) {
+        alertsBtn.textContent = adminNotifPrefs.alertsEnabled ? "Alerts: ON" : "Alerts: OFF";
+        alertsBtn.className = adminNotifPrefs.alertsEnabled
+          ? "px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-rose-950 text-rose-200 border border-rose-500/30 font-extrabold text-[10px]";
+      }
+      const soundBtn = document.getElementById("adminToggleSoundBtn");
+      if (soundBtn) {
+        soundBtn.textContent = adminNotifPrefs.soundEnabled ? "Chime: ON" : "Chime: OFF";
+        soundBtn.className = adminNotifPrefs.soundEnabled
+          ? "px-2.5 py-1 rounded-lg bg-amber-400 text-[#2A0711] font-extrabold text-[10px]"
+          : "px-2.5 py-1 rounded-lg bg-white/10 text-rose-200 border border-[#D4AF37]/30 font-extrabold text-[10px]";
+      }
+    }
+
+    function renderAdminNotifInbox() {
+      const listEl = document.getElementById("adminNotifInboxList");
+      if (!listEl) return;
+      if (adminNotifHistory.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-rose-200/65 text-center py-8">Abhi koi nayi alert nahi aayi hai. Naya order aate hi yahan dikhega.</p>`;
+        return;
+      }
+      listEl.innerHTML = adminNotifHistory.map((n, idx) => `
+        <div onclick="jumpFromAdminNotification(${idx})"
+          class="p-3 rounded-2xl border cursor-pointer transition ${n.read ? "bg-[#16050A]/80 border-[#D4AF37]/15" : "bg-[#320A17] border-amber-400/50"}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-extrabold text-xs text-[#F3E5AB] truncate">${n.icon || "🔔"} ${n.title}</p>
+              <p class="text-[11px] text-rose-100/90 mt-0.5">${n.message}</p>
+            </div>
+            <span class="text-[9px] text-rose-200/60 shrink-0">${n.timeStr || ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showAdminTopToast(icon, title, sub, orderId = "") {
+      if (!adminNotifPrefs.alertsEnabled) return;
+      const banner = document.getElementById("adminNotifToastBanner");
+      const iconEl = document.getElementById("adminNotifToastIcon");
+      const titleEl = document.getElementById("adminNotifToastTitle");
+      const subEl = document.getElementById("adminNotifToastSub");
+      if (!banner || !titleEl || !subEl) return;
+
+      adminActiveToastOrderId = orderId || "";
+      if (iconEl) iconEl.textContent = icon || "🛍️";
+      titleEl.textContent = title;
+      subEl.textContent = sub;
+      banner.classList.remove("hidden");
+
+      if (adminToastTimer) clearTimeout(adminToastTimer);
+      adminToastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 6500);
+    }
+
+    function pushAdminNotification({ kind = "new_order", icon = "🛍️", title, message, orderId = "", silent = false }) {
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+      const entry = {
+        id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        kind,
+        icon,
+        title,
+        message,
+        orderId,
+        timeStr,
+        read: false
+      };
+      adminNotifHistory.unshift(entry);
+      if (adminNotifHistory.length > 40) adminNotifHistory = adminNotifHistory.slice(0, 40);
+      adminUnreadCount = adminNotifHistory.filter(n => !n.read).length;
+      persistAdminNotifHistory();
+      syncAdminNotifBadgeAndControls();
+      renderAdminNotifInbox();
+
+      if (!silent && adminNotifPrefs.alertsEnabled) {
+        showAdminTopToast(icon, title, message, orderId);
+        playAdminAlertChime();
+      }
+    }
+
+    window.dismissAdminNotifToast = function () {
+      const banner = document.getElementById("adminNotifToastBanner");
+      if (banner) banner.classList.add("hidden");
+    };
+
+    window.handleAdminToastClick = function () {
+      dismissAdminNotifToast();
+      switchAdminTab("orders");
+      renderAdminOrders();
+    };
+
+    window.toggleAdminNotifDrawer = function () {
+      const backdrop = document.getElementById("adminNotifDrawerBackdrop");
+      if (!backdrop) return;
+      const isOpen = !backdrop.classList.contains("hidden");
+      if (isOpen) {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      } else {
+        backdrop.classList.remove("hidden");
+        backdrop.classList.add("flex");
+        adminNotifHistory = adminNotifHistory.map(n => ({ ...n, read: true }));
+        adminUnreadCount = 0;
+        persistAdminNotifHistory();
+        syncAdminNotifBadgeAndControls();
+        renderAdminNotifInbox();
+      }
+    };
+
+    window.closeAdminNotifDrawer = function () {
+      const backdrop = document.getElementById("adminNotifDrawerBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    };
+
+    window.jumpFromAdminNotification = function (idx) {
+      const item = adminNotifHistory[idx];
+      if (!item) return;
+      item.read = true;
+      adminUnreadCount = adminNotifHistory.filter(n => !n.read).length;
+      persistAdminNotifHistory();
+      syncAdminNotifBadgeAndControls();
+      renderAdminNotifInbox();
+      closeAdminNotifDrawer();
+      switchAdminTab("orders");
+      renderAdminOrders();
+    };
+
+    window.toggleAdminAlertsEnabled = function () {
+      adminNotifPrefs.alertsEnabled = !adminNotifPrefs.alertsEnabled;
+      persistAdminNotifPrefs();
+      syncAdminNotifBadgeAndControls();
+      if (!adminNotifPrefs.alertsEnabled) dismissAdminNotifToast();
+    };
+
+    window.toggleAdminSoundEnabled = function () {
+      adminNotifPrefs.soundEnabled = !adminNotifPrefs.soundEnabled;
+      persistAdminNotifPrefs();
+      syncAdminNotifBadgeAndControls();
+      if (adminNotifPrefs.soundEnabled && adminNotifPrefs.alertsEnabled) {
+        playAdminAlertChime();
+      }
+    };
+
+    window.clearAdminNotifications = function () {
+      adminNotifHistory = [];
+      adminUnreadCount = 0;
+      persistAdminNotifHistory();
+      syncAdminNotifBadgeAndControls();
+      renderAdminNotifInbox();
+    };
+
+    window.triggerTestAdminOrderAlert = function () {
+      pushAdminNotification({
+        kind: "new_order",
+        icon: "🛍️",
+        title: "New Order • RHB-TEST",
+        message: "Demo Customer (₹399 • COD) — Test order alert sound & banner.",
+        orderId: ""
+      });
+    };
+
+    function processOrdersForNotifications(currentOrders) {
+      const nextMap = new Map();
+      currentOrders.forEach(o => {
+        if (!o || !o.id) return;
+        nextMap.set(o.id, {
+          status: (o.status || "Order Placed").trim(),
+          total: Number(o.total || 0),
+          customerName: o.customerName || "Customer",
+          orderCode: o.orderCode || ("RHB-" + String(o.id).slice(-4).toUpperCase())
+        });
+      });
+
+      if (!hasSeenInitialOrdersSnapshot) {
+        knownOrderSnapshots = nextMap;
+        hasSeenInitialOrdersSnapshot = true;
+        return;
+      }
+
+      nextMap.forEach((cur, id) => {
+        const prev = knownOrderSnapshots.get(id);
+        if (!prev) {
+          pushAdminNotification({
+            kind: "new_order",
+            icon: "🛍️",
+            title: `New Order • ${cur.orderCode}`,
+            message: `${cur.customerName} placed an order of ₹${cur.total} (${cur.status}).`,
+            orderId: id
+          });
+        } else if (prev.status !== cur.status) {
+          pushAdminNotification({
+            kind: "status_update",
+            icon: cur.status === "Delivered" ? "✅" : (cur.status === "Cancelled" ? "❌" : "📦"),
+            title: `Status Updated • ${cur.orderCode}`,
+            message: `${cur.customerName}'s order is now "${cur.status}" (₹${cur.total}).`,
+            orderId: id
+          });
+        }
+      });
+
+      knownOrderSnapshots = nextMap;
+    }
+
+    syncAdminNotifBadgeAndControls();
+    renderAdminNotifInbox();
+
+    const baseHandleOrdersSnapshot = handleOrdersSnapshot;
+    handleOrdersSnapshot = function (snapshot) {
+      baseHandleOrdersSnapshot(snapshot);
+      processOrdersForNotifications(orders);
+    };
+
     onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), handleOrdersSnapshot, () => {
       onSnapshot(collection(db, "orders"), handleOrdersSnapshot);
     });
   </script>
+</body>
+</html>
 </body>
 </html>
