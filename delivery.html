@@ -200,15 +200,9 @@
         <input type="hidden" id="delOtpOrderId" />
         <input type="hidden" id="delOtpExpectedCode" />
 
-        <div class="bg-slate-950 border border-amber-400/35 rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-slate-400">Order Delivery OTP</p>
-            <p id="delOtpShownCode" class="text-xl font-mono font-extrabold text-amber-300 tracking-widest mt-0.5">----</p>
-          </div>
-          <button type="button" onclick="sendDeliveryOtpToCustomerWA()"
-            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shrink-0">
-            Send OTP via WA
-          </button>
+        <div class="bg-slate-950 border border-amber-400/35 rounded-2xl p-3 text-center">
+          <p class="text-xs font-bold text-amber-300">&#128272; Customer se 4-digit Delivery OTP lein</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Customer ke Track Order / My Orders mein OTP dikh raha hai. Sahi OTP dalne par hi order Deliver hoga.</p>
         </div>
 
         <div>
@@ -510,13 +504,7 @@
               `).join("")}
             </div>
 
-            <!-- Delivery OTP Strip -->
-            ${!isDelivered ? `
-              <div class="bg-slate-950 border border-amber-400/30 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                <span class="text-amber-200 font-semibold">&#128272; Delivery OTP: <b class="font-mono text-sm text-amber-300 tracking-wider">${otpCode}</b></span>
-                <span class="text-[10px] text-slate-400">Customer se OTP le kar deliver karein</span>
-              </div>
-            ` : `<p class="text-[11px] font-bold text-emerald-400">&#9989; OTP Verified &amp; Delivered</p>`}
+            ${isDelivered ? `<p class="text-[11px] font-bold text-emerald-400">&#9989; OTP Verified &amp; Delivered</p>` : ""}
 
             <!-- Action Buttons: Call, Google Maps Pin, Out for Delivery, OTP & Deliver -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
@@ -558,7 +546,7 @@
       activeOtpOrderObj = { ...ord, deliveryOtp: otp };
       document.getElementById("delOtpOrderId").value = ord.id;
       document.getElementById("delOtpExpectedCode").value = otp;
-      document.getElementById("delOtpShownCode").textContent = otp;
+      const shownEl = document.getElementById("delOtpShownCode"); if (shownEl) shownEl.textContent = otp;
       document.getElementById("delOtpOrderSub").textContent =
         `${ord.orderCode || "Local Order"} • ${ord.customerName || ""} (₹${ord.total || 0})`;
       document.getElementById("delOtpInputField").value = "";
