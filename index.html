@@ -175,6 +175,20 @@
     <div id="subCategoryBar" class="hidden border-t border-[#D4AF37]/40 bg-[#FBF4E9]">
       <div id="subCategoryPills" class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
     </div>
+
+    <!-- Slim Editable Offer / Discount Header Strip (ON / OFF via Admin) -->
+    <div id="slimOfferStripBar" class="hidden bg-[#3B0918] text-[#F3E5AB] border-t border-[#D4AF37]/40">
+      <div onclick="handleSlimOfferStripClick()" class="max-w-6xl mx-auto px-3.5 py-1.5 flex items-center justify-between gap-2 cursor-pointer text-[11px]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="slimOfferBadgePill" class="px-2 py-0.5 rounded-full gold-gradient text-[#2A0711] text-[9px] font-extrabold uppercase shrink-0">OFFER</span>
+          <p id="slimOfferMainText" class="font-bold text-white truncate">Special Discount Offer</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="slimOfferScheduleText" class="hidden sm:inline text-[10px] text-amber-200/90 font-semibold"></span>
+          <span id="slimOfferCtaText" class="text-[10px] font-extrabold text-[#F3E5AB] underline">Shop Now &rarr;</span>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- Customer Notification Inbox Drawer -->
@@ -403,21 +417,38 @@
     </div>
   </div>
 
-  <!-- Fullscreen Zoom Lightbox Modal -->
-  <div id="imageZoomLightbox" class="fixed inset-0 z-[80] bg-black/95 hidden flex-col justify-between p-4">
-    <div class="flex items-center justify-between text-white">
-      <span id="zoomCounterBadge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+  <!-- Flipkart-Style Fullscreen Pinch & Drag Zoom Modal -->
+  <div id="imageZoomLightbox" class="fixed inset-0 z-[80] bg-white hidden flex-col justify-between select-none">
+    <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-stone-200 bg-white/95 backdrop-blur-xs z-20">
       <div class="flex items-center gap-2">
-        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold text-[#F3E5AB]">&#128269; 2x Zoom</button>
-        <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-white/15 text-white text-xl font-bold">&times;</button>
+        <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-xl font-bold flex items-center justify-center">&larr;</button>
+        <span id="zoomCounterBadge" class="text-xs font-extrabold text-[#3B0918] bg-[#FBF4E9] border border-[#D4AF37]/40 px-3 py-1 rounded-full">1 / 1</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="stepLightboxZoom(-0.5)" title="Zoom Out" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 font-extrabold text-base flex items-center justify-center">&minus;</button>
+        <button type="button" onclick="toggleLightboxZoomLevel()" id="zoomToggleBtn" class="px-2.5 py-1 rounded-full bg-[#FBF4E9] border border-[#D4AF37]/50 text-[11px] font-extrabold text-[#5A0E24]">1.0x</button>
+        <button type="button" onclick="stepLightboxZoom(0.5)" title="Zoom In" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 font-extrabold text-base flex items-center justify-center">+</button>
+        <button type="button" onclick="closeImageZoomLightbox()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xl font-bold flex items-center justify-center ml-1">&times;</button>
       </div>
     </div>
-    <div class="flex-1 flex items-center justify-center overflow-auto my-3 relative">
-      <button type="button" onclick="prevLightboxImg()" class="fixed left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">&lsaquo;</button>
-      <img id="lightboxMainImg" src="" alt="Zoomed Product" onclick="toggleLightboxZoomLevel()" class="max-h-[75vh] max-w-full object-contain rounded-xl transition-transform duration-200 cursor-zoom-in" />
-      <button type="button" onclick="nextLightboxImg()" class="fixed right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 text-white text-xl font-bold z-10">&rsaquo;</button>
+    <div id="lightboxViewport"
+      ontouchstart="handleLbTouchStart(event)"
+      ontouchmove="handleLbTouchMove(event)"
+      ontouchend="handleLbTouchEnd(event)"
+      onmousedown="handleLbMouseDown(event)"
+      onmousemove="handleLbMouseMove(event)"
+      onmouseup="handleLbMouseUp(event)"
+      onmouseleave="lbMouseDown=false"
+      onwheel="handleLbWheel(event)"
+      class="flex-1 flex items-center justify-center overflow-hidden relative bg-white touch-none">
+      <button type="button" onclick="event.stopPropagation(); prevLightboxImg()" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/15 hover:bg-black/30 text-stone-800 text-xl font-bold z-20 flex items-center justify-center">&lsaquo;</button>
+      <img id="lightboxMainImg" src="" alt="Zoomed Product" draggable="false"
+        onclick="handleLbTap(event)"
+        class="max-h-[76vh] max-w-[94vw] object-contain will-change-transform cursor-zoom-in" />
+      <button type="button" onclick="event.stopPropagation(); nextLightboxImg()" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/15 hover:bg-black/30 text-stone-800 text-xl font-bold z-20 flex items-center justify-center">&rsaquo;</button>
+      <span id="lbGestureHint" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/60 text-white text-[10px] font-semibold px-3 py-1 rounded-full pointer-events-none">Pinch with 2 fingers or double-tap to zoom</span>
     </div>
-    <div id="lightboxThumbStrip" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+    <div id="lightboxThumbStrip" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar px-3 py-2.5 border-t border-stone-200 bg-[#FCF9F6] z-20"></div>
   </div>
 
   <!-- Shopping Bag & Hybrid Checkout Modal -->
@@ -601,7 +632,10 @@
           <div class="pt-2.5 border-t border-stone-200 space-y-2.5 bg-[#FCF9F6] p-3 rounded-2xl border border-[#E8D8C8]">
             <div class="flex items-center justify-between gap-2">
               <p id="addrFormHeading" class="text-xs font-extrabold text-[#5A0E24]">+ Add a New Address</p>
-
+              <button type="button" onclick="useMyCurrentLocationForAddress()" id="gpsLocationBtn"
+                class="px-2.5 py-1.5 rounded-xl bg-[#3B0918] hover:bg-[#5A0E24] text-[#F3E5AB] font-extrabold text-[10px] shadow-2xs transition">
+                &#127919; Use My Current Location
+              </button>
             </div>
             <p id="gpsStatusMsg" class="hidden text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200"></p>
 
@@ -1098,7 +1132,7 @@
     }
 
     function getActiveBanners() {
-      const raw = Array.isArray(settings.banners) && settings.banners.length === 5 ? settings.banners : DEFAULT_BANNERS;
+      const raw = Array.isArray(settings.banners) && settings.banners.length > 0 ? settings.banners : DEFAULT_BANNERS;
       const enabledRegular = raw.filter(b => b && b.enabled !== false);
       const baseSlides = enabledRegular.length > 0 ? enabledRegular : DEFAULT_BANNERS;
       const activeFestivals = getFestivalBannersForStore();
@@ -1193,6 +1227,7 @@
 
     window.goToHeroSlide = function (idx) {
       currentHeroSlide = idx;
+      renderSlimOfferStripBar();
       renderHeroCarousel();
       restartHeroAutoTimer();
     };
@@ -1236,6 +1271,52 @@
       document.getElementById("shopDetailsModal").classList.add("hidden");
       document.getElementById("shopDetailsModal").classList.remove("flex");
     };
+
+    window.handleSlimOfferStripClick = function () {
+      const cfg = settings.slimOfferBar || {};
+      const prodId = (cfg.targetProductId || "").trim();
+      const catTarget = (cfg.targetCategory || "").trim();
+      if (prodId && products.some(p => p.id === prodId)) {
+        openProductDetail(prodId);
+        return;
+      }
+      if (catTarget && catTarget !== "All") {
+        selectCategory(catTarget);
+        document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      resetAllFilters();
+      document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    function renderSlimOfferStripBar() {
+      const wrap = document.getElementById("slimOfferStripBar");
+      if (!wrap) return;
+      const cfg = settings.slimOfferBar || {};
+      if (cfg.enabled !== true) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      const badgeEl = document.getElementById("slimOfferBadgePill");
+      const textEl = document.getElementById("slimOfferMainText");
+      const schedEl = document.getElementById("slimOfferScheduleText");
+      const ctaEl = document.getElementById("slimOfferCtaText");
+
+      const parts = [];
+      if ((cfg.discountText || "").trim()) parts.push(cfg.discountText.trim());
+      if ((cfg.message || "").trim()) parts.push(cfg.message.trim());
+      const combinedMsg = parts.join(" • ") || "Special Discount Offer";
+
+      if (badgeEl) badgeEl.textContent = (cfg.badge || "DEAL").trim() || "DEAL";
+      if (textEl) textEl.textContent = combinedMsg;
+      if (schedEl) {
+        const sc = (cfg.scheduleText || "").trim();
+        schedEl.textContent = sc;
+        schedEl.classList.toggle("hidden", !sc);
+      }
+      if (ctaEl) ctaEl.innerHTML = (cfg.ctaText || "View &rarr;");
+      wrap.classList.remove("hidden");
+    }
 
     function applySettingsUI() {
       document.getElementById("storeNameDisplay").textContent = (settings.shopName || "Cosmatic & Bangles").replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
@@ -1548,7 +1629,7 @@
               </label>`;
           }).join("");
       } else if (facet === "category") {
-        const validCats = CATEGORIES.filter(c => {
+        const validCats = getStoreCategoriesList().filter(c => {
           if (c.id === "All") return true;
           if (c.id === "99 Store") return scopeForFacet.some(p => (Number(p.price) || 0) <= 99);
           return scopeForFacet.some(p => p.category === c.id);
@@ -1727,9 +1808,24 @@
       renderProducts();
     };
 
+    function getStoreCategoriesList() {
+      const customCats = Array.isArray(settings.customCategories) ? settings.customCategories : [];
+      const existingIds = new Set(CATEGORIES.map(c => c.id.toLowerCase()));
+      const merged = [...CATEGORIES];
+      customCats.forEach(cc => {
+        const cName = typeof cc === "string" ? cc.trim() : (cc && cc.name ? String(cc.name).trim() : "");
+        const cIcon = (cc && cc.icon) ? cc.icon : "&#10024;";
+        if (cName && !existingIds.has(cName.toLowerCase())) {
+          existingIds.add(cName.toLowerCase());
+          merged.push({ id: cName, name: cName, icon: cIcon });
+        }
+      });
+      return merged;
+    }
+
     window.renderCategoryPills = function () {
       const bar = document.getElementById("categoryPillsBar");
-      bar.innerHTML = CATEGORIES.map(c => {
+      bar.innerHTML = getStoreCategoriesList().map(c => {
         const isActive = activeCategory === c.id && !showWishlistOnly;
         return `
           <button onclick="selectCategory('${c.id}')"
@@ -1818,7 +1914,7 @@
 
     window.openCategoryDrawer = function () {
       const grid = document.getElementById("categoryGridDrawer");
-      grid.innerHTML = CATEGORIES.map(c => {
+      grid.innerHTML = getStoreCategoriesList().map(c => {
         const count = c.id === "All"
           ? products.length
           : (c.id === "99 Store"
@@ -2039,32 +2135,68 @@
       }
     };
 
+    // --- Flipkart-Style Natural Pinch-to-Zoom, Double-Tap & Drag-to-Pan ---
     let detailTouchStartX = 0;
     let detailTouchStartY = 0;
     let detailPointerDown = false;
-    let detailInlineZoomed = false;
+    let detailInlineScale = 1;
     let detailPanX = 0;
     let detailPanY = 0;
     let detailLastPanX = 0;
     let detailLastPanY = 0;
+    let detailPinchStartDist = 0;
+    let detailPinchStartScale = 1;
     let detailDragged = false;
+    let detailLastTapTime = 0;
 
-    function applyDetailTransform() {
+    function getTouchDist(t1, t2) {
+      const dx = t1.clientX - t2.clientX;
+      const dy = t1.clientY - t2.clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    function clampInlinePan() {
       const img = document.getElementById("fkDetailMainImg");
       if (!img) return;
-      if (!detailInlineZoomed) {
-        img.style.transform = "translate(0px, 0px) scale(1)";
-        img.classList.remove("cursor-zoom-out");
-        img.classList.add("cursor-zoom-in");
-      } else {
-        img.style.transform = `translate(${detailPanX}px, ${detailPanY}px) scale(2.2)`;
+      if (detailInlineScale <= 1.02) {
+        detailInlineScale = 1;
+        detailPanX = 0;
+        detailPanY = 0;
+        return;
+      }
+      const rect = img.getBoundingClientRect();
+      const baseW = rect.width / detailInlineScale;
+      const baseH = rect.height / detailInlineScale;
+      const maxX = Math.max(0, ((baseW * detailInlineScale) - baseW) / 2 + 24);
+      const maxY = Math.max(0, ((baseH * detailInlineScale) - baseH) / 2 + 24);
+      detailPanX = Math.max(-maxX, Math.min(maxX, detailPanX));
+      detailPanY = Math.max(-maxY, Math.min(maxY, detailPanY));
+    }
+
+    function applyDetailTransform(animate = false) {
+      const img = document.getElementById("fkDetailMainImg");
+      if (!img || img.id !== "fkDetailMainImg") return;
+      clampInlinePan();
+      img.style.transition = animate ? "transform 0.18s ease-out" : "none";
+      img.style.transformOrigin = "center center";
+      img.style.transform = `translate(${detailPanX}px, ${detailPanY}px) scale(${detailInlineScale})`;
+      if (detailInlineScale > 1.02) {
         img.classList.remove("cursor-zoom-in");
-        img.classList.add("cursor-zoom-out");
+        img.classList.add("cursor-grab");
+      } else {
+        img.classList.remove("cursor-grab");
+        img.classList.add("cursor-zoom-in");
       }
     }
 
     window.handleDetailTouchStart = function (ev) {
       if (!ev.touches || ev.touches.length === 0) return;
+      if (ev.touches.length === 2) {
+        detailPinchStartDist = getTouchDist(ev.touches[0], ev.touches[1]);
+        detailPinchStartScale = detailInlineScale;
+        detailDragged = true;
+        return;
+      }
       detailTouchStartX = ev.touches[0].clientX;
       detailTouchStartY = ev.touches[0].clientY;
       detailLastPanX = detailPanX;
@@ -2074,25 +2206,48 @@
 
     window.handleDetailTouchMove = function (ev) {
       if (!ev.touches || ev.touches.length === 0) return;
+      if (ev.touches.length === 2 && detailPinchStartDist > 0) {
+        ev.preventDefault();
+        const curDist = getTouchDist(ev.touches[0], ev.touches[1]);
+        detailInlineScale = Math.max(1, Math.min(4, detailPinchStartScale * (curDist / detailPinchStartDist)));
+        applyDetailTransform(false);
+        return;
+      }
       const dx = ev.touches[0].clientX - detailTouchStartX;
       const dy = ev.touches[0].clientY - detailTouchStartY;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) detailDragged = true;
-      if (detailInlineZoomed) {
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) detailDragged = true;
+      if (detailInlineScale > 1.02) {
         ev.preventDefault();
-        detailPanX = Math.max(-140, Math.min(140, detailLastPanX + dx));
-        detailPanY = Math.max(-140, Math.min(140, detailLastPanY + dy));
-        applyDetailTransform();
+        detailPanX = detailLastPanX + dx;
+        detailPanY = detailLastPanY + dy;
+        applyDetailTransform(false);
       }
     };
 
     window.handleDetailTouchEnd = function (ev) {
-      if (!ev.changedTouches || ev.changedTouches.length === 0) return;
-      if (detailInlineZoomed) return;
-      const dx = ev.changedTouches[0].clientX - detailTouchStartX;
-      const dy = ev.changedTouches[0].clientY - detailTouchStartY;
-      if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) setDetailGallerySlide(activeDetailImgIndex + 1);
-        else setDetailGallerySlide(activeDetailImgIndex - 1);
+      if (ev.touches && ev.touches.length > 0) {
+        if (ev.touches.length === 1) {
+          detailTouchStartX = ev.touches[0].clientX;
+          detailTouchStartY = ev.touches[0].clientY;
+          detailLastPanX = detailPanX;
+          detailLastPanY = detailPanY;
+        }
+        return;
+      }
+      detailPinchStartDist = 0;
+      if (detailInlineScale <= 1.05) {
+        detailInlineScale = 1;
+        detailPanX = 0;
+        detailPanY = 0;
+        applyDetailTransform(true);
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          const dx = ev.changedTouches[0].clientX - detailTouchStartX;
+          const dy = ev.changedTouches[0].clientY - detailTouchStartY;
+          if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) setDetailGallerySlide(activeDetailImgIndex + 1);
+            else setDetailGallerySlide(activeDetailImgIndex - 1);
+          }
+        }
       }
     };
 
@@ -2110,18 +2265,18 @@
       if (!detailPointerDown) return;
       const dx = ev.clientX - detailTouchStartX;
       const dy = ev.clientY - detailTouchStartY;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) detailDragged = true;
-      if (detailInlineZoomed) {
-        detailPanX = Math.max(-140, Math.min(140, detailLastPanX + dx));
-        detailPanY = Math.max(-140, Math.min(140, detailLastPanY + dy));
-        applyDetailTransform();
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) detailDragged = true;
+      if (detailInlineScale > 1.02) {
+        detailPanX = detailLastPanX + dx;
+        detailPanY = detailLastPanY + dy;
+        applyDetailTransform(false);
       }
     };
 
     window.handleDetailMouseUp = function (ev) {
       if (!detailPointerDown) return;
       detailPointerDown = false;
-      if (detailInlineZoomed) return;
+      if (detailInlineScale > 1.02) return;
       const dx = ev.clientX - detailTouchStartX;
       const dy = ev.clientY - detailTouchStartY;
       if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
@@ -2135,39 +2290,51 @@
         detailDragged = false;
         return;
       }
-      const img = document.getElementById("fkDetailMainImg");
-      if (!img) return;
-      const rect = img.getBoundingClientRect();
-      const relX = rect.width > 0 ? Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)) : 0.5;
-      const relY = rect.height > 0 ? Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height)) : 0.5;
+      const now = Date.now();
+      const isDoubleTap = (now - detailLastTapTime) < 300;
+      detailLastTapTime = now;
 
-      if (!detailInlineZoomed) {
-        detailInlineZoomed = true;
-        detailPanX = Math.round((0.5 - relX) * rect.width * 0.55);
-        detailPanY = Math.round((0.5 - relY) * rect.height * 0.55);
-        img.style.transformOrigin = "center center";
-        applyDetailTransform();
+      if (detailInlineScale > 1.02) {
+        // Single tap when zoomed resets smoothly, or double-tap toggles zoom
+        if (isDoubleTap) {
+          detailInlineScale = 1;
+          detailPanX = 0;
+          detailPanY = 0;
+          applyDetailTransform(true);
+        }
+        return;
+      }
+
+      if (isDoubleTap) {
+        const img = document.getElementById("fkDetailMainImg");
+        if (!img) return;
+        const rect = img.getBoundingClientRect();
+        const relX = rect.width > 0 ? Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)) : 0.5;
+        const relY = rect.height > 0 ? Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height)) : 0.5;
+        detailInlineScale = 2.2;
+        detailPanX = Math.round((0.5 - relX) * rect.width * 0.6);
+        detailPanY = Math.round((0.5 - relY) * rect.height * 0.6);
+        applyDetailTransform(true);
       } else {
-        detailInlineZoomed = false;
-        detailPanX = 0;
-        detailPanY = 0;
-        applyDetailTransform();
+        // Single tap opens Flipkart-style fullscreen zoom viewer
+        openImageZoomLightbox(activeDetailImgIndex);
       }
     };
 
     window.setDetailGallerySlide = function (idx) {
       if (!activeDetailImages || activeDetailImages.length === 0) return;
       activeDetailImgIndex = (idx + activeDetailImages.length) % activeDetailImages.length;
-      detailInlineZoomed = false;
+      detailInlineScale = 1;
       detailPanX = 0;
       detailPanY = 0;
       const mainImg = document.getElementById("fkDetailMainImg");
       const counter = document.getElementById("fkGalleryCounter");
       if (mainImg) {
         mainImg.src = activeDetailImages[activeDetailImgIndex];
+        mainImg.style.transition = "none";
         mainImg.style.transformOrigin = "center center";
         mainImg.style.transform = "translate(0px, 0px) scale(1)";
-        mainImg.classList.remove("cursor-zoom-out");
+        mainImg.classList.remove("cursor-grab");
         mainImg.classList.add("cursor-zoom-in");
       }
       if (counter) counter.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
@@ -2184,9 +2351,198 @@
       });
     };
 
+    // --- Fullscreen Flipkart-Style Pinch / Drag / Double-Tap Lightbox ---
+    let lbScale = 1;
+    let lbPanX = 0;
+    let lbPanY = 0;
+    let lbLastPanX = 0;
+    let lbLastPanY = 0;
+    let lbStartX = 0;
+    let lbStartY = 0;
+    let lbPinchDist = 0;
+    let lbPinchScale = 1;
+    let lbMouseDown = false;
+    let lbDragged = false;
+    let lbLastTap = 0;
+
+    function clampLbPan() {
+      const img = document.getElementById("lightboxMainImg");
+      if (!img) return;
+      if (lbScale <= 1.02) {
+        lbScale = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+        return;
+      }
+      const rect = img.getBoundingClientRect();
+      const baseW = rect.width / lbScale;
+      const baseH = rect.height / lbScale;
+      const maxX = Math.max(0, ((baseW * lbScale) - baseW) / 2 + 40);
+      const maxY = Math.max(0, ((baseH * lbScale) - baseH) / 2 + 40);
+      lbPanX = Math.max(-maxX, Math.min(maxX, lbPanX));
+      lbPanY = Math.max(-maxY, Math.min(maxY, lbPanY));
+    }
+
+    function applyLbTransform(animate = false) {
+      const img = document.getElementById("lightboxMainImg");
+      const btn = document.getElementById("zoomToggleBtn");
+      const hint = document.getElementById("lbGestureHint");
+      clampLbPan();
+      lightboxZoomed = lbScale > 1.02;
+      if (img) {
+        img.style.transition = animate ? "transform 0.18s ease-out" : "none";
+        img.style.transformOrigin = "center center";
+        img.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbScale})`;
+        img.style.cursor = lightboxZoomed ? "grab" : "zoom-in";
+      }
+      if (btn) btn.textContent = `${lbScale.toFixed(1)}x`;
+      if (hint) {
+        hint.textContent = lightboxZoomed
+          ? "Drag to move around • Double-tap to reset"
+          : "Pinch with 2 fingers or double-tap to zoom";
+      }
+    }
+
+    window.stepLightboxZoom = function (delta) {
+      lbScale = Math.max(1, Math.min(4.5, Number((lbScale + delta).toFixed(2))));
+      if (lbScale <= 1) { lbPanX = 0; lbPanY = 0; }
+      applyLbTransform(true);
+    };
+
+    window.handleLbTouchStart = function (ev) {
+      if (!ev.touches || ev.touches.length === 0) return;
+      if (ev.touches.length === 2) {
+        lbPinchDist = getTouchDist(ev.touches[0], ev.touches[1]);
+        lbPinchScale = lbScale;
+        lbDragged = true;
+        return;
+      }
+      lbStartX = ev.touches[0].clientX;
+      lbStartY = ev.touches[0].clientY;
+      lbLastPanX = lbPanX;
+      lbLastPanY = lbPanY;
+      lbDragged = false;
+    };
+
+    window.handleLbTouchMove = function (ev) {
+      if (!ev.touches || ev.touches.length === 0) return;
+      ev.preventDefault();
+      if (ev.touches.length === 2 && lbPinchDist > 0) {
+        const d = getTouchDist(ev.touches[0], ev.touches[1]);
+        lbScale = Math.max(1, Math.min(4.5, lbPinchScale * (d / lbPinchDist)));
+        applyLbTransform(false);
+        return;
+      }
+      const dx = ev.touches[0].clientX - lbStartX;
+      const dy = ev.touches[0].clientY - lbStartY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) lbDragged = true;
+      if (lbScale > 1.02) {
+        lbPanX = lbLastPanX + dx;
+        lbPanY = lbLastPanY + dy;
+        applyLbTransform(false);
+      }
+    };
+
+    window.handleLbTouchEnd = function (ev) {
+      if (ev.touches && ev.touches.length > 0) {
+        if (ev.touches.length === 1) {
+          lbStartX = ev.touches[0].clientX;
+          lbStartY = ev.touches[0].clientY;
+          lbLastPanX = lbPanX;
+          lbLastPanY = lbPanY;
+        }
+        return;
+      }
+      lbPinchDist = 0;
+      if (lbScale <= 1.05) {
+        lbScale = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+        applyLbTransform(true);
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          const dx = ev.changedTouches[0].clientX - lbStartX;
+          const dy = ev.changedTouches[0].clientY - lbStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) nextLightboxImg();
+            else prevLightboxImg();
+          }
+        }
+      }
+    };
+
+    window.handleLbMouseDown = function (ev) {
+      if (ev.button !== 0) return;
+      lbMouseDown = true;
+      lbStartX = ev.clientX;
+      lbStartY = ev.clientY;
+      lbLastPanX = lbPanX;
+      lbLastPanY = lbPanY;
+      lbDragged = false;
+    };
+
+    window.handleLbMouseMove = function (ev) {
+      if (!lbMouseDown) return;
+      const dx = ev.clientX - lbStartX;
+      const dy = ev.clientY - lbStartY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) lbDragged = true;
+      if (lbScale > 1.02) {
+        lbPanX = lbLastPanX + dx;
+        lbPanY = lbLastPanY + dy;
+        applyLbTransform(false);
+      }
+    };
+
+    window.handleLbMouseUp = function (ev) {
+      if (!lbMouseDown) return;
+      lbMouseDown = false;
+      if (lbScale > 1.02) return;
+      const dx = ev.clientX - lbStartX;
+      const dy = ev.clientY - lbStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextLightboxImg();
+        else prevLightboxImg();
+      }
+    };
+
+    window.handleLbWheel = function (ev) {
+      ev.preventDefault();
+      const delta = ev.deltaY < 0 ? 0.3 : -0.3;
+      stepLightboxZoom(delta);
+    };
+
+    window.handleLbTap = function (ev) {
+      if (lbDragged) {
+        lbDragged = false;
+        return;
+      }
+      const now = Date.now();
+      const isDoubleTap = (now - lbLastTap) < 300;
+      lbLastTap = now;
+      if (!isDoubleTap) return;
+
+      if (lbScale > 1.05) {
+        lbScale = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+        applyLbTransform(true);
+      } else {
+        const img = document.getElementById("lightboxMainImg");
+        const rect = img ? img.getBoundingClientRect() : null;
+        const relX = rect && rect.width > 0 ? Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)) : 0.5;
+        const relY = rect && rect.height > 0 ? Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height)) : 0.5;
+        lbScale = 2.4;
+        lbPanX = rect ? Math.round((0.5 - relX) * rect.width * 0.65) : 0;
+        lbPanY = rect ? Math.round((0.5 - relY) * rect.height * 0.65) : 0;
+        applyLbTransform(true);
+      }
+    };
+
     window.openImageZoomLightbox = function (startIdx) {
       if (!activeDetailImages || activeDetailImages.length === 0) return;
       activeDetailImgIndex = typeof startIdx === "number" ? startIdx : activeDetailImgIndex;
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
       lightboxZoomed = false;
       updateLightboxUI();
       document.getElementById("imageZoomLightbox").classList.remove("hidden");
@@ -2194,19 +2550,31 @@
     };
 
     window.closeImageZoomLightbox = function () {
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
       lightboxZoomed = false;
       document.getElementById("imageZoomLightbox").classList.add("hidden");
       document.getElementById("imageZoomLightbox").classList.remove("flex");
     };
 
     window.toggleLightboxZoomLevel = function () {
-      lightboxZoomed = !lightboxZoomed;
-      updateLightboxUI();
+      if (lbScale > 1.05) {
+        lbScale = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+      } else {
+        lbScale = 2.2;
+      }
+      applyLbTransform(true);
     };
 
     window.nextLightboxImg = function () {
       if (!activeDetailImages.length) return;
       activeDetailImgIndex = (activeDetailImgIndex + 1) % activeDetailImages.length;
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
       lightboxZoomed = false;
       updateLightboxUI();
     };
@@ -2214,6 +2582,9 @@
     window.prevLightboxImg = function () {
       if (!activeDetailImages.length) return;
       activeDetailImgIndex = (activeDetailImgIndex - 1 + activeDetailImages.length) % activeDetailImages.length;
+      lbScale = 1;
+      lbPanX = 0;
+      lbPanY = 0;
       lightboxZoomed = false;
       updateLightboxUI();
     };
@@ -2221,19 +2592,16 @@
     function updateLightboxUI() {
       const img = document.getElementById("lightboxMainImg");
       const badge = document.getElementById("zoomCounterBadge");
-      const btn = document.getElementById("zoomToggleBtn");
       const strip = document.getElementById("lightboxThumbStrip");
       if (img) {
         img.src = activeDetailImages[activeDetailImgIndex] || "";
-        img.style.transform = lightboxZoomed ? "scale(2.2)" : "scale(1)";
-        img.style.cursor = lightboxZoomed ? "zoom-out" : "zoom-in";
       }
+      applyLbTransform(false);
       if (badge) badge.textContent = `${activeDetailImgIndex + 1} / ${activeDetailImages.length}`;
-      if (btn) btn.innerHTML = lightboxZoomed ? "&#128269; Reset 1x" : "&#128269; 2x Zoom";
       if (strip) {
         strip.innerHTML = activeDetailImages.map((u, i) => `
-          <img src="${u}" onclick="activeDetailImgIndex=${i}; lightboxZoomed=false; updateLightboxUI();"
-            class="w-12 h-12 rounded-lg object-cover border-2 cursor-pointer shrink-0 ${i === activeDetailImgIndex ? "border-[#D4AF37]" : "border-white/25 opacity-60"}" />
+          <img src="${u}" onclick="activeDetailImgIndex=${i}; lbScale=1; lbPanX=0; lbPanY=0; updateLightboxUI();"
+            class="w-12 h-12 rounded-xl object-cover border-2 cursor-pointer shrink-0 bg-white ${i === activeDetailImgIndex ? "border-[#6B142F] ring-2 ring-[#6B142F]/25" : "border-stone-200 opacity-65"}" />
         `).join("");
       }
     }
@@ -2241,7 +2609,7 @@
     window.openProductDetail = function (id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-      detailInlineZoomed = false;
+      detailInlineScale = 1; detailPanX = 0; detailPanY = 0;
       document.getElementById("detailCatBadge").innerHTML = `${p.category}${p.subType ? " &bull; " + p.subType : ""}`;
       const detailShareBtn = document.getElementById("detailModalShareBtn");
       if (detailShareBtn) detailShareBtn.setAttribute("onclick", `shareProductWithStore('${escAttr(p.id)}')`);
@@ -2266,14 +2634,14 @@
       const galleryHtml = activeDetailImages.length > 0 ? `
         <div class="space-y-2.5">
           <div id="fkDetailStage"
-            ontouchstart="handleDetailTouchStart(event)"
-            ontouchmove="handleDetailTouchMove(event)"
-            ontouchend="handleDetailTouchEnd(event)"
-            onmousedown="handleDetailMouseDown(event)"
-            onmousemove="handleDetailMouseMove(event)"
-            onmouseup="handleDetailMouseUp(event)"
+            ontouchstart="event.stopPropagation(); handleDetailTouchStart(event)"
+            ontouchmove="event.stopPropagation(); handleDetailTouchMove(event)"
+            ontouchend="event.stopPropagation(); handleDetailTouchEnd(event)"
+            onmousedown="event.stopPropagation(); handleDetailMouseDown(event)"
+            onmousemove="event.stopPropagation(); handleDetailMouseMove(event)"
+            onmouseup="event.stopPropagation(); handleDetailMouseUp(event)"
             onmouseleave="detailPointerDown=false"
-            class="relative rounded-2xl overflow-hidden bg-white border border-[#E8D8C8] h-72 sm:h-80 flex items-center justify-center select-none touch-pan-y">
+            class="relative rounded-2xl overflow-hidden bg-white border border-[#E8D8C8] h-72 sm:h-80 flex items-center justify-center select-none touch-none">
             <img id="fkDetailMainImg" src="${activeDetailImages[0]}" alt="${p.name}" draggable="false"
               onclick="handleDetailImageClick(event)"
               class="w-full h-full object-contain p-2 cursor-zoom-in transition-transform duration-150" />
@@ -2366,6 +2734,11 @@
           <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128181;</span><p class="font-extrabold text-[#3B0918] mt-0.5">COD / UPI</p><p class="text-[9px] text-stone-500">Pay on Delivery</p></div>
           <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128737;&#65039;</span><p class="font-extrabold text-[#3B0918] mt-0.5">100% Original</p><p class="text-[9px] text-stone-500">Direct Store Guarantee</p></div>
         </div>
+        ${(p.description && String(p.description).trim()) ? `
+          <div class="border border-[#E8D8C8] rounded-2xl p-3.5 bg-[#FCF9F6] space-y-1">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Description</p>
+            <p class="text-xs text-stone-700 leading-relaxed whitespace-pre-line">${String(p.description).trim()}</p>
+          </div>` : ""}
         ${highlightEntries.length > 0 ? `
           <div class="border border-[#E8D8C8] rounded-2xl p-3.5 bg-white space-y-2">
             <p class="text-xs font-extrabold uppercase tracking-wider text-[#5A0E24]">Product Highlights</p>
@@ -4069,7 +4442,7 @@
           ...settings,
           ...data,
           subTypes: { ...structuredClone(DEFAULT_SUBTYPES), ...(data.subTypes || {}) },
-          banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS),
+          banners: (Array.isArray(data.banners) && data.banners.length > 0) ? data.banners : structuredClone(DEFAULT_BANNERS),
           brands: (Array.isArray(data.brands) && data.brands.length > 0) ? data.brands : structuredClone(DEFAULT_BRANDS)
         };
         checkFestivalOfferNotifications(settings);
