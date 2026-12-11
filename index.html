@@ -1293,7 +1293,8 @@
       const wrap = document.getElementById("slimOfferStripBar");
       if (!wrap) return;
       const cfg = settings.slimOfferBar || {};
-      if (cfg.enabled !== true) {
+      const isSlimEnabled = cfg.enabled === true || cfg.enabled === "true" || cfg.enabled === 1;
+      if (!isSlimEnabled) {
         wrap.classList.add("hidden");
         return;
       }
@@ -4448,6 +4449,7 @@
         checkFestivalOfferNotifications(settings);
       }
       applySettingsUI();
+      if (typeof renderSlimOfferStripBar === "function") renderSlimOfferStripBar();
       renderCategoryPills();
     }, (err) => {
       console.error("Settings sync:", err);
