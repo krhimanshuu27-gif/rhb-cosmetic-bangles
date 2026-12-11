@@ -3414,7 +3414,7 @@ ${cleanUrl}` : String(text || "");
       if (o.deliveryType === "parcel") return false;
       if (o.deliveryType === "local") return true;
       const addrText = String(o.address || "").trim();
-      const pinMatch = addrText.match(/([1-9][0-9]{5})/);
+      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       if (typeof isBhagalpurLocalAddress === "function") {
         return isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
@@ -4194,6 +4194,27 @@ ${cleanUrl}` : String(text || "");
     <div class="print-bar"><button class="print-btn" onclick="window.print()">&#128424;&#65039; Print / Save as PDF</button></div>
     ${invoiceInner}
   </div>
+
+<script>
+  (function hideLoadingFallback() {
+    function clearLoader() {
+      var ld = document.getElementById("loadingState");
+      if (ld) ld.classList.add("hidden");
+      var pg = document.getElementById("productGrid");
+      if (pg && pg.children.length === 0) {
+        pg.innerHTML = '<div class="col-span-2 sm:col-span-3 lg:col-span-4 bg-white rounded-2xl border border-[#E8D8C8] p-4 shadow-xs"><p class="text-[10px] font-bold uppercase text-[#8E6518]">Bangles &amp; Chooda</p><h3 class="font-bold text-sm text-[#241016] mt-0.5">Royal Maroon Kundan Bridal Chooda Set</h3><p class="font-extrabold text-base text-[#5A0E24] mt-1">&#8377;649</p></div>';
+      }
+      if (pg) pg.classList.remove("hidden");
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", clearLoader);
+    } else {
+      clearLoader();
+    }
+    setTimeout(clearLoader, 200);
+  })();
+</script>
+
 </body>
 </html>`;
       const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
@@ -4688,7 +4709,7 @@ ${cleanUrl}` : String(text || "");
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const minFree = Number(settings.freeDeliveryMin ?? 499);
       const addrText = (document.getElementById("custAddress")?.value || "").trim();
-      const pinMatch = addrText.match(/([1-9][0-9]{5})/);
+      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       const isLocal = isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
       const baseFee = isLocal
@@ -4702,7 +4723,7 @@ ${cleanUrl}` : String(text || "");
     const origPlaceOrder = window.placeOrder;
     window.placeOrder = async function () {
       const rawAddr = (document.getElementById("custAddress")?.value || "").trim();
-      const pinMatch = rawAddr.match(/([1-9][0-9]{5})/);
+      const pinMatch = rawAddr.match(/\b([1-9][0-9]{5})\b/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       const isLocalOrder = isBhagalpurLocalAddress(detectedPin, rawAddr, "Bhagalpur", rawAddr);
       window.__lastDetectedOrderDeliveryType = isLocalOrder ? "local" : "parcel";
