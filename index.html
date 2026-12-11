@@ -22,7 +22,7 @@
         description: "Bhagalpur Bridal Bangles, Cosmetics & Beauty Store",
         start_url: "./",
         scope: "./",
-        display: "standalone",
+        display: "fullscreen",
         background_color: "#FCF9F6",
         theme_color: "#6B142F",
         icons: [
@@ -175,6 +175,22 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+    /* Flipkart-style Compact Scroll on Top Header (Phone / Mobile Only) */
+    @media (max-width: 767px) {
+      .rhb-top-glass.is-scrolled #rhbBrandRow {
+        max-height: 0 !important;
+        opacity: 0 !important;
+        margin-bottom: -4px;
+        pointer-events: none;
+      }
+      .rhb-top-glass.is-scrolled > div:first-child {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+      .rhb-top-glass.is-scrolled > div:first-child > div.mt-2\.5 {
+        margin-top: 0 !important;
+      }
+    }
   </style>
 </head>
 <body class="pb-24 min-h-screen flex flex-col">
@@ -182,7 +198,7 @@
   <!-- Luxury Centered Header (No Admin Button on Customer Store) -->
   <header class="sticky top-0 z-40 rhb-top-glass border-b border-[#E8D8C8]/75 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
-      <div class="relative flex items-center justify-center">
+      <div id="rhbBrandRow" class="relative flex items-center justify-center overflow-hidden transition-all duration-200 max-h-24 opacity-100">
         <button type="button" onclick="installRhbApp()" id="topLeftInstallBtn" title="Install RHB Store App"
           class="hidden absolute left-0 top-0.5 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#3B0918] hover:bg-[#5A0E24] text-[#F3E5AB] border border-[#D4AF37]/50 text-[11px] font-extrabold shadow-2xs transition">
           <svg class="w-3.5 h-3.5 text-[#F3E5AB]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -869,7 +885,7 @@
     ];
 
     const DEFAULT_SUBTYPES = {
-      "99 Store": ["Under \u20b949 Deals", "\u20b950 - \u20b979 Picks", "\u20b980 - \u20b999 Bestsellers"],
+      "99 Store": ["Under ₹49 Deals", "₹50 - ₹79 Picks", "₹80 - ₹99 Bestsellers"],
       "Bangles & Chooda": ["Bridal Chooda Set", "Glass Bangles", "Velvet Bangles", "Kundan & Rajwadi Kada", "AD Diamond Bangles", "Lakh & Seep Chooda", "Silk Thread Bangles"],
       "Bridal Special": ["Dulhan Complete Set", "Bridal Kaleere", "Bridal Nath & Maang Tikka", "Bridal Makeup Kit"],
       "Lipsticks & Gloss": ["Liquid Matte Lipstick", "Bullet Creamy Lipstick", "Lip Gloss & Tint", "Lip Liner"],
@@ -887,50 +903,50 @@
     const DEFAULT_BANNERS = [
       {
         theme: "maroon-gradient",
-        badge: "FREE DELIVERY ABOVE \u20b9499 \u2022 SAME-DAY DISPATCH",
+        badge: "FREE DELIVERY ABOVE ₹499 • SAME-DAY DISPATCH",
         title: "Sparkle & Glow This Season",
-        subtitle: "Free Home Delivery in Bhagalpur on Orders Above \u20b9499 \u2022 Authentic Cosmetics & Bridal Bangles",
-        btnText: "Shop Collection \u2192",
+        subtitle: "Free Home Delivery in Bhagalpur on Orders Above ₹499 • Authentic Cosmetics & Bridal Bangles",
+        btnText: "Shop Collection →",
         action: "catalog",
         secText: "Track Order",
         secAction: "trackOrder"
       },
       {
         theme: "royal-plum-gradient",
-        badge: "BUDGET STEALS \u2022 ITEMS UNDER \u20b999",
-        title: "The \u20b999 & Under Store",
+        badge: "BUDGET STEALS • ITEMS UNDER ₹99",
+        title: "The ₹99 & Under Store",
         subtitle: "Jhumkas, Lipsticks, Kajal, Nail Paints & Daily Beauty Essentials at Unbeatable Prices",
-        btnText: "Explore \u20b999 Store \u2192",
+        btnText: "Explore ₹99 Store →",
         action: "99 Store",
         secText: "All Items",
         secAction: "catalog"
       },
       {
         theme: "bridal-wine-gradient",
-        badge: "WEDDING & FESTIVE SPECIAL \u2022 CUSTOM SIZES",
+        badge: "WEDDING & FESTIVE SPECIAL • CUSTOM SIZES",
         title: "Royal Bridal Chooda & Combos",
         subtitle: "Handpicked Rajwadi Kundan Bangles, Dulhan Sets & Luxury Gift Hampers",
-        btnText: "Bridal Collection \u2192",
+        btnText: "Bridal Collection →",
         action: "Bridal Special",
         secText: "Bangles & Chooda",
         secAction: "Bangles & Chooda"
       },
       {
         theme: "emerald-luxe-gradient",
-        badge: "FESTIVE GIFTING \u2022 READY TO GIFT BOXES",
+        badge: "FESTIVE GIFTING • READY TO GIFT BOXES",
         title: "Makeup & Jewellery Gift Combos",
         subtitle: "Curated Beauty & Bangle Hampers for Weddings, Karwa Chauth & Special Occasions",
-        btnText: "View Gift Combos \u2192",
+        btnText: "View Gift Combos →",
         action: "Gifts & Combos",
         secText: "Lipsticks & Gloss",
         secAction: "Lipsticks & Gloss"
       },
       {
         theme: "heritage-gold-gradient",
-        badge: "ABOUT OUR STORE \u2022 DIRECT OWNER SUPPORT",
+        badge: "ABOUT OUR STORE • DIRECT OWNER SUPPORT",
         title: "RHB Cosmatic & Bangles",
-        subtitle: "Main Market, Bhagalpur, Bihar \u2022 10:00 AM - 9:00 PM (All Days)",
-        btnText: "My Shop Details \u2192",
+        subtitle: "Main Market, Bhagalpur, Bihar • 10:00 AM - 9:00 PM (All Days)",
+        btnText: "My Shop Details →",
         action: "shopDetails",
         secText: "Chat on WhatsApp",
         secAction: "whatsapp"
@@ -939,7 +955,7 @@
 
     const DEFAULT_BRANDS = [
       { name: "RHB Bridal", logo: "", icon: "&#128081;" },
-      { name: "Lakm\u00e9", logo: "", icon: "&#128132;" },
+      { name: "Lakmé", logo: "", icon: "&#128132;" },
       { name: "Maybelline", logo: "", icon: "&#10024;" },
       { name: "Swiss Beauty", logo: "", icon: "&#127800;" },
       { name: "Mamaearth", logo: "", icon: "&#127807;" },
@@ -1050,7 +1066,7 @@
       deliveryFee: 30,
       physicalAddress: "Main Market, Bhagalpur, Bihar",
       shopHours: "10:00 AM - 9:00 PM (All Days)",
-      tagline: "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE",
+      tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
       instagramUrl: "https://instagram.com",
       facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
@@ -1059,7 +1075,7 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
     }
 
 
@@ -1069,7 +1085,7 @@
         defaultBadge: "DURGA PUJA & NAVRATRI SPECIAL",
         defaultTitle: "Puja Pandal Glow & Chooda Offer",
         defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
-        defaultBtnText: "Explore Puja Offer \u2192",
+        defaultBtnText: "Explore Puja Offer →",
         defaultAction: "Bridal Special",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1086,8 +1102,8 @@
         name: "&#129684; Diwali / Dhanteras",
         defaultBadge: "SHUBH DIWALI & DHANTERAS OFFER",
         defaultTitle: "Festive Diya & Bridal Dhamaka",
-        defaultSubtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
-        defaultBtnText: "Shop Diwali Offer \u2192",
+        defaultSubtitle: "Chooda Sets, Makeup Combos & ₹99 Steals - Celebrate With Sparkle",
+        defaultBtnText: "Shop Diwali Offer →",
         defaultAction: "Gifts & Combos",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1104,7 +1120,7 @@
         defaultBadge: "TEEJ & KARWA CHAUTH SHRINGAR",
         defaultTitle: "Bridal Chooda, Mehndi & Suhaag Edit",
         defaultSubtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
-        defaultBtnText: "Shop Shringar Offer \u2192",
+        defaultBtnText: "Shop Shringar Offer →",
         defaultAction: "Bangles & Chooda",
         theme: "maroon-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1117,9 +1133,9 @@
       holi: {
         name: "&#127912; Holi Festive Rang",
         defaultBadge: "HOLI RANG & BEAUTY OFFER",
-        defaultTitle: "Holi Glow, Lip Tints & \u20b999 Steals",
-        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under \u20b999",
-        defaultBtnText: "Explore Holi Offer \u2192",
+        defaultTitle: "Holi Glow, Lip Tints & ₹99 Steals",
+        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under ₹99",
+        defaultBtnText: "Explore Holi Offer →",
         defaultAction: "99 Store",
         theme: "royal-plum-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1134,7 +1150,7 @@
         defaultBadge: "FEBRUARY LOVE & GIFTING SPECIAL",
         defaultTitle: "Rose & Valentine Gift Combos",
         defaultSubtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
-        defaultBtnText: "View Gift Combos \u2192",
+        defaultBtnText: "View Gift Combos →",
         defaultAction: "Gifts & Combos",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1149,7 +1165,7 @@
         defaultBadge: "WEDDING & BRIDAL SEASON OFFER",
         defaultTitle: "Royal Dulhan Chooda & Makeup Edit",
         defaultSubtitle: "Sizes 2.2-2.10, Kundan Sets & Bridal Combos For Wedding Season",
-        defaultBtnText: "Shop Bridal Edit \u2192",
+        defaultBtnText: "Shop Bridal Edit →",
         defaultAction: "Bridal Special",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -1170,7 +1186,7 @@
         badge: "DURGA PUJA & NAVRATRI SPECIAL",
         title: "Puja Pandal Glow & Chooda Offer",
         subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
-        btnText: "Explore Puja Offer \u2192",
+        btnText: "Explore Puja Offer →",
         action: "Bridal Special"
       },
       {
@@ -1180,8 +1196,8 @@
         customBg: "",
         badge: "SHUBH DIWALI & DHANTERAS OFFER",
         title: "Festive Diya & Bridal Dhamaka",
-        subtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
-        btnText: "Shop Diwali Offer \u2192",
+        subtitle: "Chooda Sets, Makeup Combos & ₹99 Steals - Celebrate With Sparkle",
+        btnText: "Shop Diwali Offer →",
         action: "Gifts & Combos"
       }
     ];
@@ -1399,7 +1415,7 @@
     function applySettingsUI() {
       document.getElementById("storeNameDisplay").textContent = (settings.shopName || "Cosmatic & Bangles").replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
       if (document.getElementById("storeTaglineDisplay")) {
-        document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR \u2022 BRIDAL & BEAUTY STORE";
+        document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
       }
       document.getElementById("checkoutUpiText").textContent = settings.upiId || "rhbcosmatic@upi";
       if (document.getElementById("socialIgLink")) document.getElementById("socialIgLink").href = settings.instagramUrl || "https://instagram.com";
@@ -2063,10 +2079,10 @@
       }
 
       const baseTitle = activeCategory === "99 Store"
-        ? (activeSubType !== "All" ? `\u20b999 Store \u2022 ${activeSubType}` : "\u20b999 & Under Store")
+        ? (activeSubType !== "All" ? `₹99 Store • ${activeSubType}` : "₹99 & Under Store")
         : (activeSubType !== "All" ? activeSubType : (activeCategory === "All" ? "Trending Now" : activeCategory));
       const titleLabel = activeBrand !== "All"
-        ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} \u2022 ${baseTitle}`)
+        ? (activeCategory === "All" ? `${activeBrand} Collection` : `${activeBrand} • ${baseTitle}`)
         : baseTitle;
 
       const festHeading = window.activeFestivalSeasonFilter
@@ -2373,7 +2389,6 @@
       detailLastTapTime = now;
 
       if (detailInlineScale > 1.02) {
-        // Single tap when zoomed resets smoothly, or double-tap toggles zoom
         if (isDoubleTap) {
           detailInlineScale = 1;
           detailPanX = 0;
@@ -2394,7 +2409,6 @@
         detailPanY = Math.round((0.5 - relY) * rect.height * 0.6);
         applyDetailTransform(true);
       } else {
-        // Single tap opens Flipkart-style fullscreen zoom viewer
         openImageZoomLightbox(activeDetailImgIndex);
       }
     };
@@ -2855,7 +2869,7 @@
       const sizes = Array.isArray(p.sizes) ? p.sizes : [];
       const shade = (selectedVariants[id] && selectedVariants[id].shade) || (shades[0] ? shades[0].name : "");
       const size = (selectedVariants[id] && selectedVariants[id].size) || (sizes[0] || "");
-      const variantLabel = [shade, size ? `Size ${size}` : ""].filter(Boolean).join(" \u2022 ");
+      const variantLabel = [shade, size ? `Size ${size}` : ""].filter(Boolean).join(" • ");
 
       const existing = cart.find(c => c.id === id && c.variant === variantLabel);
       if (existing) {
@@ -3187,8 +3201,9 @@
         console.error("Order save warning:", err);
       }
 
-      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} x ${i.qty} = \u20b9${i.price * i.qty}`).join("\n");
-      const deliveryLine = deliveryFee === 0 ? "FREE" : `\u20b9${deliveryFee}`;
+      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} x ${i.qty} = ₹${i.price * i.qty}`).join("
+");
+      const deliveryLine = deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`;
       const msg = [
         `*New Order - ${settings.shopName}*`,
         `Order ID: *${orderCode}*`,
@@ -3199,18 +3214,19 @@
         `*Items:*`,
         itemLines,
         ``,
-        `Subtotal: \u20b9${subtotal}`,
+        `Subtotal: ₹${subtotal}`,
         `Delivery: *${deliveryLine}*`,
-        `*Grand Total: \u20b9${grandTotal}*`
-      ].join("\n");
+        `*Grand Total: ₹${grandTotal}*`
+      ].join("
+");
 
       const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
       pushCustNotification({
         icon: "&#128717;&#65039;",
-        title: `Order Placed \u2022 ${orderCode}`,
-        message: `Thank you ${name}! Order of \u20b9${grandTotal} (${selectedPaymentMethod}) placed.`,
+        title: `Order Placed • ${orderCode}`,
+        message: `Thank you ${name}! Order of ₹${grandTotal} (${selectedPaymentMethod}) placed.`,
         phone
       });
 
@@ -3293,27 +3309,34 @@
       }
     }
 
+    function getProductShareUrl(prodId) {
+      const base = getCleanWebsiteUrl();
+      return `${base}?product=${encodeURIComponent(String(prodId || ""))}`;
+    }
+
     async function triggerNativeOrFallbackShare({ title, text, url }) {
-      const fullShareText = `${text}\n${url}`;
+      const cleanUrl = String(url || "").trim();
+      const shareCaption = cleanUrl ? `${text}
+${cleanUrl}` : String(text || "");
       if (navigator.share) {
         try {
-          await navigator.share({ title, text: fullShareText, url });
+          await navigator.share({ title, text: shareCaption, url: cleanUrl });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
       }
       try {
-        await navigator.clipboard.writeText(fullShareText);
+        await navigator.clipboard.writeText(shareCaption);
       } catch (_) {
         const ta = document.createElement("textarea");
-        ta.value = fullShareText;
+        ta.value = shareCaption;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      const waFallback = `https://wa.me/?text=${encodeURIComponent(fullShareText)}`;
+      const waFallback = `https://wa.me/?text=${encodeURIComponent(shareCaption)}`;
       if (confirm("Link copied! Open WhatsApp to share now?")) {
         window.open(waFallback, "_blank");
       }
@@ -3332,17 +3355,36 @@
     window.shareProductWithStore = async function (prodId) {
       const p = products.find(item => item.id === prodId);
       if (!p) return;
-      const siteUrl = getCleanWebsiteUrl();
+      const prodUrl = getProductShareUrl(p.id);
       const shopTitle = settings.shopName || "RHB Cosmatic & Bangles";
       const brandLabel = p.specs && p.specs.brand ? ` (${p.specs.brand})` : "";
-      const priceLabel = Number(p.price) ? ` - \u20b9${Number(p.price)}` : "";
+      const priceLabel = Number(p.price) ? ` - ₹${Number(p.price)}` : "";
       const text = `${p.name}${brandLabel}${priceLabel} | ${shopTitle}`;
       await triggerNativeOrFallbackShare({
         title: `${p.name} | ${shopTitle}`,
         text,
-        url: siteUrl
+        url: prodUrl
       });
     };
+
+    let hasOpenedSharedProductOnce = false;
+    function openSharedProductFromUrlIfAny() {
+      if (hasOpenedSharedProductOnce) return;
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        let targetId = (params.get("product") || "").trim();
+        if (!targetId && window.location.hash) {
+          const hMatch = window.location.hash.match(/product=([^&]+)/i);
+          if (hMatch) targetId = decodeURIComponent(hMatch[1]).trim();
+        }
+        if (!targetId) return;
+        const found = products.find(item => String(item.id) === targetId);
+        if (found && typeof window.openProductDetail === "function") {
+          hasOpenedSharedProductOnce = true;
+          setTimeout(() => window.openProductDetail(found.id), 120);
+        }
+      } catch (_) {}
+    }
 
     window.openDirectWhatsApp = function () {
       const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
@@ -3372,7 +3414,7 @@
       if (o.deliveryType === "parcel") return false;
       if (o.deliveryType === "local") return true;
       const addrText = String(o.address || "").trim();
-      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
+      const pinMatch = addrText.match(/([1-9][0-9]{5})/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       if (typeof isBhagalpurLocalAddress === "function") {
         return isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
@@ -3485,9 +3527,9 @@
         accLanguage: "Select Language", accFollowUs: "Follow Us On"
       },
       hi: {
-        navHome: "\u0939\u094b\u092e", navCategories: "\u0915\u0948\u091f\u0947\u0917\u0930\u0940", navAccount: "\u0905\u0915\u093e\u0909\u0902\u091f", navTrack: "\u0911\u0930\u094d\u0921\u0930 \u091f\u094d\u0930\u0948\u0915", navBag: "\u092c\u0948\u0917",
-        accMyOrders: "\u092e\u0947\u0930\u0947 \u0911\u0930\u094d\u0921\u0930", accWishlist: "\u0935\u093f\u0936\u0932\u093f\u0938\u094d\u091f", accEditProfile: "\u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932 \u092c\u0926\u0932\u0947\u0902", accSavedAddress: "\u0938\u0947\u0935 \u0915\u093f\u090f \u092a\u0924\u0947",
-        accLanguage: "\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902", accFollowUs: "\u0939\u092e\u0947\u0902 \u092b\u0949\u0932\u094b \u0915\u0930\u0947\u0902"
+        navHome: "होम", navCategories: "कैटेगरी", navAccount: "अकाउंट", navTrack: "ऑर्डर ट्रैक", navBag: "बैग",
+        accMyOrders: "मेरे ऑर्डर", accWishlist: "विशलिस्ट", accEditProfile: "प्रोफ़ाइल बदलें", accSavedAddress: "सेव किए पते",
+        accLanguage: "भाषा बदलें", accFollowUs: "हमें फॉलो करें"
       }
     };
 
@@ -3504,7 +3546,7 @@
         if (dict[key]) el.textContent = dict[key];
       });
       const badge = document.getElementById("accCurrentLangBadge");
-      if (badge) badge.textContent = lang === "hi" ? "\u0939\u093f\u0902\u0926\u0940" : "English";
+      if (badge) badge.textContent = lang === "hi" ? "हिंदी" : "English";
       const btnEn = document.getElementById("langBtnEn");
       const btnHi = document.getElementById("langBtnHi");
       if (btnEn && btnHi) {
@@ -3571,7 +3613,60 @@
       renderCustomerAccountOrders();
     };
 
+    function setAccountSubPageMode(activeSec, titleText) {
+      const bodyEl = document.querySelector("#customerAccountModal .p-4.overflow-y-auto");
+      const isSub = Boolean(activeSec);
+
+      if (bodyEl) {
+        Array.from(bodyEl.children).forEach(child => {
+          const isPanel = ["accPanelOrders", "accPanelProfile", "accPanelAddress", "accPanelLanguage"].includes(child.id);
+          if (isSub) {
+            child.classList.toggle("hidden", !isPanel || child.id !== activeSec);
+          } else {
+            if (isPanel) {
+              child.classList.add("hidden");
+            } else if (child.id !== "accLogoutBtn") {
+              child.classList.remove("hidden");
+            }
+          }
+        });
+      }
+
+      let backBar = document.getElementById("accSubPageBackBar");
+      if (!backBar && bodyEl) {
+        backBar = document.createElement("div");
+        backBar.id = "accSubPageBackBar";
+        backBar.className = "hidden items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E8D8C8] sticky top-0 bg-[#FCF9F6] z-10";
+        backBar.innerHTML = `
+          <button type="button" onclick="closeAllAccountPanels()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-[#DFCBB7] text-[#3B0918] font-extrabold text-xs shadow-2xs">
+            <span>&larr; Back</span>
+          </button>
+          <span id="accSubPageTitle" class="brand-serif text-lg font-bold text-[#3B0918] truncate"></span>
+          <span class="w-14"></span>
+        `;
+        bodyEl.prepend(backBar);
+      }
+
+      if (backBar) {
+        backBar.classList.toggle("hidden", !isSub);
+        backBar.classList.toggle("flex", isSub);
+      }
+      const titleEl = document.getElementById("accSubPageTitle");
+      if (titleEl && titleText) titleEl.textContent = titleText;
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+
+    window.closeAllAccountPanels = function () {
+      ["accPanelOrders", "accPanelProfile", "accPanelAddress", "accPanelLanguage"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      setAccountSubPageMode("", "");
+      renderCustomerAccountUI();
+    };
+
     window.openAccountModal = function () {
+      setAccountSubPageMode("", "");
       renderCustomerAccountUI();
       document.getElementById("customerAccountModal").classList.remove("hidden");
       document.getElementById("customerAccountModal").classList.add("flex");
@@ -3582,29 +3677,25 @@
       document.getElementById("customerAccountModal").classList.remove("flex");
     };
 
-    window.closeAllAccountPanels = function () {
-      ["accPanelOrders", "accPanelProfile", "accPanelAddress", "accPanelLanguage"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add("hidden");
-      });
-    };
-
     window.openAccountSubSection = function (sec) {
-      closeAllAccountPanels();
       if (sec === "orders") {
         renderCustomerAccountOrders();
         document.getElementById("accPanelOrders").classList.remove("hidden");
+        setAccountSubPageMode("accPanelOrders", "My Orders");
       } else if (sec === "profile") {
         document.getElementById("editProfName").value = customerAccount.name || "";
         document.getElementById("editProfPhone").value = customerAccount.phone || "";
         document.getElementById("editProfEmail").value = customerAccount.email || "";
         document.getElementById("accPanelProfile").classList.remove("hidden");
+        setAccountSubPageMode("accPanelProfile", "Edit Profile");
       } else if (sec === "address") {
         resetAddressForm();
         renderCustomerSavedAddresses();
         document.getElementById("accPanelAddress").classList.remove("hidden");
+        setAccountSubPageMode("accPanelAddress", "Saved Addresses");
       } else if (sec === "language") {
         document.getElementById("accPanelLanguage").classList.remove("hidden");
+        setAccountSubPageMode("accPanelLanguage", "Select Language");
       }
     };
 
@@ -3943,7 +4034,6 @@
       }).join("");
     }
 
-
     function formatOrderDateTime(ord) {
       try {
         if (ord && ord.createdAt) {
@@ -4202,7 +4292,7 @@
           custAudioCtx.resume().catch(() => {});
         }
         const now = custAudioCtx.currentTime;
-        const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5 pleasant store chime
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, idx) => {
           const osc = custAudioCtx.createOscillator();
           const gain = custAudioCtx.createGain();
@@ -4399,7 +4489,7 @@
     window.triggerTestCustOrderAlert = function () {
       pushCustNotification({
         icon: "&#128666;",
-        title: "Out for Delivery \u2022 RHB-TEST",
+        title: "Out for Delivery • RHB-TEST",
         message: "Your RHB Cosmatic & Bangles order is out for delivery in Bhagalpur!",
         phone: customerAccount.phone || "",
         kind: "order"
@@ -4455,8 +4545,8 @@
           };
           pushCustNotification({
             icon: iconMap[cur.status] || "&#128230;",
-            title: `Order ${cur.status} \u2022 ${cur.orderCode}`,
-            message: `Hi ${cur.customerName}, your order ${cur.orderCode} (\u20b9${cur.total}) is now "${cur.status}".`,
+            title: `Order ${cur.status} • ${cur.orderCode}`,
+            message: `Hi ${cur.customerName}, your order ${cur.orderCode} (₹${cur.total}) is now "${cur.status}".`,
             phone: cur.customerPhone,
             kind: "order"
           });
@@ -4538,6 +4628,7 @@
       products = liveItems.length > 0 ? liveItems : SAMPLE_PRODUCTS;
       renderProducts();
       renderHeroCarousel();
+      openSharedProductFromUrlIfAny();
     }, (err) => {
       console.error("Products sync:", err);
       renderProducts();
@@ -4597,7 +4688,7 @@
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const minFree = Number(settings.freeDeliveryMin ?? 499);
       const addrText = (document.getElementById("custAddress")?.value || "").trim();
-      const pinMatch = addrText.match(/\b([1-9][0-9]{5})\b/);
+      const pinMatch = addrText.match(/([1-9][0-9]{5})/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       const isLocal = isBhagalpurLocalAddress(detectedPin, addrText, "Bhagalpur", addrText);
       const baseFee = isLocal
@@ -4611,7 +4702,7 @@
     const origPlaceOrder = window.placeOrder;
     window.placeOrder = async function () {
       const rawAddr = (document.getElementById("custAddress")?.value || "").trim();
-      const pinMatch = rawAddr.match(/\b([1-9][0-9]{5})\b/);
+      const pinMatch = rawAddr.match(/([1-9][0-9]{5})/);
       const detectedPin = pinMatch ? pinMatch[1] : "";
       const isLocalOrder = isBhagalpurLocalAddress(detectedPin, rawAddr, "Bhagalpur", rawAddr);
       window.__lastDetectedOrderDeliveryType = isLocalOrder ? "local" : "parcel";
@@ -4683,10 +4774,6 @@
       }
     });
 
-    // Initialize map pin & zone status on load
-    
-
-
     // Subtle gold-maroon tap ripple feedback on buttons & interactive taps
     (function setupTapRippleFeedback() {
       const triggerRipple = (x, y) => {
@@ -4712,6 +4799,43 @@
         btn.classList.toggle("is-active", isMatch);
       });
     };
+
+    // Flipkart-style smart scroll: active on phone/mobile viewports only, disabled on desktop
+    (function setupFlipkartHeaderScroll() {
+      const hdr = document.querySelector("header.rhb-top-glass");
+      if (!hdr) return;
+      const isPhoneViewport = () => window.innerWidth < 768;
+      let ticking = false;
+      const updateScrollHeader = () => {
+        if (!isPhoneViewport()) {
+          hdr.classList.remove("is-scrolled");
+          ticking = false;
+          return;
+        }
+        let scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        let el = hdr.parentElement;
+        while (el && el !== document.body) {
+          if (el.scrollTop > scrollTop) scrollTop = el.scrollTop;
+          el = el.parentElement;
+        }
+        if (scrollTop > 42) {
+          hdr.classList.add("is-scrolled");
+        } else if (scrollTop < 14) {
+          hdr.classList.remove("is-scrolled");
+        }
+        ticking = false;
+      };
+      const scheduleUpdate = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollHeader);
+          ticking = true;
+        }
+      };
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      document.addEventListener("scroll", scheduleUpdate, { passive: true, capture: true });
+      window.addEventListener("resize", updateScrollHeader, { passive: true });
+      updateScrollHeader();
+    })();
   </script>
 </body>
 </html>
