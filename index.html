@@ -1075,7 +1075,7 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, '\\\'');
     }
 
 
@@ -3201,8 +3201,7 @@
         console.error("Order save warning:", err);
       }
 
-      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} x ${i.qty} = ₹${i.price * i.qty}`).join("
-");
+      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ` (${i.variant})` : ""} x ${i.qty} = ₹${i.price * i.qty}`).join("\n");
       const deliveryLine = deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`;
       const msg = [
         `*New Order - ${settings.shopName}*`,
@@ -3217,8 +3216,7 @@
         `Subtotal: ₹${subtotal}`,
         `Delivery: *${deliveryLine}*`,
         `*Grand Total: ₹${grandTotal}*`
-      ].join("
-");
+      ].join("\n");
 
       const waNum = (settings.whatsapp || "919876543210").replace(/\D/g, "");
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
@@ -3316,8 +3314,7 @@
 
     async function triggerNativeOrFallbackShare({ title, text, url }) {
       const cleanUrl = String(url || "").trim();
-      const shareCaption = cleanUrl ? `${text}
-${cleanUrl}` : String(text || "");
+      const shareCaption = cleanUrl ? `${text}\n${cleanUrl}` : String(text || "");
       if (navigator.share) {
         try {
           await navigator.share({ title, text: shareCaption, url: cleanUrl });
