@@ -4194,27 +4194,6 @@ ${cleanUrl}` : String(text || "");
     <div class="print-bar"><button class="print-btn" onclick="window.print()">&#128424;&#65039; Print / Save as PDF</button></div>
     ${invoiceInner}
   </div>
-
-<script>
-  (function hideLoadingFallback() {
-    function clearLoader() {
-      var ld = document.getElementById("loadingState");
-      if (ld) ld.classList.add("hidden");
-      var pg = document.getElementById("productGrid");
-      if (pg && pg.children.length === 0) {
-        pg.innerHTML = '<div class="col-span-2 sm:col-span-3 lg:col-span-4 bg-white rounded-2xl border border-[#E8D8C8] p-4 shadow-xs"><p class="text-[10px] font-bold uppercase text-[#8E6518]">Bangles &amp; Chooda</p><h3 class="font-bold text-sm text-[#241016] mt-0.5">Royal Maroon Kundan Bridal Chooda Set</h3><p class="font-extrabold text-base text-[#5A0E24] mt-1">&#8377;649</p></div>';
-      }
-      if (pg) pg.classList.remove("hidden");
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", clearLoader);
-    } else {
-      clearLoader();
-    }
-    setTimeout(clearLoader, 200);
-  })();
-</script>
-
 </body>
 </html>`;
       const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
