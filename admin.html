@@ -221,19 +221,25 @@
         </div>
       </div>
 
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
-        <button type="button" onclick="switchAdminTab('festprod')" id="tabBtnFestprod" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127914; Festival Season Product</button>
-        <button type="button" onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127991;&#65039; Brands &amp; Logos</button>
-        <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127912; Home Banners (5 Pages)</button>
-        <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
-        <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
-        <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
-        <button type="button" onclick="switchAdminTab('delivery')" id="tabBtnDelivery" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#128757; Delivery Boy</button>
+      <div class="bg-[#240710]/90 p-1.5 rounded-2xl border border-[#D4AF37]/30 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-lg">
+        <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-3.5 py-2 rounded-xl text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0 transition">&#128230; Orders</button>
+        <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-100 hover:bg-white/10 shrink-0 transition">+ Upload Product</button>
+        <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-100 hover:bg-white/10 shrink-0 transition">&#128717;&#65039; Catalog &amp; Brands</button>
+        <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-100 hover:bg-white/10 shrink-0 transition">&#127912; Banners &amp; Offers</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-100 hover:bg-white/10 shrink-0 transition">&#9881;&#65039; Shop &amp; Delivery</button>
       </div>
 
-      <!-- TAB 1: Upload / Edit Product -->
-      <div id="adminTabUpload" class="space-y-4">
+      <!-- TAB 1: Upload Product (Regular + Festival Season Product inside) -->
+      <div id="adminTabUpload" class="hidden space-y-4">
+        <div class="bg-[#240710] p-2 rounded-2xl border border-[#D4AF37]/30 grid grid-cols-2 gap-2">
+          <button type="button" id="uploadSubBtnRegular" onclick="switchUploadInnerMode('regular')"
+            class="py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs transition">&#10133; Store Product Upload</button>
+          <button type="button" id="uploadSubBtnFestival" onclick="switchUploadInnerMode('festival')"
+            class="py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/25 font-bold text-xs transition">&#127914; Festival Season Product</button>
+        </div>
+
+        <div id="uploadModeRegularWrap" class="space-y-4">
+
         <form onsubmit="saveProduct(event)" class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
           <div class="flex justify-between items-center">
             <h4 id="formTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Add New Product (Flipkart-Style Catalog)</h4>
@@ -265,6 +271,14 @@
               </div>
             </div>
             <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Add New Category</label>
+              <div class="flex gap-1.5 mt-1">
+                <input id="newCategoryNameInput" type="text" placeholder="e.g. Sindoor & Bindi / Hair Accessories" class="flex-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+                <button type="button" onclick="addNewCategoryFromForm()" class="gold-gradient text-[#2A0711] font-extrabold px-3 rounded-xl text-xs">+ Add Cat</button>
+              </div>
+              <input id="newCategorySpecFieldsInput" type="text" placeholder="Optional spec fields: Material, Finish, Pack Size" class="w-full mt-1.5 bg-[#16050A] border border-[#D4AF37]/25 rounded-xl px-3 py-1.5 text-[11px] text-rose-100" />
+            </div>
+            <div>
               <label class="text-[11px] font-semibold text-rose-200/80">Selling Price (&#8377;) *</label>
               <input id="prodPrice" required type="number" min="1" placeholder="199 (<=99 auto joins \u20b999 Store)" class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
@@ -284,7 +298,7 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload &mdash; Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Product Photos (Gallery Upload &mdash; Max 10)</label>
               <input id="prodImageFile" type="file" accept="image/*" multiple onchange="handleProductImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
               <p id="prodCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
@@ -306,7 +320,7 @@
 
           <div id="prodImgPreviewBox" class="hidden bg-[#16050A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-[#F3E5AB]">Uploaded Product Gallery (<span id="prodImgCountLabel">0</span>/5)</p>
+              <p class="text-xs font-bold text-[#F3E5AB]">Uploaded Product Gallery (<span id="prodImgCountLabel">0</span>/10)</p>
               <button type="button" onclick="clearProductImage()" class="text-[11px] text-rose-400 underline">Remove All</button>
             </div>
             <div id="prodMultiImgStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -372,10 +386,10 @@
             Save &amp; Publish to Live Store
           </button>
         </form>
-      </div>
+        </div>
 
-      <!-- TAB FESTIVAL SEASON PRODUCT -->
-      <div id="adminTabFestprod" class="hidden space-y-4">
+        <div id="uploadModeFestivalWrap" class="hidden space-y-4">
+
         <form onsubmit="saveFestivalSeasonProduct(event)" class="bg-[#240710] p-4 rounded-2xl border border-amber-400/40 space-y-3.5">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <div>
@@ -446,7 +460,20 @@
               </select>
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Upload From Gallery (Max 5)</label>
+              <label class="text-[11px] font-semibold text-rose-200/80">Sizes (Optional, Comma-Separated)</label>
+              <input id="festProdSizesInput" type="text" placeholder="e.g. 2.2, 2.4, 2.6 or Free Size"
+                class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Color / Shade (Optional)</label>
+              <div class="flex gap-1.5 mt-1">
+                <input id="festProdShadeColor" type="color" value="#B91C1C" class="w-9 h-8 rounded cursor-pointer bg-transparent shrink-0" />
+                <input id="festProdShadeName" type="text" placeholder="e.g. Puja Red / Gold"
+                  class="flex-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Upload From Gallery (Max 10)</label>
               <input id="festProdImageFile" type="file" accept="image/*" multiple onchange="handleFestProdImageUpload(event)"
                 class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
               <p id="festCloudUploadStatus" class="text-[10px] font-bold text-[#F3E5AB] mt-1"></p>
@@ -464,7 +491,7 @@
 
           <div id="festProdImgPreviewBox" class="hidden bg-[#16050A] p-3 rounded-xl border border-[#D4AF37]/25 space-y-2">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-[#F3E5AB]">Festival Product Gallery (<span id="festProdImgCount">0</span>/5)</p>
+              <p class="text-xs font-bold text-[#F3E5AB]">Festival Product Gallery (<span id="festProdImgCount">0</span>/10)</p>
               <button type="button" onclick="clearFestProdImages()" class="text-[11px] text-rose-400 underline">Remove All</button>
             </div>
             <div id="festProdImgStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -479,46 +506,6 @@
           <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Saved Festival Season Products (<span id="festProdListCount">0</span>)</h4>
           <div id="festSeasonProductList" class="space-y-2"></div>
         </div>
-      </div>
-
-      <!-- TAB BRANDS -->
-      <div id="adminTabBrands" class="hidden space-y-4">
-        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Manage Brands &amp; Brand Photos</h4>
-              <p class="text-[11px] text-rose-200/70">Add cosmetic &amp; bangle brands with logo/photo</p>
-            </div>
-            <button type="button" onclick="resetDefaultBrands()" class="text-xs text-rose-300 underline">Reset Default Brands</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
-            <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Brand Name *</label>
-              <input id="newBrandNameInput" type="text" placeholder="e.g. Lakme, Maybelline, Swiss Beauty" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Upload Brand Logo / Pic *</label>
-              <input id="newBrandPicFile" type="file" accept="image/*" onchange="handleBrandPicUpload(event)"
-                class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
-            </div>
-            <div id="brandPicPreviewBox" class="hidden sm:col-span-2 flex items-center gap-3 bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/25">
-              <img id="brandPicPreview" src="" alt="Brand Pic" class="w-12 h-12 rounded-full object-cover border border-[#D4AF37]" />
-              <div class="flex-1 text-xs">
-                <p class="font-bold text-[#F3E5AB]">Brand Photo Ready</p>
-                <p class="text-[10px] text-rose-200/70">Will show in circular luxury frame on Home &amp; Product cards</p>
-              </div>
-              <button type="button" onclick="clearBrandPicUpload()" class="text-xs text-rose-400 underline">Remove</button>
-            </div>
-            <div class="sm:col-span-2">
-              <button type="button" onclick="addNewBrand()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
-                + Save Brand to Store
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2">
-            <p class="text-xs font-bold text-[#F3E5AB]">Active Store Brands (<span id="adminBrandCount">0</span>)</p>
-            <div id="adminBrandsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          </div>
         </div>
       </div>
 
@@ -527,10 +514,16 @@
         <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Home Page 5-Slide Banner Editor</h4>
-              <p class="text-[11px] text-rose-200/70">Edit slides &amp; preview live on customer storefront</p>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Home Page Banner Editor</h4>
+              <p class="text-[11px] text-rose-200/70">Add new banner slides, edit, reorder &amp; preview live on customer storefront</p>
             </div>
-            <button type="button" onclick="resetDefaultBanners()" class="text-xs text-rose-300 underline">Reset Default 5 Slides</button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="addNewBannerSlide()" class="px-3 py-1 rounded-lg gold-gradient text-[#2A0711] text-[11px] font-extrabold shadow">+ Add Banner</button>
+              <button type="button" onclick="deleteCurrentBannerSlide()" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-200 text-[11px] font-bold border border-rose-500/30">Delete</button>
+              <button type="button" onclick="moveCurrentBannerSlide(-1)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-[11px] font-bold border border-[#D4AF37]/30">&larr;</button>
+              <button type="button" onclick="moveCurrentBannerSlide(1)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#F3E5AB] text-[11px] font-bold border border-[#D4AF37]/30">&rarr;</button>
+              <button type="button" onclick="resetDefaultBanners()" class="text-xs text-rose-300 underline ml-1">Reset Default</button>
+            </div>
           </div>
           <div id="adminSlideSelectorPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <div class="bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25 flex items-center justify-between gap-2 flex-wrap">
@@ -541,7 +534,7 @@
             </button>
           </div>
           <div class="space-y-1.5">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Live Home Page Preview (Page <span id="adminPreviewPageNum">1</span> of 5)</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#F3E5AB]">Live Home Page Preview (Page <span id="adminPreviewPageNum">1</span> of <span id="adminPreviewPageTotal">5</span>)</p>
             <div id="adminLiveBannerPreview" class="maroon-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg"></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
@@ -591,92 +584,82 @@
           </button>
         </div>
 
-        <!-- Dedicated Only 2 Festival Offer Banners (ON / OFF Only) -->
-        <div class="bg-[#240710] p-4 rounded-2xl border border-amber-400/40 space-y-4">
+        <!-- Slim Offer Header Strip (ON / OFF • Fully Editable) -->
+        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/35 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">&#127914; Festival Offer Banners (Only 2 Slots &bull; ON / OFF)</h4>
-              <p class="text-[11px] text-rose-200/75">Festival aane par hi ON rakhein, baaki time OFF rakhein. Blinkit jaisa festive artwork / photo background ke saath.</p>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Slim Offer Header Strip (Above Banner)</h4>
+              <p class="text-[11px] text-rose-200/75">Category pills ke neeche aur banner ke upar patla strip &mdash; kis din, kitna discount, kis product/category par, khud likhein</p>
             </div>
-            <div class="flex gap-1.5">
-              <button type="button" onclick="selectFestivalSlotToEdit(0)" id="festSlotTab0"
-                class="px-3 py-1.5 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711]">Festival Banner 1</button>
-              <button type="button" onclick="selectFestivalSlotToEdit(1)" id="festSlotTab1"
-                class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#16050A] text-rose-200 border border-[#D4AF37]/30">Festival Banner 2</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25">
-            <div>
-              <p id="festSlotActiveLabel" class="text-xs font-extrabold text-white">Festival Banner 1</p>
-              <p class="text-[10px] text-rose-200/70">Default OFF rehta hai &mdash; festival time mein ON karein</p>
-            </div>
-            <button type="button" id="toggleFestBannerBtn" onclick="toggleCurrentFestivalSlot()"
+            <button type="button" id="toggleSlimStripBtn" onclick="toggleSlimOfferStripEnabled()"
               class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 text-rose-200 border border-rose-400/40">
-              &#9675; OFF (Hidden)
+              &#9711; OFF (Hidden)
             </button>
           </div>
 
-          <div id="festBannerLivePreview" class="bridal-wine-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden"></div>
+          <!-- Live Slim Strip Preview -->
+          <div id="slimStripAdminPreview" class="bg-[#3B0918] text-[#F3E5AB] border border-[#D4AF37]/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="slimPrevBadge" class="px-2 py-0.5 rounded-full gold-gradient text-[#2A0711] text-[9px] font-extrabold uppercase shrink-0">OFFER</span>
+              <span id="slimPrevText" class="font-bold text-white truncate">20% OFF on Bridal Bangles</span>
+            </div>
+            <span id="slimPrevSched" class="text-[10px] text-amber-200/90 font-semibold shrink-0">Fri &bull; 11 Dec</span>
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Festival / Season Artwork Style</label>
-              <select id="festArtSelect" onchange="handleFestivalArtChange(this.value)"
-                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
-                <option value="durga_puja">&#128305; Durga Puja / Navratri</option>
-                <option value="diwali">&#129684; Diwali / Dhanteras</option>
-                <option value="teej_karwa">&#127769; Teej &amp; Karwa Chauth</option>
-                <option value="holi">&#127912; Holi Festive Rang</option>
-                <option value="feb_valentine">&#128149; Feb Valentine / Rose Special</option>
-                <option value="shaadi_bridal">&#128141; Shaadi / Bridal Season</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Ya Apni Festival Photo Upload Karein (Optional)</label>
-              <input id="festCustomPhotoFile" type="file" accept="image/*" onchange="handleFestivalPhotoUpload(event)"
-                class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Badge Text</label>
-              <input id="festBadgeInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+              <label class="text-[11px] font-semibold text-rose-200/80">Badge Tag</label>
+              <input id="slimBadgeInput" oninput="syncSlimStripPreviewFromInputs()" type="text" placeholder="e.g. FLASH DEAL / TODAY"
                 class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Offer Button Opens</label>
-              <select id="festActionSelect" onchange="updateFestivalPreviewFromInputs()"
+              <label class="text-[11px] font-semibold text-rose-200/80">Discount Amount / %</label>
+              <input id="slimDiscountInput" oninput="syncSlimStripPreviewFromInputs()" type="text" placeholder="e.g. 25% OFF or ₹99 Deal"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Kis Din / Date Ke Liye (Schedule)</label>
+              <input id="slimScheduleInput" oninput="syncSlimStripPreviewFromInputs()" type="text" placeholder="e.g. Friday Only / 11-15 Dec"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Target Category (Optional)</label>
+              <select id="slimCategorySelect" onchange="syncSlimStripPreviewFromInputs()"
                 class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
-                <option value="Bridal Special">Bridal Special Collection</option>
-                <option value="Gifts & Combos">Gifts &amp; Combos</option>
+                <option value="All">All Items</option>
+                <option value="99 Store">&#8377;99 Store</option>
                 <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
-                <option value="99 Store">&#8377;99 &amp; Under Store</option>
-                <option value="catalog">All Products Catalog</option>
+                <option value="Bridal Special">Bridal Special</option>
+                <option value="Lipsticks & Gloss">Lipsticks &amp; Gloss</option>
+                <option value="Face & Foundation">Face &amp; Foundation</option>
+                <option value="Eye Makeup">Eye Makeup</option>
+                <option value="Artificial Jewellery">Artificial Jewellery</option>
+                <option value="Earrings & Jhumka">Earrings &amp; Jhumka</option>
+                <option value="Skin Care">Skin Care</option>
+                <option value="Gifts & Combos">Gifts &amp; Combos</option>
               </select>
             </div>
             <div class="sm:col-span-2">
-              <label class="text-[11px] font-semibold text-rose-200/80">Offer Title</label>
-              <input id="festTitleInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+              <label class="text-[11px] font-semibold text-rose-200/80">Offer Message / Kis Product Par Discount (Full Custom Text)</label>
+              <input id="slimMessageInput" oninput="syncSlimStripPreviewFromInputs()" type="text" placeholder="e.g. Velvet Chooda & Lakme Lipsticks par special discount"
                 class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
-            <div class="sm:col-span-2">
-              <label class="text-[11px] font-semibold text-rose-200/80">Offer Subtitle</label>
-              <input id="festSubtitleInput" oninput="updateFestivalPreviewFromInputs()" type="text"
-                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Specific Product Open Karna Ho To Chunein (Optional)</label>
+              <select id="slimProductSelect" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="">-- Koi Specific Product Nahi --</option>
+              </select>
             </div>
-            <div class="sm:col-span-2 flex items-center justify-between gap-2">
-              <div class="flex-1">
-                <label class="text-[11px] font-semibold text-rose-200/80">Button Text</label>
-                <input id="festBtnTextInput" oninput="updateFestivalPreviewFromInputs()" type="text"
-                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <button type="button" onclick="clearFestivalCustomPhoto()" id="festClearPhotoBtn"
-                class="hidden mt-5 px-3 py-2 rounded-xl bg-rose-950 text-rose-300 text-xs font-bold">Clear Custom Pic</button>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Right Link Text</label>
+              <input id="slimCtaInput" oninput="syncSlimStripPreviewFromInputs()" type="text" placeholder="Shop Now &rarr;"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
           </div>
 
-          <button type="button" onclick="saveFestivalBanners()"
-            class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
-            Save 2 Festival Banners (ON / OFF)
+          <button type="button" onclick="saveSlimOfferStripConfig()"
+            class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+            Save Slim Offer Strip
           </button>
         </div>
       </div>
@@ -722,6 +705,17 @@
         </div>
 
         <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
+          <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Add New Category</h4>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="manageNewCatInput" type="text" placeholder="New category name (e.g. Hair Clips & Pins)..." class="flex-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="manageNewCatIconInput" type="text" placeholder="Icon (optional, e.g. ✨)" class="sm:w-28 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="addNewCategoryFromManager()" class="gold-gradient text-[#2A0711] font-extrabold px-4 py-2 rounded-xl text-xs">+ Add Category</button>
+          </div>
+          <input id="manageNewCatSpecsInput" type="text" placeholder="Optional custom specification fields (comma-separated, e.g. Material, Pack Size, Care)" class="w-full bg-[#16050A] border border-[#D4AF37]/25 rounded-xl px-3 py-2 text-xs text-rose-100" />
+          <div id="customCategoriesBadgeList" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/25 space-y-2.5">
           <h4 class="brand-serif text-lg font-bold text-[#F3E5AB]">Manage Category Sub-Types</h4>
           <div class="flex flex-col sm:flex-row gap-2">
             <select id="manageSubCatSelect" onchange="renderSubTypesManager()" class="bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white"></select>
@@ -730,6 +724,53 @@
           </div>
           <div id="subTypesBadgeList" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
+
+        <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Manage Brands &amp; Brand Photos</h4>
+              <p class="text-[11px] text-rose-200/70">Add cosmetic &amp; bangle brands with logo/photo</p>
+            </div>
+            <button type="button" onclick="resetDefaultBrands()" class="text-xs text-rose-300 underline">Reset Default Brands</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Brand Name *</label>
+              <input id="newBrandNameInput" type="text" placeholder="e.g. Lakme, Maybelline, Swiss Beauty" class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Upload Brand Logo / Pic *</label>
+              <input id="newBrandPicFile" type="file" accept="image/*" onchange="handleBrandPicUpload(event)"
+                class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[11px] font-semibold text-rose-200/80">Or Paste Brand Logo URL (Optional)</label>
+              <div class="flex gap-1.5 mt-1">
+                <input id="newBrandPicUrlInput" type="url" placeholder="https://example.com/brand-logo.png"
+                  class="flex-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+                <button type="button" onclick="applyBrandPicFromUrl()"
+                  class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F3E5AB] border border-[#D4AF37]/30 text-xs font-extrabold shrink-0">Use URL</button>
+              </div>
+            </div>
+            <div id="brandPicPreviewBox" class="hidden sm:col-span-2 flex items-center gap-3 bg-[#240710] p-2.5 rounded-xl border border-[#D4AF37]/25">
+              <img id="brandPicPreview" src="" alt="Brand Pic" class="w-12 h-12 rounded-full object-cover border border-[#D4AF37]" />
+              <div class="flex-1 text-xs">
+                <p class="font-bold text-[#F3E5AB]">Brand Photo Ready</p>
+                <p class="text-[10px] text-rose-200/70">Will show in circular luxury frame on Home &amp; Product cards</p>
+              </div>
+              <button type="button" onclick="clearBrandPicUpload()" class="text-xs text-rose-400 underline">Remove</button>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" onclick="addNewBrand()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-2.5 rounded-xl text-xs shadow">
+                + Save Brand to Store
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-[#F3E5AB]">Active Store Brands (<span id="adminBrandCount">0</span>)</p>
+            <div id="adminBrandsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
       </div>
 
       <!-- TAB ORDERS -->
@@ -737,6 +778,18 @@
         <div class="flex flex-wrap justify-between items-center gap-2">
           <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Customer Orders by Status</h4>
           <span class="text-[11px] text-rose-200/70">Real-time Firestore orders</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="adminOrderSearchInput" oninput="renderAdminOrders()" type="text"
+            placeholder="Search order ID (RHB-...), customer name, 10-digit mobile or address..."
+            class="flex-1 bg-[#240710] border border-[#D4AF37]/35 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+          <select id="adminOrderPaymentFilter" onchange="renderAdminOrders()"
+            class="bg-[#240710] border border-[#D4AF37]/35 rounded-xl px-3 py-2 text-xs font-bold text-[#F3E5AB] focus:outline-none">
+            <option value="All">All Payments</option>
+            <option value="COD">WhatsApp / COD</option>
+            <option value="UPI">Online UPI</option>
+            <option value="Manual">Store / Manual</option>
+          </select>
         </div>
         <div id="adminOrderStatusTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
         <div id="adminOrderList" class="space-y-3"></div>
@@ -811,7 +864,7 @@
             </div>
             <div>
               <label class="text-[10px] font-semibold text-rose-200/80">Local Delivery Areas / Mohallas (Comma Separated)</label>
-              <input id="setLocalAreas" type="text" placeholder="Adampur, Khalifabagh, Tilkamanjhi, Zero Mile, Nathnagar, Sabour, Barari, Khanjarpur, Mundichak, Bhikhanpur"
+              <input id="setLocalAreas" type="text" placeholder="Adampur, Khalifabagh, Tilkamanjhi, Zero Mile, Nathnagar, Sabour, Barari, Khanjarpur, Mundichak, Bhikhanpur, Tatarpur, Mirjanhat, Aliganj, Champanagar, University Road"
                 class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
@@ -837,10 +890,8 @@
         <button type="button" onclick="saveSettings()" class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-sm">
           Save Shop &amp; Delivery Settings
         </button>
-      </div>
 
-      <!-- TAB DELIVERY BOY (Bhagalpur Local Delivery App Manager + Live Preview) -->
-      <div id="adminTabDelivery" class="hidden space-y-4">
+
         <div class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -952,8 +1003,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </main>
 
   <!-- Edit Total Revenue / Total Orders Modal -->
   <div id="statsAdjustModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
@@ -1695,6 +1744,7 @@
       renderAdminProducts();
       renderAdminOrders();
       updateAdminStats();
+      switchAdminTab("orders");
     }
 
     window.unlockAdminPanel = function () {
@@ -1761,25 +1811,175 @@
       return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
     }
 
+    window.switchUploadInnerMode = function (mode) {
+      const regWrap = document.getElementById("uploadModeRegularWrap");
+      const festWrap = document.getElementById("uploadModeFestivalWrap");
+      const regBtn = document.getElementById("uploadSubBtnRegular");
+      const festBtn = document.getElementById("uploadSubBtnFestival");
+      const isFest = mode === "festival";
+      if (regWrap) regWrap.classList.toggle("hidden", isFest);
+      if (festWrap) festWrap.classList.toggle("hidden", !isFest);
+      if (regBtn) {
+        regBtn.className = !isFest
+          ? "py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs transition"
+          : "py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/25 font-bold text-xs transition";
+      }
+      if (festBtn) {
+        festBtn.className = isFest
+          ? "py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs transition"
+          : "py-2 rounded-xl bg-[#16050A] text-rose-100 border border-[#D4AF37]/25 font-bold text-xs transition";
+      }
+      if (isFest && typeof renderFestivalSeasonProductList === "function") {
+        renderFestivalSeasonProductList();
+      }
+    };
+
     window.switchAdminTab = function (tab) {
-      ["upload", "festprod", "brands", "banners", "catalog", "orders", "settings", "delivery"].forEach(t => {
+      const validTab = ["orders", "upload", "catalog", "banners", "settings"].includes(tab) ? tab : "orders";
+      ["orders", "upload", "catalog", "banners", "settings"].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         const tabEl = document.getElementById(`adminTab${cap}`);
         const btnEl = document.getElementById(`tabBtn${cap}`);
         if (tabEl) tabEl.classList.add("hidden");
-        if (btnEl) btnEl.className = "px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0";
+        if (btnEl) btnEl.className = "px-3.5 py-2 rounded-xl text-xs font-bold text-rose-100 hover:bg-white/10 shrink-0 transition";
       });
-      const capActive = tab.charAt(0).toUpperCase() + tab.slice(1);
+      const capActive = validTab.charAt(0).toUpperCase() + validTab.slice(1);
       const activeTabEl = document.getElementById(`adminTab${capActive}`);
       const activeBtnEl = document.getElementById(`tabBtn${capActive}`);
       if (activeTabEl) activeTabEl.classList.remove("hidden");
-      if (activeBtnEl) activeBtnEl.className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
-      if (tab === "banners") renderAdminBannerEditor();
-      if (tab === "brands") renderAdminBrands();
+      if (activeBtnEl) activeBtnEl.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0 transition";
+      if (validTab === "upload") switchUploadInnerMode("regular");
+      if (validTab === "catalog") renderAdminBrands();
+      if (validTab === "banners") renderAdminBannerEditor();
+      if (validTab === "settings" && typeof refreshDeliveryAppDiagnostics === "function") refreshDeliveryAppDiagnostics();
     };
 
+    function getAllAdminCategories() {
+      const customCats = Array.isArray(settings.customCategories) ? settings.customCategories : [];
+      const existingIds = new Set(CATEGORIES.map(c => c.id.toLowerCase()));
+      const merged = [...CATEGORIES];
+      customCats.forEach(cc => {
+        const cName = typeof cc === "string" ? cc.trim() : (cc && cc.name ? String(cc.name).trim() : "");
+        const cIcon = (cc && cc.icon) ? cc.icon : "&#10024;";
+        if (cName && !existingIds.has(cName.toLowerCase())) {
+          existingIds.add(cName.toLowerCase());
+          merged.push({ id: cName, name: cName, icon: cIcon, isCustom: true });
+        }
+      });
+      return merged;
+    }
+
+    function applyCustomCategorySchemasFromSettings() {
+      const schemas = settings.customCategorySchemas;
+      if (!schemas || typeof schemas !== "object") return;
+      Object.entries(schemas).forEach(([cName, fieldLabels]) => {
+        if (!cName || !Array.isArray(fieldLabels) || fieldLabels.length === 0) return;
+        CATEGORY_SPEC_SCHEMAS[cName] = {
+          showSizes: true,
+          sizeLabel: "Sizes",
+          showShades: true,
+          shadeLabel: "Color / Shade Variants",
+          fields: fieldLabels.map((lbl, i) => ({
+            key: `customField_${i}`,
+            label: String(lbl),
+            placeholder: `Enter ${String(lbl)}`
+          }))
+        };
+      });
+    }
+
+    async function createAndSaveCategory(catNameRaw, iconRaw = "", specFieldsRaw = "") {
+      const catName = String(catNameRaw || "").trim();
+      if (!catName) return alert("Please enter a category name.");
+      const allCats = getAllAdminCategories();
+      const already = allCats.find(c => c.id.toLowerCase() === catName.toLowerCase());
+      if (!Array.isArray(settings.customCategories)) settings.customCategories = [];
+      if (!already) {
+        settings.customCategories.push({ name: catName, icon: (iconRaw || "").trim() || "&#10024;" });
+      }
+      if (!settings.subTypes) settings.subTypes = {};
+      if (!settings.subTypes[catName]) settings.subTypes[catName] = ["Standard"];
+
+      const parsedFields = String(specFieldsRaw || "").split(",").map(s => s.trim()).filter(Boolean);
+      if (parsedFields.length > 0) {
+        if (!settings.customCategorySchemas || typeof settings.customCategorySchemas !== "object") {
+          settings.customCategorySchemas = {};
+        }
+        settings.customCategorySchemas[catName] = parsedFields;
+        applyCustomCategorySchemasFromSettings();
+      }
+
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      populateAdminCategoryDropdowns();
+      const prodCat = document.getElementById("prodCategory");
+      if (prodCat) {
+        prodCat.value = catName;
+        populateAdminSubTypes();
+      }
+      const subCat = document.getElementById("manageSubCatSelect");
+      if (subCat) {
+        subCat.value = catName;
+        renderSubTypesManager();
+      }
+      renderCustomCategoriesManagerList();
+      alert(`Category "${catName}" added!`);
+    }
+
+    window.addNewCategoryFromForm = async function () {
+      const inp = document.getElementById("newCategoryNameInput");
+      const specInp = document.getElementById("newCategorySpecFieldsInput");
+      const val = inp ? inp.value.trim() : "";
+      const spVal = specInp ? specInp.value.trim() : "";
+      if (!val) return alert("Enter category name first.");
+      if (inp) inp.value = "";
+      if (specInp) specInp.value = "";
+      await createAndSaveCategory(val, "&#10024;", spVal);
+    };
+
+    window.addNewCategoryFromManager = async function () {
+      const nameInp = document.getElementById("manageNewCatInput");
+      const iconInp = document.getElementById("manageNewCatIconInput");
+      const specInp = document.getElementById("manageNewCatSpecsInput");
+      const val = nameInp ? nameInp.value.trim() : "";
+      const ico = iconInp ? iconInp.value.trim() : "";
+      const spVal = specInp ? specInp.value.trim() : "";
+      if (!val) return alert("Enter category name first.");
+      if (nameInp) nameInp.value = "";
+      if (iconInp) iconInp.value = "";
+      if (specInp) specInp.value = "";
+      await createAndSaveCategory(val, ico, spVal);
+    };
+
+    window.deleteCustomCategory = async function (catName) {
+      if (!confirm(`Delete custom category "${catName}"?`)) return;
+      settings.customCategories = (Array.isArray(settings.customCategories) ? settings.customCategories : [])
+        .filter(cc => {
+          const n = typeof cc === "string" ? cc : (cc && cc.name ? cc.name : "");
+          return n.toLowerCase() !== String(catName).toLowerCase();
+        });
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      populateAdminCategoryDropdowns();
+      renderCustomCategoriesManagerList();
+    };
+
+    function renderCustomCategoriesManagerList() {
+      const box = document.getElementById("customCategoriesBadgeList");
+      if (!box) return;
+      const customCats = getAllAdminCategories().filter(c => c.isCustom);
+      if (customCats.length === 0) {
+        box.innerHTML = `<span class="text-[11px] text-rose-200/60">No extra custom categories added yet.</span>`;
+        return;
+      }
+      box.innerHTML = customCats.map(c => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16050A] border border-[#D4AF37]/30 text-xs text-[#F3E5AB]">
+          <span>${c.icon}</span> ${c.name}
+          <button type="button" onclick="deleteCustomCategory('${escAttr(c.id)}')" class="text-rose-400 font-bold">&times;</button>
+        </span>
+      `).join("");
+    }
+
     function populateAdminCategoryDropdowns() {
-      const realCats = CATEGORIES.filter(c => c.id !== "All" && c.id !== "99 Store");
+      const realCats = getAllAdminCategories().filter(c => c.id !== "All" && c.id !== "99 Store");
       const opts = realCats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
       const prodCat = document.getElementById("prodCategory");
       const subCat = document.getElementById("manageSubCatSelect");
@@ -1912,6 +2112,8 @@
       `).join("");
     };
 
+    renderCustomCategoriesManagerList();
+
     window.addSubTypeFromManager = async function () {
       const cat = document.getElementById("manageSubCatSelect").value;
       const val = document.getElementById("manageNewSubInput").value.trim();
@@ -1971,9 +2173,9 @@
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
       const statusEl = document.getElementById("prodCloudUploadStatus");
-      const remainingSlots = 5 - tempProductImages.length;
+      const remainingSlots = 10 - tempProductImages.length;
       if (remainingSlots <= 0) {
-        alert("Maximum 5 photos hi upload ho sakti hain.");
+        alert("Maximum 10 photos hi upload ho sakti hain.");
         e.target.value = "";
         return;
       }
@@ -2036,7 +2238,7 @@
       const inp = document.getElementById("prodImageUrlInput");
       const url = (inp ? inp.value : "").trim();
       if (!url) return alert("Please paste a valid image URL.");
-      if (tempProductImages.length >= 5) return alert("Maximum 5 photos allowed.");
+      if (tempProductImages.length >= 10) return alert("Maximum 10 photos allowed.");
       tempProductImages.push(url);
       tempProductImage = tempProductImages[0] || "";
       if (inp) inp.value = "";
@@ -2109,9 +2311,9 @@
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
       const statusEl = document.getElementById("festCloudUploadStatus");
-      const remainingSlots = 5 - tempFestProdImages.length;
+      const remainingSlots = 10 - tempFestProdImages.length;
       if (remainingSlots <= 0) {
-        alert("Maximum 5 photos hi upload ho sakti hain.");
+        alert("Maximum 10 photos hi upload ho sakti hain.");
         e.target.value = "";
         return;
       }
@@ -2137,7 +2339,7 @@
       const inp = document.getElementById("festProdImageUrlInput");
       const url = (inp ? inp.value : "").trim();
       if (!url) return alert("Please enter an image URL.");
-      if (tempFestProdImages.length >= 5) return alert("Maximum 5 photos allowed.");
+      if (tempFestProdImages.length >= 10) return alert("Maximum 10 photos allowed.");
       tempFestProdImages.push(url);
       if (inp) inp.value = "";
       renderFestProdImgStrip();
@@ -2147,6 +2349,9 @@
       document.getElementById("festEditProdId").value = "";
       document.getElementById("festProdFormTitle").textContent = "Festival Season / Special Product";
       document.getElementById("festProdName").value = "";
+      if (document.getElementById("festProdSizesInput")) document.getElementById("festProdSizesInput").value = "";
+      if (document.getElementById("festProdShadeName")) document.getElementById("festProdShadeName").value = "";
+      if (document.getElementById("festProdShadeColor")) document.getElementById("festProdShadeColor").value = "#B91C1C";
       document.getElementById("festProdPrice").value = "";
       document.getElementById("festProdMrp").value = "";
       document.getElementById("festProdStock").value = "15";
@@ -2164,10 +2369,15 @@
     window.editFestivalSeasonProduct = function (id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-      switchAdminTab("festprod");
+      switchAdminTab("upload");
+      switchUploadInnerMode("festival");
       document.getElementById("festEditProdId").value = p.id;
       document.getElementById("festProdFormTitle").textContent = "Edit Festival Season Product";
       document.getElementById("festProdName").value = p.name || "";
+      if (document.getElementById("festProdSizesInput")) document.getElementById("festProdSizesInput").value = Array.isArray(p.sizes) ? p.sizes.join(", ") : "";
+      const firstShade = Array.isArray(p.shades) && p.shades[0] ? p.shades[0] : null;
+      if (document.getElementById("festProdShadeName")) document.getElementById("festProdShadeName").value = firstShade ? (firstShade.name || "") : "";
+      if (document.getElementById("festProdShadeColor")) document.getElementById("festProdShadeColor").value = firstShade ? (firstShade.hex || "#B91C1C") : "#B91C1C";
       document.getElementById("festProdCategory").value = p.category || "Bridal Special";
       document.getElementById("festProdPrice").value = p.price || "";
       document.getElementById("festProdMrp").value = p.mrp || "";
@@ -2206,9 +2416,16 @@
       const seasonTag = (document.getElementById("festProdSeasonName").value || "").trim() || "Festival Special";
       const isActive = document.getElementById("festProdEnabledVal").value !== "false";
       const imgs = tempFestProdImages.length > 0 ? [...tempFestProdImages] : [];
+      const sizesRaw = (document.getElementById("festProdSizesInput")?.value || "").trim();
+      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const shadeName = (document.getElementById("festProdShadeName")?.value || "").trim();
+      const shadeHex = document.getElementById("festProdShadeColor")?.value || "#B91C1C";
+      const shades = shadeName ? [{ name: shadeName, hex: shadeHex }] : [];
 
       const payload = {
         name: document.getElementById("festProdName").value.trim(),
+        sizes,
+        shades,
         category: document.getElementById("festProdCategory").value || "Bridal Special",
         subType: `${seasonTag} Special`,
         price: Number(document.getElementById("festProdPrice").value),
@@ -2560,9 +2777,21 @@
       document.getElementById("brandPicPreviewBox").classList.remove("hidden");
     };
 
+    window.applyBrandPicFromUrl = function () {
+      const inp = document.getElementById("newBrandPicUrlInput");
+      const url = (inp ? inp.value : "").trim();
+      if (!url) return alert("Please enter a brand logo URL.");
+      tempBrandImage = url;
+      document.getElementById("brandPicPreview").src = tempBrandImage;
+      document.getElementById("brandPicPreviewBox").classList.remove("hidden");
+    };
+
     window.clearBrandPicUpload = function () {
       tempBrandImage = "";
-      document.getElementById("newBrandPicFile").value = "";
+      const fInp = document.getElementById("newBrandPicFile");
+      if (fInp) fInp.value = "";
+      const uInp = document.getElementById("newBrandPicUrlInput");
+      if (uInp) uInp.value = "";
       document.getElementById("brandPicPreviewBox").classList.add("hidden");
     };
 
@@ -2765,8 +2994,39 @@
     }
 
     function getActiveBanners() {
-      return Array.isArray(settings.banners) && settings.banners.length === 5 ? settings.banners : DEFAULT_BANNERS;
+      if (Array.isArray(settings.banners) && settings.banners.length > 0) return settings.banners;
+      settings.banners = structuredClone(DEFAULT_BANNERS);
+      return settings.banners;
     }
+
+    window.addNewBannerSlide = function () {
+      const slides = getActiveBanners();
+      const nextNum = slides.length + 1;
+      slides.push({
+        enabled: true,
+        theme: "maroon-gradient",
+        badge: "SPECIAL OFFER &bull; NEW LAUNCH",
+        title: `Special Banner ${nextNum}`,
+        subtitle: "Explore latest bridal bangles, cosmetics & festive deals",
+        btnText: "Shop Now &rarr;",
+        action: "catalog",
+        secText: "",
+        secAction: ""
+      });
+      settings.banners = slides;
+      editingSlideIndex = slides.length - 1;
+      renderAdminBannerEditor();
+    };
+
+    window.deleteCurrentBannerSlide = function () {
+      const slides = getActiveBanners();
+      if (slides.length <= 1) return alert("At least 1 banner slide is required.");
+      if (!confirm(`Delete Page ${editingSlideIndex + 1} banner?`)) return;
+      slides.splice(editingSlideIndex, 1);
+      settings.banners = slides;
+      if (editingSlideIndex >= slides.length) editingSlideIndex = slides.length - 1;
+      renderAdminBannerEditor();
+    };
 
     function syncSlideOnOffButtonUI(isEnabled) {
       const btn = document.getElementById("toggleSlideEnabledBtn");
@@ -2808,6 +3068,8 @@
       const cur = slides[editingSlideIndex];
       syncSlideOnOffButtonUI(cur.enabled !== false);
       document.getElementById("adminPreviewPageNum").textContent = editingSlideIndex + 1;
+      const totEl = document.getElementById("adminPreviewPageTotal");
+      if (totEl) totEl.textContent = slides.length;
       document.getElementById("editSlideBadge").value = cur.badge || "";
       document.getElementById("editSlideTheme").value = cur.theme || "maroon-gradient";
       document.getElementById("editSlideTitle").value = cur.title || "";
@@ -2815,7 +3077,18 @@
       document.getElementById("editSlideBtnText").value = cur.btnText || "";
       document.getElementById("editSlideAction").value = cur.action || "catalog";
       updateAdminSlidePreview();
-      renderFestivalSlotEditor();
+      loadSlimOfferInputsFromSettings();
+    };
+
+    window.moveCurrentBannerSlide = function (delta) {
+      const slides = getActiveBanners();
+      const targetIdx = editingSlideIndex + Number(delta || 0);
+      if (targetIdx < 0 || targetIdx >= slides.length) return;
+      const [moved] = slides.splice(editingSlideIndex, 1);
+      slides.splice(targetIdx, 0, moved);
+      settings.banners = slides;
+      editingSlideIndex = targetIdx;
+      renderAdminBannerEditor();
     };
 
     window.selectAdminSlideToEdit = function (idx) {
@@ -2852,6 +3125,94 @@
       `;
     };
 
+    function getSlimOfferConfig() {
+      const cur = (settings && settings.slimOfferBar && typeof settings.slimOfferBar === "object") ? settings.slimOfferBar : {};
+      return {
+        enabled: cur.enabled === true,
+        badge: cur.badge || "OFFER",
+        discountText: cur.discountText || "20% OFF",
+        message: cur.message || "Special discount on selected products",
+        scheduleText: cur.scheduleText || "",
+        targetCategory: cur.targetCategory || "All",
+        targetProductId: cur.targetProductId || "",
+        ctaText: cur.ctaText || "Shop Now &rarr;"
+      };
+    }
+
+    function populateSlimProductDropdown() {
+      const sel = document.getElementById("slimProductSelect");
+      if (!sel) return;
+      const cfg = getSlimOfferConfig();
+      const opts = [`<option value="">-- Koi Specific Product Nahi --</option>`]
+        .concat(products.map(p => `<option value="${escAttr(p.id)}">${p.name} (&#8377;${p.price})</option>`));
+      sel.innerHTML = opts.join("");
+      sel.value = cfg.targetProductId || "";
+    }
+
+    function syncSlimStripToggleButton(isOn) {
+      const btn = document.getElementById("toggleSlimStripBtn");
+      if (!btn) return;
+      if (isOn) {
+        btn.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow";
+        btn.textContent = "● ON (Visible on Store)";
+      } else {
+        btn.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-400/40";
+        btn.textContent = "○ OFF (Hidden)";
+      }
+    }
+
+    window.toggleSlimOfferStripEnabled = function () {
+      const cfg = getSlimOfferConfig();
+      cfg.enabled = !cfg.enabled;
+      settings.slimOfferBar = cfg;
+      syncSlimStripToggleButton(cfg.enabled);
+      syncSlimStripPreviewFromInputs();
+    };
+
+    window.syncSlimStripPreviewFromInputs = function () {
+      const cfg = getSlimOfferConfig();
+      cfg.badge = document.getElementById("slimBadgeInput")?.value ?? cfg.badge;
+      cfg.discountText = document.getElementById("slimDiscountInput")?.value ?? cfg.discountText;
+      cfg.scheduleText = document.getElementById("slimScheduleInput")?.value ?? cfg.scheduleText;
+      cfg.message = document.getElementById("slimMessageInput")?.value ?? cfg.message;
+      cfg.targetCategory = document.getElementById("slimCategorySelect")?.value ?? cfg.targetCategory;
+      cfg.targetProductId = document.getElementById("slimProductSelect")?.value ?? cfg.targetProductId;
+      cfg.ctaText = document.getElementById("slimCtaInput")?.value ?? cfg.ctaText;
+      settings.slimOfferBar = cfg;
+
+      const prevWrap = document.getElementById("slimStripAdminPreview");
+      if (prevWrap) prevWrap.classList.toggle("opacity-55", !cfg.enabled);
+      if (document.getElementById("slimPrevBadge")) {
+        document.getElementById("slimPrevBadge").textContent = (cfg.enabled ? "" : "OFF • ") + ((cfg.badge || "").trim() || "OFFER");
+      }
+      const msgParts = [(cfg.discountText || "").trim(), (cfg.message || "").trim()].filter(Boolean);
+      if (document.getElementById("slimPrevText")) {
+        document.getElementById("slimPrevText").textContent = msgParts.join(" • ") || "Special Discount Offer";
+      }
+      if (document.getElementById("slimPrevSched")) {
+        document.getElementById("slimPrevSched").textContent = (cfg.scheduleText || "").trim();
+      }
+    };
+
+    function loadSlimOfferInputsFromSettings() {
+      const cfg = getSlimOfferConfig();
+      syncSlimStripToggleButton(cfg.enabled);
+      if (document.getElementById("slimBadgeInput")) document.getElementById("slimBadgeInput").value = cfg.badge || "";
+      if (document.getElementById("slimDiscountInput")) document.getElementById("slimDiscountInput").value = cfg.discountText || "";
+      if (document.getElementById("slimScheduleInput")) document.getElementById("slimScheduleInput").value = cfg.scheduleText || "";
+      if (document.getElementById("slimMessageInput")) document.getElementById("slimMessageInput").value = cfg.message || "";
+      if (document.getElementById("slimCategorySelect")) document.getElementById("slimCategorySelect").value = cfg.targetCategory || "All";
+      if (document.getElementById("slimCtaInput")) document.getElementById("slimCtaInput").value = cfg.ctaText || "Shop Now &rarr;";
+      populateSlimProductDropdown();
+      syncSlimStripPreviewFromInputs();
+    }
+
+    window.saveSlimOfferStripConfig = async function () {
+      syncSlimStripPreviewFromInputs();
+      await setDoc(doc(db, "config", "storeSettings"), settings);
+      alert("Slim Offer Strip saved!");
+    };
+
     window.saveHeroBanners = async function () {
       await setDoc(doc(db, "config", "storeSettings"), settings);
       renderAdminBannerEditor();
@@ -2867,14 +3228,12 @@
 
     window.selectFestivalSlotToEdit = function (idx) {
       editingFestivalSlot = idx === 1 ? 1 : 0;
-      renderFestivalSlotEditor();
     };
 
     window.toggleCurrentFestivalSlot = function () {
       const list = getFestivalBanners();
       list[editingFestivalSlot].enabled = !list[editingFestivalSlot].enabled;
       settings.festivalBanners = list;
-      renderFestivalSlotEditor();
     };
 
     window.handleFestivalArtChange = function (artKey) {
@@ -2888,7 +3247,6 @@
       cur.btnText = art.defaultBtnText;
       cur.action = art.defaultAction;
       settings.festivalBanners = list;
-      renderFestivalSlotEditor();
     };
 
     window.handleFestivalPhotoUpload = async function (e) {
@@ -2899,14 +3257,12 @@
       list[editingFestivalSlot].customBg = compressed;
       settings.festivalBanners = list;
       e.target.value = "";
-      renderFestivalSlotEditor();
     };
 
     window.clearFestivalCustomPhoto = function () {
       const list = getFestivalBanners();
       list[editingFestivalSlot].customBg = "";
       settings.festivalBanners = list;
-      renderFestivalSlotEditor();
     };
 
     window.updateFestivalPreviewFromInputs = function () {
@@ -2995,7 +3351,6 @@
     window.saveFestivalBanners = async function () {
       settings.festivalBanners = getFestivalBanners();
       await setDoc(doc(db, "config", "storeSettings"), settings);
-      renderFestivalSlotEditor();
       alert("2 Festival Offer Banners saved!");
     };
 
@@ -3041,7 +3396,20 @@
 
       const box = document.getElementById("adminOrderList");
       if (!box) return;
-      const filteredOrders = orders.filter(o => matchesAdminOrderStatus(o, adminOrderStatusFilter));
+      const ordQ = (document.getElementById("adminOrderSearchInput")?.value || "").trim().toLowerCase();
+      const payF = document.getElementById("adminOrderPaymentFilter")?.value || "All";
+      const filteredOrders = orders.filter(o => {
+        if (!matchesAdminOrderStatus(o, adminOrderStatusFilter)) return false;
+        const pm = String(o.paymentMethod || "").toLowerCase();
+        if (payF === "UPI" && !pm.includes("upi") && !pm.includes("online")) return false;
+        if (payF === "COD" && (pm.includes("upi") || pm.includes("online") || pm.includes("manual") || pm.includes("store"))) return false;
+        if (payF === "Manual" && !pm.includes("manual") && !pm.includes("store")) return false;
+        if (ordQ) {
+          const hay = `${o.orderCode || ""} ${o.customerName || ""} ${o.customerPhone || ""} ${o.address || ""}`.toLowerCase();
+          if (!hay.includes(ordQ)) return false;
+        }
+        return true;
+      });
       if (filteredOrders.length === 0) {
         box.innerHTML = `<p class="text-xs text-rose-200/60 py-6 text-center">No orders in this status section.</p>`;
         return;
@@ -3821,10 +4189,11 @@
           ...settings,
           ...data,
           subTypes: { ...structuredClone(DEFAULT_SUBTYPES), ...(data.subTypes || {}) },
-          banners: (Array.isArray(data.banners) && data.banners.length === 5) ? data.banners : structuredClone(DEFAULT_BANNERS),
+          banners: (Array.isArray(data.banners) && data.banners.length > 0) ? data.banners : structuredClone(DEFAULT_BANNERS),
           brands: (Array.isArray(data.brands) && data.brands.length > 0) ? data.brands : structuredClone(DEFAULT_BRANDS)
         };
       }
+      applyCustomCategorySchemasFromSettings();
       applySettingsToInputs();
       populateAdminCategoryDropdowns();
     });
@@ -3832,6 +4201,7 @@
     onSnapshot(collection(db, "products"), (snapshot) => {
       products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminProducts();
+      populateSlimProductDropdown();
       updateAdminStats();
     });
 
@@ -4150,7 +4520,7 @@
     });
 
     // --- Flipkart-Style Step-by-Step Back Button Navigation ---
-    let currentAdminTabName = "upload";
+    let currentAdminTabName = "orders";
     const origSwitchAdminTab = window.switchAdminTab;
     window.switchAdminTab = function (tab, fromPop = false) {
       if (!fromPop && tab && tab !== currentAdminTabName) {
@@ -4182,7 +4552,7 @@
       origToggleNotif();
     };
 
-    try { window.history.replaceState({ adminRoot: true, adminTab: "upload" }, ""); } catch (_) {}
+    try { window.history.replaceState({ adminRoot: true, adminTab: "orders" }, ""); } catch (_) {}
 
     window.addEventListener("popstate", (ev) => {
       const openModals = [
@@ -4200,7 +4570,7 @@
           return;
         }
       }
-      const targetTab = (ev.state && ev.state.adminTab) || "upload";
+      const targetTab = (ev.state && ev.state.adminTab) || "orders";
       if (targetTab !== currentAdminTabName) {
         window.switchAdminTab(targetTab, true);
       }
