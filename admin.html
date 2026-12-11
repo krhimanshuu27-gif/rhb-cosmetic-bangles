@@ -85,6 +85,34 @@
     .emerald-luxe-gradient {
       background: linear-gradient(135deg, #0B2E26 0%, #16594A 55%, #2B7A5E 100%);
     }
+    /* Smooth Mobile Tap / Press Animation + Ripple Feedback */
+    button, a[class*="rounded-"], [onclick] {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease, filter 0.14s ease !important;
+      touch-action: manipulation;
+    }
+    button:not(:disabled):active,
+    a[class*="rounded-"]:active,
+    [onclick]:active {
+      transform: scale(0.95) !important;
+      opacity: 0.9;
+    }
+    .rhb-tap-ripple {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(212,175,55,0.45) 0%, rgba(107,20,47,0.22) 60%, transparent 100%);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: rhbRipplePop 0.42s ease-out forwards;
+      z-index: 9999;
+    }
+    @keyframes rhbRipplePop {
+      to {
+        transform: translate(-50%, -50%) scale(3.4);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -4575,6 +4603,24 @@
         window.switchAdminTab(targetTab, true);
       }
     });
+
+    // Subtle gold-maroon tap ripple feedback on buttons & interactive taps
+    (function setupAdminTapRippleFeedback() {
+      const triggerRipple = (x, y) => {
+        if (typeof x !== "number" || typeof y !== "number") return;
+        const dot = document.createElement("span");
+        dot.className = "rhb-tap-ripple";
+        dot.style.left = x + "px";
+        dot.style.top = y + "px";
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 440);
+      };
+      document.addEventListener("pointerdown", (e) => {
+        const target = e.target && e.target.closest("button, a, [onclick]");
+        if (!target || target.disabled) return;
+        triggerRipple(e.clientX, e.clientY);
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
