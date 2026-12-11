@@ -221,19 +221,19 @@
         </div>
       </div>
 
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1.5" role="tablist" aria-label="Admin Sections">
-        <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shadow shrink-0">Customer Orders</button>
-        <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">+ Upload Product</button>
-        <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" onclick="switchAdminTab('upload')" id="tabBtnUpload" class="px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0">+ Upload Product</button>
         <button type="button" onclick="switchAdminTab('festprod')" id="tabBtnFestprod" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127914; Festival Season Product</button>
-        <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
         <button type="button" onclick="switchAdminTab('brands')" id="tabBtnBrands" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127991;&#65039; Brands &amp; Logos</button>
         <button type="button" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#127912; Home Banners (5 Pages)</button>
+        <button type="button" onclick="switchAdminTab('catalog')" id="tabBtnCatalog" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Manage Catalog &amp; Types</button>
+        <button type="button" onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Customer Orders</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">Shop &amp; QR Settings</button>
         <button type="button" onclick="switchAdminTab('delivery')" id="tabBtnDelivery" class="px-4 py-2 rounded-full text-xs font-bold bg-[#240710] text-rose-100 border border-[#D4AF37]/25 shrink-0">&#128757; Delivery Boy</button>
       </div>
 
       <!-- TAB 1: Upload / Edit Product -->
-      <div id="adminTabUpload" class="hidden space-y-4">
+      <div id="adminTabUpload" class="space-y-4">
         <form onsubmit="saveProduct(event)" class="bg-[#240710] p-4 rounded-2xl border border-[#D4AF37]/30 space-y-3.5">
           <div class="flex justify-between items-center">
             <h4 id="formTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Add New Product (Flipkart-Style Catalog)</h4>
@@ -591,40 +591,92 @@
           </button>
         </div>
 
-        <!-- Dedicated Har Festival Ka Alag Banner + Custom Banner Builder & Editor -->
+        <!-- Dedicated Only 2 Festival Offer Banners (ON / OFF Only) -->
         <div class="bg-[#240710] p-4 rounded-2xl border border-amber-400/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">&#127914; Festival Offer Banners (Har Festival Alag + Custom Builder)</h4>
-              <p class="text-[11px] text-rose-200/75">Har festival ka apna alag banner alag-alag save rehta hai. Kisi bhi festival ko Edit karein ya apna naya Custom Banner banayein.</p>
+              <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">&#127914; Festival Offer Banners (Only 2 Slots &bull; ON / OFF)</h4>
+              <p class="text-[11px] text-rose-200/75">Festival aane par hi ON rakhein, baaki time OFF rakhein. Blinkit jaisa festive artwork / photo background ke saath.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="festActiveCounterPill" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[11px] font-extrabold">0 Active</span>
-              <button type="button" onclick="openCustomBannerEditor(-1)"
-                class="px-3.5 py-1.5 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shadow">
-                + Create Custom Banner
-              </button>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="selectFestivalSlotToEdit(0)" id="festSlotTab0"
+                class="px-3 py-1.5 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711]">Festival Banner 1</button>
+              <button type="button" onclick="selectFestivalSlotToEdit(1)" id="festSlotTab1"
+                class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#16050A] text-rose-200 border border-[#D4AF37]/30">Festival Banner 2</button>
             </div>
           </div>
 
-          <!-- Individual Festival Banners Grid -->
-          <div class="space-y-2">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#F3E5AB]">&#127881; All Festival Banners (Alag-Alag ON / OFF &amp; Edit)</p>
-            <div id="festivalPresetCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div class="flex items-center justify-between gap-2 bg-[#16050A] p-3 rounded-2xl border border-[#D4AF37]/25">
+            <div>
+              <p id="festSlotActiveLabel" class="text-xs font-extrabold text-white">Festival Banner 1</p>
+              <p class="text-[10px] text-rose-200/70">Default OFF rehta hai &mdash; festival time mein ON karein</p>
+            </div>
+            <button type="button" id="toggleFestBannerBtn" onclick="toggleCurrentFestivalSlot()"
+              class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 text-rose-200 border border-rose-400/40">
+              &#9675; OFF (Hidden)
+            </button>
           </div>
 
-          <!-- Custom Created Banners Grid -->
-          <div class="space-y-2 pt-2 border-t border-white/10">
-            <div class="flex items-center justify-between">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#F3E5AB]">&#10024; Custom Created Banners</p>
-              <button type="button" onclick="openCustomBannerEditor(-1)" class="text-[11px] font-bold text-amber-300 underline">+ Add Custom</button>
+          <div id="festBannerLivePreview" class="bridal-wine-gradient rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#16050A] p-3.5 rounded-2xl border border-[#D4AF37]/25">
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Festival / Season Artwork Style</label>
+              <select id="festArtSelect" onchange="handleFestivalArtChange(this.value)"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="durga_puja">&#128305; Durga Puja / Navratri</option>
+                <option value="diwali">&#129684; Diwali / Dhanteras</option>
+                <option value="teej_karwa">&#127769; Teej &amp; Karwa Chauth</option>
+                <option value="holi">&#127912; Holi Festive Rang</option>
+                <option value="feb_valentine">&#128149; Feb Valentine / Rose Special</option>
+                <option value="shaadi_bridal">&#128141; Shaadi / Bridal Season</option>
+              </select>
             </div>
-            <div id="customCreatedBannersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Ya Apni Festival Photo Upload Karein (Optional)</label>
+              <input id="festCustomPhotoFile" type="file" accept="image/*" onchange="handleFestivalPhotoUpload(event)"
+                class="w-full mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Badge Text</label>
+              <input id="festBadgeInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-rose-200/80">Offer Button Opens</label>
+              <select id="festActionSelect" onchange="updateFestivalPreviewFromInputs()"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Bridal Special">Bridal Special Collection</option>
+                <option value="Gifts & Combos">Gifts &amp; Combos</option>
+                <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
+                <option value="99 Store">&#8377;99 &amp; Under Store</option>
+                <option value="catalog">All Products Catalog</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[11px] font-semibold text-rose-200/80">Offer Title</label>
+              <input id="festTitleInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[11px] font-semibold text-rose-200/80">Offer Subtitle</label>
+              <input id="festSubtitleInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+                class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="sm:col-span-2 flex items-center justify-between gap-2">
+              <div class="flex-1">
+                <label class="text-[11px] font-semibold text-rose-200/80">Button Text</label>
+                <input id="festBtnTextInput" oninput="updateFestivalPreviewFromInputs()" type="text"
+                  class="w-full mt-1 bg-[#240710] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <button type="button" onclick="clearFestivalCustomPhoto()" id="festClearPhotoBtn"
+                class="hidden mt-5 px-3 py-2 rounded-xl bg-rose-950 text-rose-300 text-xs font-bold">Clear Custom Pic</button>
+            </div>
           </div>
 
           <button type="button" onclick="saveFestivalBanners()"
             class="w-full gold-gradient text-[#2A0711] font-extrabold py-3 rounded-xl text-xs shadow">
-            &#128190; Save All Festival &amp; Custom Banners Live
+            Save 2 Festival Banners (ON / OFF)
           </button>
         </div>
       </div>
@@ -681,7 +733,7 @@
       </div>
 
       <!-- TAB ORDERS -->
-      <div id="adminTabOrders" class="space-y-3">
+      <div id="adminTabOrders" class="hidden space-y-3">
         <div class="flex flex-wrap justify-between items-center gap-2">
           <h4 class="brand-serif text-xl font-bold text-[#F3E5AB]">Customer Orders by Status</h4>
           <span class="text-[11px] text-rose-200/70">Real-time Firestore orders</span>
@@ -902,104 +954,6 @@
       </div>
     </div>
   </main>
-
-  <!-- Edit / Create Custom Festival Banner Modal -->
-  <div id="festBannerEditorModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden border border-[#D4AF37]/45 shadow-2xl">
-      <div class="p-4 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
-        <div>
-          <h3 id="festEditorModalTitle" class="brand-serif text-xl font-bold text-[#F3E5AB]">Edit Festival Banner</h3>
-          <p class="text-[11px] text-rose-200/75">Customize badge, title, subtitle, theme, photo &amp; button action</p>
-        </div>
-        <button type="button" onclick="closeFestBannerEditorModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
-      </div>
-
-      <div class="p-4 overflow-y-auto space-y-3.5 text-xs">
-        <div id="festEditorLivePreview" class="bridal-wine-gradient rounded-2xl p-4 sm:p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden"></div>
-
-        <input type="hidden" id="festEditGroup" value="preset" />
-        <input type="hidden" id="festEditIdx" value="0" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Festival / Banner Name *</label>
-            <input id="festEdNameInput" oninput="refreshFestEditorPreview()" type="text" placeholder="e.g. Chhath Puja / Wedding Dhamaka"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Artwork / Theme Style</label>
-            <select id="festEdArtSelect" onchange="handleFestEditorArtChange(this.value)"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
-              <option value="durga_puja">&#128305; Durga Puja / Navratri</option>
-              <option value="diwali">&#129684; Diwali / Dhanteras</option>
-              <option value="teej_karwa">&#127769; Teej &amp; Karwa Chauth</option>
-              <option value="holi">&#127912; Holi Festive Rang</option>
-              <option value="feb_valentine">&#128149; Feb Valentine / Rose Special</option>
-              <option value="shaadi_bridal">&#128141; Shaadi / Bridal Season</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Top Badge Text</label>
-            <input id="festEdBadgeInput" oninput="refreshFestEditorPreview()" type="text"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Offer Button Opens</label>
-            <select id="festEdActionSelect" onchange="refreshFestEditorPreview()"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white">
-              <option value="Bridal Special">Bridal Special Collection</option>
-              <option value="Gifts & Combos">Gifts &amp; Combos</option>
-              <option value="Bangles & Chooda">Bangles &amp; Chooda</option>
-              <option value="99 Store">&#8377;99 &amp; Under Store</option>
-              <option value="Lipsticks & Gloss">Lipsticks &amp; Cosmetics</option>
-              <option value="catalog">All Products Catalog</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="text-[11px] font-semibold text-rose-200/80">Offer Main Title *</label>
-            <input id="festEdTitleInput" oninput="refreshFestEditorPreview()" type="text"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="text-[11px] font-semibold text-rose-200/80">Offer Subtitle</label>
-            <input id="festEdSubtitleInput" oninput="refreshFestEditorPreview()" type="text"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Button Text</label>
-            <input id="festEdBtnTextInput" oninput="refreshFestEditorPreview()" type="text"
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/80">Banner Image URL (Optional)</label>
-            <input id="festEdImageUrlInput" oninput="refreshFestEditorPreview()" type="url" placeholder="https://..."
-              class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-[#16050A] p-3 rounded-xl border border-[#D4AF37]/25">
-            <div>
-              <p class="text-[11px] font-bold text-[#F3E5AB]">Ya Device Se Photo Upload Karein</p>
-              <input id="festEdPhotoFile" type="file" accept="image/*" onchange="handleFestEditorPhotoUpload(event)"
-                class="mt-1 text-[11px] text-rose-200 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-bold file:bg-[#D4AF37] file:text-[#2A0711]" />
-            </div>
-            <button type="button" onclick="clearFestEditorPhoto()" id="festEdClearPhotoBtn"
-              class="hidden px-3 py-1.5 rounded-lg bg-rose-950 text-rose-300 text-[11px] font-bold">Clear Photo</button>
-          </div>
-        </div>
-
-        <label class="flex items-center gap-2 cursor-pointer pt-1">
-          <input id="festEdEnabledCheck" type="checkbox" class="w-4 h-4 accent-amber-400" />
-          <span class="font-bold text-xs text-white">Show / ON this banner on Customer Store</span>
-        </label>
-      </div>
-
-      <div class="p-4 bg-[#16050A] border-t border-[#D4AF37]/30 flex items-center justify-end gap-2">
-        <button type="button" onclick="closeFestBannerEditorModal()" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs">Cancel</button>
-        <button type="button" onclick="saveFestBannerEditorChanges()" class="px-5 py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">
-          &#10003; Save Banner
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Edit Total Revenue / Total Orders Modal -->
   <div id="statsAdjustModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
@@ -1819,10 +1773,7 @@
       const activeTabEl = document.getElementById(`adminTab${capActive}`);
       const activeBtnEl = document.getElementById(`tabBtn${capActive}`);
       if (activeTabEl) activeTabEl.classList.remove("hidden");
-      if (activeBtnEl) {
-        activeBtnEl.className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shadow shrink-0";
-        activeBtnEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      }
+      if (activeBtnEl) activeBtnEl.className = "px-4 py-2 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711] shrink-0";
       if (tab === "banners") renderAdminBannerEditor();
       if (tab === "brands") renderAdminBrands();
     };
@@ -2677,8 +2628,8 @@
         name: "&#128305; Durga Puja / Navratri",
         defaultBadge: "DURGA PUJA & NAVRATRI SPECIAL",
         defaultTitle: "Puja Pandal Glow & Chooda Offer",
-        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
-        defaultBtnText: "Explore Puja Offer \u2192",
+        defaultSubtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos &mdash; Special Puja Deals",
+        defaultBtnText: "Explore Puja Offer &rarr;",
         defaultAction: "Bridal Special",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2695,8 +2646,8 @@
         name: "&#129684; Diwali / Dhanteras",
         defaultBadge: "SHUBH DIWALI & DHANTERAS OFFER",
         defaultTitle: "Festive Diya & Bridal Dhamaka",
-        defaultSubtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
-        defaultBtnText: "Shop Diwali Offer \u2192",
+        defaultSubtitle: "Chooda Sets, Makeup Combos & &#8377;99 Steals &mdash; Celebrate With Sparkle",
+        defaultBtnText: "Shop Diwali Offer &rarr;",
         defaultAction: "Gifts & Combos",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2713,7 +2664,7 @@
         defaultBadge: "TEEJ & KARWA CHAUTH SHRINGAR",
         defaultTitle: "Bridal Chooda, Mehndi & Suhaag Edit",
         defaultSubtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
-        defaultBtnText: "Shop Shringar Offer \u2192",
+        defaultBtnText: "Shop Shringar Offer &rarr;",
         defaultAction: "Bangles & Chooda",
         theme: "maroon-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2726,9 +2677,9 @@
       holi: {
         name: "&#127912; Holi Festive Rang",
         defaultBadge: "HOLI RANG & BEAUTY OFFER",
-        defaultTitle: "Holi Glow, Lip Tints & \u20b999 Steals",
-        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under \u20b999",
-        defaultBtnText: "Explore Holi Offer \u2192",
+        defaultTitle: "Holi Glow, Lip Tints & &#8377;99 Steals",
+        defaultSubtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under &#8377;99",
+        defaultBtnText: "Explore Holi Offer &rarr;",
         defaultAction: "99 Store",
         theme: "royal-plum-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2743,7 +2694,7 @@
         defaultBadge: "FEBRUARY LOVE & GIFTING SPECIAL",
         defaultTitle: "Rose & Valentine Gift Combos",
         defaultSubtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
-        defaultBtnText: "View Gift Combos \u2192",
+        defaultBtnText: "View Gift Combos &rarr;",
         defaultAction: "Gifts & Combos",
         theme: "bridal-wine-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2757,8 +2708,8 @@
         name: "&#128141; Shaadi / Bridal Season",
         defaultBadge: "WEDDING & BRIDAL SEASON OFFER",
         defaultTitle: "Royal Dulhan Chooda & Makeup Edit",
-        defaultSubtitle: "Sizes 2.2-2.10, Kundan Sets & Bridal Combos For Wedding Season",
-        defaultBtnText: "Shop Bridal Edit \u2192",
+        defaultSubtitle: "Sizes 2.2&ndash;2.10, Kundan Sets & Bridal Combos For Wedding Season",
+        defaultBtnText: "Shop Bridal Edit &rarr;",
         defaultAction: "Bridal Special",
         theme: "heritage-gold-gradient",
         svgUrl: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -2770,90 +2721,29 @@
       }
     };
 
-    const INDIVIDUAL_FESTIVAL_PRESETS = [
+    const DEFAULT_FESTIVAL_BANNERS = [
       {
-        id: "durga_puja",
-        name: "Durga Puja / Navratri",
-        icon: "&#128305;",
+        slot: 1,
         enabled: false,
         artKey: "durga_puja",
         customBg: "",
         badge: "DURGA PUJA & NAVRATRI SPECIAL",
         title: "Puja Pandal Glow & Chooda Offer",
-        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos - Special Puja Deals",
-        btnText: "Explore Puja Offer \u2192",
+        subtitle: "Bridal Bangles, Kajal, Sindoor & Festive Combos &mdash; Special Puja Deals",
+        btnText: "Explore Puja Offer &rarr;",
         action: "Bridal Special"
       },
       {
-        id: "diwali",
-        name: "Diwali / Dhanteras",
-        icon: "&#129684;",
+        slot: 2,
         enabled: false,
         artKey: "diwali",
         customBg: "",
         badge: "SHUBH DIWALI & DHANTERAS OFFER",
         title: "Festive Diya & Bridal Dhamaka",
-        subtitle: "Chooda Sets, Makeup Combos & \u20b999 Steals - Celebrate With Sparkle",
-        btnText: "Shop Diwali Offer \u2192",
+        subtitle: "Chooda Sets, Makeup Combos & &#8377;99 Steals &mdash; Celebrate With Sparkle",
+        btnText: "Shop Diwali Offer &rarr;",
         action: "Gifts & Combos"
-      },
-      {
-        id: "teej_karwa",
-        name: "Teej & Karwa Chauth",
-        icon: "&#127769;",
-        enabled: false,
-        artKey: "teej_karwa",
-        customBg: "",
-        badge: "TEEJ & KARWA CHAUTH SHRINGAR",
-        title: "Bridal Chooda, Mehndi & Suhaag Edit",
-        subtitle: "Maroon/Red Bangles, Maang Tikka & Glow Essentials For Your Special Day",
-        btnText: "Shop Shringar Offer \u2192",
-        action: "Bangles & Chooda"
-      },
-      {
-        id: "holi",
-        name: "Holi Festive Rang",
-        icon: "&#127912;",
-        enabled: false,
-        artKey: "holi",
-        customBg: "",
-        badge: "HOLI RANG & BEAUTY OFFER",
-        title: "Holi Glow, Lip Tints & \u20b999 Steals",
-        subtitle: "Skin Care, Waterproof Kajal, Gloss & Festive Deals Under \u20b999",
-        btnText: "Explore Holi Offer \u2192",
-        action: "99 Store"
-      },
-      {
-        id: "feb_valentine",
-        name: "Feb Valentine / Rose Special",
-        icon: "&#128149;",
-        enabled: false,
-        artKey: "feb_valentine",
-        customBg: "",
-        badge: "FEBRUARY LOVE & GIFTING SPECIAL",
-        title: "Rose & Valentine Gift Combos",
-        subtitle: "Lipsticks, Perfumes, Earrings & Ready-to-Gift Hampers This February",
-        btnText: "View Gift Combos \u2192",
-        action: "Gifts & Combos"
-      },
-      {
-        id: "shaadi_bridal",
-        name: "Shaadi / Bridal Season",
-        icon: "&#128141;",
-        enabled: false,
-        artKey: "shaadi_bridal",
-        customBg: "",
-        badge: "WEDDING & BRIDAL SEASON OFFER",
-        title: "Royal Dulhan Chooda & Makeup Edit",
-        subtitle: "Sizes 2.2-2.10, Kundan Sets & Bridal Combos For Wedding Season",
-        btnText: "Shop Bridal Edit \u2192",
-        action: "Bridal Special"
       }
-    ];
-
-    const DEFAULT_FESTIVAL_BANNERS = [
-      { ...INDIVIDUAL_FESTIVAL_PRESETS[0], slot: 1 },
-      { ...INDIVIDUAL_FESTIVAL_PRESETS[1], slot: 2 }
     ];
 
     function resolveBannerArtworkUrl(bannerObj) {
@@ -2863,61 +2753,15 @@
       return art ? art.svgUrl : "";
     }
 
-    let currentFestEditorCustomBg = "";
+    let editingFestivalSlot = 0;
 
-    function getFestivalPresetList() {
-      const savedList = Array.isArray(settings.festivalPresets) ? settings.festivalPresets : [];
-      const legacyActive = Array.isArray(settings.festivalBanners) ? settings.festivalBanners : [];
-      return INDIVIDUAL_FESTIVAL_PRESETS.map(def => {
-        const fromSaved = savedList.find(x => x && (x.id === def.id || x.artKey === def.artKey));
-        if (fromSaved) return { ...def, ...fromSaved };
-        const fromLegacy = legacyActive.find(x => x && x.artKey === def.artKey);
-        if (fromLegacy) {
-          return {
-            ...def,
-            enabled: fromLegacy.enabled === true,
-            badge: fromLegacy.badge || def.badge,
-            title: fromLegacy.title || def.title,
-            subtitle: fromLegacy.subtitle || def.subtitle,
-            btnText: fromLegacy.btnText || def.btnText,
-            action: fromLegacy.action || def.action,
-            customBg: fromLegacy.customBg || ""
-          };
-        }
-        return { ...def };
+    function getFestivalBanners() {
+      const saved = Array.isArray(settings.festivalBanners) ? settings.festivalBanners : [];
+      return [0, 1].map(i => {
+        const base = DEFAULT_FESTIVAL_BANNERS[i];
+        const cur = saved[i] || {};
+        return { ...base, ...cur, slot: i + 1, enabled: cur.enabled === true };
       });
-    }
-
-    function getCustomFestivalBannersList() {
-      return Array.isArray(settings.customFestivalBanners) ? settings.customFestivalBanners : [];
-    }
-
-    function syncCombinedFestivalBannersForStore() {
-      const presets = getFestivalPresetList();
-      const customs = getCustomFestivalBannersList();
-      settings.festivalPresets = presets;
-      settings.customFestivalBanners = customs;
-
-      const enabledItems = [
-        ...presets.filter(p => p.enabled),
-        ...customs.filter(c => c.enabled)
-      ].map((item, idx) => {
-        const art = (item.artKey && FESTIVAL_ARTWORKS[item.artKey]) || FESTIVAL_ARTWORKS.durga_puja;
-        return {
-          slot: idx + 1,
-          enabled: true,
-          artKey: item.artKey || "durga_puja",
-          theme: art.theme || "bridal-wine-gradient",
-          customBg: item.customBg || "",
-          badge: item.badge || "",
-          title: item.title || item.name || "",
-          subtitle: item.subtitle || "",
-          btnText: item.btnText || "Explore Offer \u2192",
-          action: item.action || "Bridal Special"
-        };
-      });
-
-      settings.festivalBanners = enabledItems;
     }
 
     function getActiveBanners() {
@@ -3021,216 +2865,71 @@
       renderAdminBannerEditor();
     };
 
-    function renderFestivalCardMarkup(item, group, idx) {
-      const art = (item.artKey && FESTIVAL_ARTWORKS[item.artKey]) || FESTIVAL_ARTWORKS.durga_puja;
-      const bgUrl = resolveBannerArtworkUrl(item);
-      const bgStyle = bgUrl
-        ? `style="background-image:linear-gradient(180deg, rgba(22,5,10,0.45) 0%, rgba(22,5,10,0.74) 100%), url('${bgUrl.replace(/'/g, "%27")}');background-size:cover;background-position:center;"`
-        : "";
-      const toggleFn = group === "preset" ? `togglePresetFestivalBanner(${idx})` : `toggleCustomFestivalBanner(${idx})`;
-      const editFn = group === "preset" ? `openPresetBannerEditor(${idx})` : `openCustomBannerEditor(${idx})`;
-
-      return `
-        <div class="bg-[#16050A] border ${item.enabled ? "border-amber-400" : "border-[#D4AF37]/25"} rounded-2xl p-3 space-y-2.5">
-          <div ${bgStyle} class="${art.theme || "bridal-wine-gradient"} rounded-xl p-3.5 text-center text-white border border-white/15 relative overflow-hidden ${item.enabled ? "" : "opacity-80"}">
-            <div class="relative z-10">
-              <span class="inline-block bg-black/40 border border-[#F3E5AB]/35 text-[#F3E5AB] text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full">
-                ${item.badge || ""}
-              </span>
-              <h5 class="brand-serif text-lg sm:text-xl font-bold mt-1.5 text-white leading-snug drop-shadow">
-                ${item.title || item.name || ""}
-              </h5>
-              <p class="text-[11px] text-rose-100/90 mt-0.5 line-clamp-2 drop-shadow">
-                ${item.subtitle || ""}
-              </p>
-              <span class="inline-block mt-2 gold-gradient text-[#2A0711] font-extrabold text-[10px] px-3 py-1 rounded-full">
-                ${item.btnText || "Explore Offer &rarr;"}
-              </span>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-white truncate">${item.icon ? item.icon + " " : ""}${item.name || item.title}</p>
-              <p class="text-[10px] ${item.enabled ? "text-emerald-400 font-bold" : "text-rose-200/60"}">
-                ${item.enabled ? "&#9679; ON (Live on Store)" : "&#9675; OFF (Hidden)"}
-              </p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="${editFn}"
-                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#F3E5AB] border border-[#D4AF37]/30 text-[11px] font-bold">
-                &#9998; Edit
-              </button>
-              <button type="button" onclick="${toggleFn}"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${item.enabled ? "bg-emerald-600 text-white" : "bg-rose-950 text-rose-200 border border-rose-400/40"}">
-                ${item.enabled ? "ON" : "OFF"}
-              </button>
-              ${group === "custom" ? `
-                <button type="button" onclick="deleteCustomFestivalBanner(${idx})"
-                  class="px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 text-[11px] font-bold">Del</button>
-              ` : ""}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderFestivalSlotEditor() {
-      const presets = getFestivalPresetList();
-      const customs = getCustomFestivalBannersList();
-      const activeCnt = presets.filter(p => p.enabled).length + customs.filter(c => c.enabled).length;
-      const pill = document.getElementById("festActiveCounterPill");
-      if (pill) pill.textContent = `${activeCnt} Active`;
-
-      const presetGrid = document.getElementById("festivalPresetCardsGrid");
-      if (presetGrid) {
-        presetGrid.innerHTML = presets.map((p, idx) => renderFestivalCardMarkup(p, "preset", idx)).join("");
-      }
-
-      const customGrid = document.getElementById("customCreatedBannersGrid");
-      if (customGrid) {
-        if (customs.length === 0) {
-          customGrid.innerHTML = `<div class="col-span-full bg-[#16050A] border border-dashed border-[#D4AF37]/25 rounded-2xl p-5 text-center text-xs text-rose-200/70">
-            Abhi koi custom banner nahi bana hai. <b>+ Create Custom Banner</b> par click karke apna custom offer banner banayein.
-          </div>`;
-        } else {
-          customGrid.innerHTML = customs.map((c, idx) => renderFestivalCardMarkup(c, "custom", idx)).join("");
-        }
-      }
-    }
-
-    window.togglePresetFestivalBanner = async function (idx) {
-      const presets = getFestivalPresetList();
-      if (!presets[idx]) return;
-      presets[idx].enabled = !presets[idx].enabled;
-      settings.festivalPresets = presets;
-      syncCombinedFestivalBannersForStore();
+    window.selectFestivalSlotToEdit = function (idx) {
+      editingFestivalSlot = idx === 1 ? 1 : 0;
       renderFestivalSlotEditor();
-      await setDoc(doc(db, "config", "storeSettings"), settings);
     };
 
-    window.toggleCustomFestivalBanner = async function (idx) {
-      const customs = getCustomFestivalBannersList();
-      if (!customs[idx]) return;
-      customs[idx].enabled = !customs[idx].enabled;
-      settings.customFestivalBanners = customs;
-      syncCombinedFestivalBannersForStore();
+    window.toggleCurrentFestivalSlot = function () {
+      const list = getFestivalBanners();
+      list[editingFestivalSlot].enabled = !list[editingFestivalSlot].enabled;
+      settings.festivalBanners = list;
       renderFestivalSlotEditor();
-      await setDoc(doc(db, "config", "storeSettings"), settings);
     };
 
-    window.deleteCustomFestivalBanner = async function (idx) {
-      if (!confirm("Delete this custom banner?")) return;
-      const customs = getCustomFestivalBannersList();
-      customs.splice(idx, 1);
-      settings.customFestivalBanners = customs;
-      syncCombinedFestivalBannersForStore();
-      renderFestivalSlotEditor();
-      await setDoc(doc(db, "config", "storeSettings"), settings);
-    };
-
-    function openFestEditorWithData(group, idx, item) {
-      document.getElementById("festEditGroup").value = group;
-      document.getElementById("festEditIdx").value = String(idx);
-      document.getElementById("festEditorModalTitle").textContent =
-        idx < 0 ? "Create Custom Banner" : `Edit Banner: ${item.name || item.title || ""}`;
-      document.getElementById("festEdNameInput").value = item.name || "";
-      document.getElementById("festEdArtSelect").value = item.artKey || "durga_puja";
-      document.getElementById("festEdBadgeInput").value = item.badge || "";
-      document.getElementById("festEdTitleInput").value = item.title || "";
-      document.getElementById("festEdSubtitleInput").value = item.subtitle || "";
-      document.getElementById("festEdBtnTextInput").value = item.btnText || "Explore Offer \u2192";
-      document.getElementById("festEdActionSelect").value = item.action || "Bridal Special";
-      currentFestEditorCustomBg = item.customBg || "";
-      document.getElementById("festEdImageUrlInput").value = currentFestEditorCustomBg.startsWith("http") ? currentFestEditorCustomBg : "";
-      document.getElementById("festEdEnabledCheck").checked = Boolean(item.enabled);
-      const fileInp = document.getElementById("festEdPhotoFile");
-      if (fileInp) fileInp.value = "";
-      refreshFestEditorPreview();
-
-      const modal = document.getElementById("festBannerEditorModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    window.openPresetBannerEditor = function (idx) {
-      const presets = getFestivalPresetList();
-      if (!presets[idx]) return;
-      openFestEditorWithData("preset", idx, presets[idx]);
-    };
-
-    window.openCustomBannerEditor = function (idx) {
-      const customs = getCustomFestivalBannersList();
-      const item = idx >= 0 && customs[idx] ? customs[idx] : {
-        name: "Custom Festive Offer",
-        icon: "&#10024;",
-        enabled: true,
-        artKey: "shaadi_bridal",
-        customBg: "",
-        badge: "SPECIAL STORE OFFER",
-        title: "Festive Bangles & Beauty Dhamaka",
-        subtitle: "Flat discounts on bridal chooda, lipsticks & gift combos",
-        btnText: "Shop Offer \u2192",
-        action: "Bridal Special"
-      };
-      openFestEditorWithData("custom", idx, item);
-    };
-
-    window.closeFestBannerEditorModal = function () {
-      const modal = document.getElementById("festBannerEditorModal");
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
-    };
-
-    window.handleFestEditorArtChange = function (artKey) {
+    window.handleFestivalArtChange = function (artKey) {
+      const list = getFestivalBanners();
+      const cur = list[editingFestivalSlot];
       const art = FESTIVAL_ARTWORKS[artKey] || FESTIVAL_ARTWORKS.durga_puja;
-      if (document.getElementById("festEditGroup").value === "custom") {
-        document.getElementById("festEdBadgeInput").value = art.defaultBadge;
-        document.getElementById("festEdTitleInput").value = art.defaultTitle;
-        document.getElementById("festEdSubtitleInput").value = art.defaultSubtitle;
-        document.getElementById("festEdBtnTextInput").value = art.defaultBtnText;
-        document.getElementById("festEdActionSelect").value = art.defaultAction;
-      }
-      refreshFestEditorPreview();
+      cur.artKey = artKey;
+      cur.badge = art.defaultBadge;
+      cur.title = art.defaultTitle;
+      cur.subtitle = art.defaultSubtitle;
+      cur.btnText = art.defaultBtnText;
+      cur.action = art.defaultAction;
+      settings.festivalBanners = list;
+      renderFestivalSlotEditor();
     };
 
-    window.handleFestEditorPhotoUpload = async function (e) {
+    window.handleFestivalPhotoUpload = async function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      currentFestEditorCustomBg = await compressImage(file, 800, 0.75);
-      document.getElementById("festEdImageUrlInput").value = "";
+      const compressed = await compressImage(file, 800, 0.75);
+      const list = getFestivalBanners();
+      list[editingFestivalSlot].customBg = compressed;
+      settings.festivalBanners = list;
       e.target.value = "";
-      refreshFestEditorPreview();
+      renderFestivalSlotEditor();
     };
 
-    window.clearFestEditorPhoto = function () {
-      currentFestEditorCustomBg = "";
-      document.getElementById("festEdImageUrlInput").value = "";
-      const fileInp = document.getElementById("festEdPhotoFile");
-      if (fileInp) fileInp.value = "";
-      refreshFestEditorPreview();
+    window.clearFestivalCustomPhoto = function () {
+      const list = getFestivalBanners();
+      list[editingFestivalSlot].customBg = "";
+      settings.festivalBanners = list;
+      renderFestivalSlotEditor();
     };
 
-    window.refreshFestEditorPreview = function () {
-      const artKey = document.getElementById("festEdArtSelect")?.value || "durga_puja";
-      const art = FESTIVAL_ARTWORKS[artKey] || FESTIVAL_ARTWORKS.durga_puja;
-      const badge = document.getElementById("festEdBadgeInput")?.value || "";
-      const title = document.getElementById("festEdTitleInput")?.value || "";
-      const subtitle = document.getElementById("festEdSubtitleInput")?.value || "";
-      const btnText = document.getElementById("festEdBtnTextInput")?.value || "Explore Offer \u2192";
-      const urlVal = (document.getElementById("festEdImageUrlInput")?.value || "").trim();
-      const effectiveBg = urlVal || currentFestEditorCustomBg || art.svgUrl;
+    window.updateFestivalPreviewFromInputs = function () {
+      const list = getFestivalBanners();
+      const cur = list[editingFestivalSlot];
+      cur.artKey = document.getElementById("festArtSelect")?.value || cur.artKey || "durga_puja";
+      cur.badge = document.getElementById("festBadgeInput")?.value || "";
+      cur.title = document.getElementById("festTitleInput")?.value || "";
+      cur.subtitle = document.getElementById("festSubtitleInput")?.value || "";
+      cur.btnText = document.getElementById("festBtnTextInput")?.value || "";
+      cur.action = document.getElementById("festActionSelect")?.value || "Bridal Special";
+      settings.festivalBanners = list;
+      renderFestivalSlotPreviewOnly(cur);
+    };
 
-      const clrBtn = document.getElementById("festEdClearPhotoBtn");
-      if (clrBtn) clrBtn.classList.toggle("hidden", !(urlVal || currentFestEditorCustomBg));
-
-      const prevEl = document.getElementById("festEditorLivePreview");
-      if (!prevEl) return;
-      prevEl.className = `${art.theme || "bridal-wine-gradient"} rounded-2xl p-4 sm:p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden`;
-      if (effectiveBg) {
-        prevEl.style.backgroundImage = `linear-gradient(180deg, rgba(22,5,10,0.45) 0%, rgba(22,5,10,0.74) 100%), url("${effectiveBg}")`;
+    function renderFestivalSlotPreviewOnly(cur) {
+      const prevEl = document.getElementById("festBannerLivePreview");
+      if (!prevEl || !cur) return;
+      const art = (cur.artKey && FESTIVAL_ARTWORKS[cur.artKey]) || FESTIVAL_ARTWORKS.durga_puja;
+      const bgUrl = resolveBannerArtworkUrl(cur);
+      prevEl.className = `${art.theme || "bridal-wine-gradient"} rounded-3xl p-5 text-center text-white border border-[#D4AF37]/40 shadow-lg relative overflow-hidden ${cur.enabled ? "" : "opacity-60"}`;
+      if (bgUrl) {
+        prevEl.style.backgroundImage = `linear-gradient(180deg, rgba(22,5,10,0.45) 0%, rgba(22,5,10,0.72) 100%), url("${bgUrl}")`;
         prevEl.style.backgroundSize = "cover";
         prevEl.style.backgroundPosition = "center";
       } else {
@@ -3239,66 +2938,65 @@
       prevEl.innerHTML = `
         <div class="relative z-10">
           <div class="inline-block bg-black/35 border border-[#F3E5AB]/40 text-[#F3E5AB] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
-            ${badge || "FESTIVAL OFFER"}
+            ${cur.enabled ? "ON (LIVE)" : "OFF (HIDDEN)"} &bull; ${cur.badge || ""}
           </div>
-          <h4 class="brand-serif text-2xl sm:text-3xl font-bold mt-2 text-white drop-shadow">
-            ${title || "Offer Heading"}
-          </h4>
+          <h3 class="brand-serif text-2xl sm:text-3xl font-bold mt-2.5 text-white drop-shadow">
+            ${cur.title || "Festival Offer Title"}
+          </h3>
           <p class="text-xs text-rose-100 max-w-md mx-auto mt-1 drop-shadow">
-            ${subtitle || ""}
+            ${cur.subtitle || ""}
           </p>
-          <div class="mt-3 inline-block gold-gradient text-[#2A0711] font-extrabold text-xs px-4 py-1.5 rounded-full">
-            ${btnText}
+          <div class="mt-3.5 inline-block gold-gradient text-[#2A0711] font-extrabold text-xs px-4 py-2 rounded-full">
+            ${cur.btnText || "Explore Offer &rarr;"}
           </div>
         </div>
       `;
-    };
+    }
 
-    window.saveFestBannerEditorChanges = async function () {
-      const group = document.getElementById("festEditGroup").value;
-      const idx = Number(document.getElementById("festEditIdx").value);
-      const urlVal = (document.getElementById("festEdImageUrlInput")?.value || "").trim();
-      const finalBg = urlVal || currentFestEditorCustomBg || "";
+    function renderFestivalSlotEditor() {
+      const list = getFestivalBanners();
+      const cur = list[editingFestivalSlot] || list[0];
+      const t0 = document.getElementById("festSlotTab0");
+      const t1 = document.getElementById("festSlotTab1");
+      if (t0 && t1) {
+        t0.className = editingFestivalSlot === 0
+          ? "px-3 py-1.5 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711]"
+          : "px-3 py-1.5 rounded-full text-xs font-bold bg-[#16050A] text-rose-200 border border-[#D4AF37]/30";
+        t1.className = editingFestivalSlot === 1
+          ? "px-3 py-1.5 rounded-full text-xs font-extrabold gold-gradient text-[#2A0711]"
+          : "px-3 py-1.5 rounded-full text-xs font-bold bg-[#16050A] text-rose-200 border border-[#D4AF37]/30";
+      }
+      const lbl = document.getElementById("festSlotActiveLabel");
+      if (lbl) lbl.textContent = `Festival Banner ${editingFestivalSlot + 1}`;
 
-      const presets = getFestivalPresetList();
-      const customs = getCustomFestivalBannersList();
-
-      const updated = {
-        id: group === "preset" ? (presets[idx]?.id || `fest_${idx}`) : (customs[idx]?.id || `custom_${Date.now()}`),
-        icon: group === "preset" ? (presets[idx]?.icon || "&#127881;") : "&#10024;",
-        name: (document.getElementById("festEdNameInput").value || "Festival Banner").trim(),
-        artKey: document.getElementById("festEdArtSelect").value || "durga_puja",
-        badge: document.getElementById("festEdBadgeInput").value.trim(),
-        title: document.getElementById("festEdTitleInput").value.trim(),
-        subtitle: document.getElementById("festEdSubtitleInput").value.trim(),
-        btnText: document.getElementById("festEdBtnTextInput").value.trim() || "Explore Offer \u2192",
-        action: document.getElementById("festEdActionSelect").value || "Bridal Special",
-        customBg: finalBg,
-        enabled: document.getElementById("festEdEnabledCheck").checked
-      };
-
-      if (group === "preset" && presets[idx]) {
-        presets[idx] = updated;
-        settings.festivalPresets = presets;
-      } else if (idx >= 0 && customs[idx]) {
-        customs[idx] = updated;
-        settings.customFestivalBanners = customs;
-      } else {
-        customs.unshift(updated);
-        settings.customFestivalBanners = customs;
+      const tgl = document.getElementById("toggleFestBannerBtn");
+      if (tgl) {
+        if (cur.enabled) {
+          tgl.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow";
+          tgl.textContent = "● ON (Visible on Store)";
+        } else {
+          tgl.className = "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-400/40";
+          tgl.textContent = "○ OFF (Hidden)";
+        }
       }
 
-      syncCombinedFestivalBannersForStore();
-      closeFestBannerEditorModal();
-      renderFestivalSlotEditor();
-      await setDoc(doc(db, "config", "storeSettings"), settings);
-    };
+      if (document.getElementById("festArtSelect")) document.getElementById("festArtSelect").value = cur.artKey || "durga_puja";
+      if (document.getElementById("festBadgeInput")) document.getElementById("festBadgeInput").value = cur.badge || "";
+      if (document.getElementById("festTitleInput")) document.getElementById("festTitleInput").value = cur.title || "";
+      if (document.getElementById("festSubtitleInput")) document.getElementById("festSubtitleInput").value = cur.subtitle || "";
+      if (document.getElementById("festBtnTextInput")) document.getElementById("festBtnTextInput").value = cur.btnText || "";
+      if (document.getElementById("festActionSelect")) document.getElementById("festActionSelect").value = cur.action || "Bridal Special";
+      const clrBtn = document.getElementById("festClearPhotoBtn");
+      if (clrBtn) clrBtn.classList.toggle("hidden", !cur.customBg);
+
+      renderFestivalSlotPreviewOnly(cur);
+    }
 
     window.saveFestivalBanners = async function () {
-      syncCombinedFestivalBannersForStore();
+      settings.festivalBanners = getFestivalBanners();
       await setDoc(doc(db, "config", "storeSettings"), settings);
       renderFestivalSlotEditor();
-      alert("All Festival & Custom Banners saved live!");
+      alert("2 Festival Offer Banners saved!");
     };
 
     window.openOrdersWithFilter = function (statusKey) {
@@ -3768,7 +3466,7 @@
       w.document.write(`<!DOCTYPE html><html><head><title>Invoice ${ord.orderCode || ""}</title>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
         <style>body{font-family:'Plus Jakarta Sans',sans-serif;padding:16px;background:#fff;}</style></head>
-        <body>${invoiceInner}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/scr" + "ipt></body></html>`);
+        <body>${invoiceInner}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
       w.document.close();
     }
 
@@ -4452,7 +4150,7 @@
     });
 
     // --- Flipkart-Style Step-by-Step Back Button Navigation ---
-    let currentAdminTabName = "orders";
+    let currentAdminTabName = "upload";
     const origSwitchAdminTab = window.switchAdminTab;
     window.switchAdminTab = function (tab, fromPop = false) {
       if (!fromPop && tab && tab !== currentAdminTabName) {
@@ -4483,16 +4181,11 @@
       if (wasHidden) pushAdminModalHistory("notifDrawer");
       origToggleNotif();
     };
-    const origOpenPresetEd = window.openPresetBannerEditor;
-    window.openPresetBannerEditor = function (idx) { pushAdminModalHistory("festEditor"); origOpenPresetEd(idx); };
-    const origOpenCustomEd = window.openCustomBannerEditor;
-    window.openCustomBannerEditor = function (idx) { pushAdminModalHistory("festEditor"); origOpenCustomEd(idx); };
 
-    try { window.history.replaceState({ adminRoot: true, adminTab: "orders" }, ""); } catch (_) {}
+    try { window.history.replaceState({ adminRoot: true, adminTab: "upload" }, ""); } catch (_) {}
 
     window.addEventListener("popstate", (ev) => {
       const openModals = [
-        { id: "festBannerEditorModal", close: closeFestBannerEditorModal },
         { id: "paymentScreenshotModal", close: closePaymentScreenshotModal },
         { id: "adminInvoiceModal", close: closeAdminInvoiceModal },
         { id: "orderItemDetailModal", close: closeOrderItemModal },
@@ -4507,7 +4200,7 @@
           return;
         }
       }
-      const targetTab = (ev.state && ev.state.adminTab) || "orders";
+      const targetTab = (ev.state && ev.state.adminTab) || "upload";
       if (targetTab !== currentAdminTabName) {
         window.switchAdminTab(targetTab, true);
       }
