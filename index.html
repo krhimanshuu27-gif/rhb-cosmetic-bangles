@@ -132,12 +132,55 @@
         opacity: 0;
       }
     }
+    /* Translucent Floating Bottom Dock + Active Glass Pill */
+    .rhb-bottom-dock {
+      background: rgba(252, 249, 246, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 28px rgba(36, 16, 22, 0.14);
+    }
+    .rhb-dock-btn {
+      position: relative;
+      z-index: 1;
+      border-radius: 9999px;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, background-color 0.16s ease !important;
+    }
+    .rhb-dock-btn.is-active {
+      background: rgba(107, 20, 47, 0.14);
+      color: #6B142F !important;
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+    .rhb-dock-btn:not(.is-active) {
+      color: #57534e;
+    }
+    /* Translucent Top Header Section (RHB Branding down to Offer Strip) */
+    .rhb-top-glass {
+      background: rgba(252, 249, 246, 0.70);
+      backdrop-filter: blur(16px) saturate(155%);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+    }
+    .rhb-top-glass > div:nth-child(2) {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .rhb-top-glass #subCategoryBar {
+      background: rgba(251, 244, 233, 0.65) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .rhb-top-glass #slimOfferStripBar {
+      background: rgba(59, 9, 24, 0.84) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
   </style>
 </head>
 <body class="pb-24 min-h-screen flex flex-col">
 
   <!-- Luxury Centered Header (No Admin Button on Customer Store) -->
-  <header class="sticky top-0 z-40 bg-[#FCF9F6]/95 backdrop-blur-md border-b border-[#E8D8C8] shadow-xs">
+  <header class="sticky top-0 z-40 rhb-top-glass border-b border-[#E8D8C8]/75 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5">
       <div class="relative flex items-center justify-center">
         <button type="button" onclick="installRhbApp()" id="topLeftInstallBtn" title="Install RHB Store App"
@@ -325,29 +368,29 @@
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
   </button>
 
-  <!-- Fixed Bottom Mobile Navigation -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8D8C8] px-2 py-1.5 shadow-lg">
-    <div class="max-w-xl mx-auto grid grid-cols-5 items-center text-center">
-      <button onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-[#6B142F]">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg>
+  <!-- Fixed Translucent Floating Bottom Navigation -->
+  <nav class="fixed bottom-2.5 inset-x-0 z-40 px-3 pointer-events-none">
+    <div class="rhb-bottom-dock max-w-xl mx-auto rounded-full grid grid-cols-5 items-center text-center p-1 pointer-events-auto">
+      <button type="button" data-dock-tab="home" onclick="setActiveDockTab('home'); resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="rhb-dock-btn is-active flex flex-col items-center py-1.5 px-1">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg>
         <span data-i18n="navHome" class="text-[10px] font-bold mt-0.5">Home</span>
       </button>
-      <button onclick="openCategoryDrawer()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <button type="button" data-dock-tab="categories" onclick="setActiveDockTab('categories'); openCategoryDrawer()" class="rhb-dock-btn flex flex-col items-center py-1.5 px-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span data-i18n="navCategories" class="text-[10px] font-semibold mt-0.5">Categories</span>
       </button>
-      <button onclick="openAccountModal()" class="relative flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
-        <span id="accountLoggedDot" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <button type="button" data-dock-tab="account" onclick="setActiveDockTab('account'); openAccountModal()" class="rhb-dock-btn relative flex flex-col items-center py-1.5 px-1">
+        <span id="accountLoggedDot" class="hidden absolute top-1 right-3.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
         <span id="navAccountLabel" data-i18n="navAccount" class="text-[10px] font-semibold mt-0.5">Account</span>
       </button>
-      <button onclick="openTrackModal()" class="flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+      <button type="button" data-dock-tab="track" onclick="setActiveDockTab('track'); openTrackModal()" class="rhb-dock-btn flex flex-col items-center py-1.5 px-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
         <span data-i18n="navTrack" class="text-[10px] font-semibold mt-0.5">Track Order</span>
       </button>
-      <button onclick="openCart()" class="relative flex flex-col items-center py-1 text-stone-600 hover:text-[#6B142F]">
-        <span id="cartCountBottom" class="absolute top-0.5 right-4 bg-[#6B142F] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <button type="button" data-dock-tab="bag" onclick="setActiveDockTab('bag'); openCart()" class="rhb-dock-btn relative flex flex-col items-center py-1.5 px-1">
+        <span id="cartCountBottom" class="absolute top-0.5 right-3 bg-[#6B142F] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
         <span data-i18n="navBag" class="text-[10px] font-semibold mt-0.5">Bag</span>
       </button>
     </div>
@@ -4662,6 +4705,13 @@
         triggerRipple(e.clientX, e.clientY);
       }, { passive: true });
     })();
+
+    window.setActiveDockTab = function (tabKey) {
+      document.querySelectorAll(".rhb-dock-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-dock-tab") === tabKey;
+        btn.classList.toggle("is-active", isMatch);
+      });
+    };
   </script>
 </body>
 </html>
