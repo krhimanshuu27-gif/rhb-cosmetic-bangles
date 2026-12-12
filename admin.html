@@ -3274,6 +3274,7 @@
       await updateDoc(doc(db, "products", prodId), { stock: nextStock });
     };
 
+    window.renderAdminProducts = renderAdminProducts;
     function renderAdminProducts() {
       const cntEl = document.getElementById("adminProdCount");
       const listEl = document.getElementById("adminProductList");
@@ -4022,6 +4023,7 @@
       return st === filterKey;
     }
 
+    window.renderAdminOrders = renderAdminOrders;
     function renderAdminOrders() {
       const tabsBar = document.getElementById("adminOrderStatusTabs");
       if (tabsBar) {
