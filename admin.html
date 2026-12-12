@@ -113,6 +113,27 @@
         opacity: 0;
       }
     }
+    /* Advanced Hue Range Slider */
+    input[type="range"].rhb-hue-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+      outline: none;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    input[type="range"].rhb-hue-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2.5px solid #2A0711;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -372,13 +393,27 @@
               <input id="prodSizesInput" type="text" placeholder="2.2, 2.4, 2.6, 2.8" class="w-full bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-3 py-1.5 text-xs text-white" />
             </div>
 
-            <div id="adminShadeVariantBox" class="space-y-1.5">
-              <label id="prodShadesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Color / Shade Swatches</label>
-              <div class="flex flex-wrap gap-2 items-center">
-                <input id="shadeColorPicker" type="color" value="#B91C1C" class="w-8 h-8 rounded cursor-pointer bg-transparent" />
-                <input id="shadeNameInput" type="text" placeholder="Shade Name (e.g. Ruby Red)" class="flex-1 min-w-[140px] bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-                <button type="button" onclick="addAdminShade()" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-bold">+ Add Shade</button>
+            <div id="adminShadeVariantBox" class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label id="prodShadesLabel" class="text-[11px] font-semibold text-rose-200/85 block">Color / Shade Swatches</label>
+                <span id="shadeAutoStatusHint" class="text-[10px] font-bold text-emerald-300">&#10024; Auto-Color Active</span>
               </div>
+              <div class="flex flex-wrap gap-2 items-center">
+                <input id="shadeColorPicker" type="hidden" value="#B91C1C" />
+                <button type="button" id="shadeAdvancedTriggerBtn" onclick="openAdvancedColorPicker('regular')" title="Open Advanced Color Picker"
+                  class="h-9 px-2.5 rounded-xl bg-[#240710] border border-[#D4AF37]/45 hover:border-[#D4AF37] flex items-center gap-2 shrink-0 shadow-xs">
+                  <span id="shadeColorSwatchPreview" class="w-5 h-5 rounded-lg border border-white/50 shadow-inner" style="background:#B91C1C"></span>
+                  <span id="shadeHexDisplayLabel" class="text-[10px] font-mono font-extrabold text-[#F3E5AB]">#B91C1C</span>
+                  <span class="text-[10px] text-rose-200/80">&#127912;</span>
+                </button>
+                <input id="shadeNameInput" type="text"
+                  oninput="handleAutoShadeNameInput(this.value, 'regular')"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();addAdminShade();}"
+                  placeholder="Shade / Color Name (e.g. Ruby Red, Bridal Maroon, Honey, Rani Pink)"
+                  class="flex-1 min-w-[150px] bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]" />
+                <button type="button" onclick="addAdminShade()" class="px-3 py-2 rounded-lg bg-rose-800 hover:bg-rose-700 text-white text-xs font-bold shrink-0">+ Add Shade</button>
+              </div>
+              <div id="shadeSmartSuggestionsBar" class="flex flex-wrap gap-1.5"></div>
               <div id="adminShadesList" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
@@ -493,10 +528,17 @@
                 class="w-full mt-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[11px] font-semibold text-rose-200/80">Color / Shade (Optional)</label>
-              <div class="flex gap-1.5 mt-1">
-                <input id="festProdShadeColor" type="color" value="#B91C1C" class="w-9 h-8 rounded cursor-pointer bg-transparent shrink-0" />
-                <input id="festProdShadeName" type="text" placeholder="e.g. Puja Red / Gold"
+              <label class="text-[11px] font-semibold text-rose-200/80">Color / Shade (Auto-Fill + Advanced Picker)</label>
+              <div class="flex gap-1.5 mt-1 items-center">
+                <input id="festProdShadeColor" type="hidden" value="#B91C1C" />
+                <button type="button" onclick="openAdvancedColorPicker('festival')" title="Open Advanced Color Picker"
+                  class="h-8 px-2 rounded-xl bg-[#16050A] border border-[#D4AF37]/45 flex items-center gap-1.5 shrink-0">
+                  <span id="festShadeSwatchPreview" class="w-4 h-4 rounded-md border border-white/50" style="background:#B91C1C"></span>
+                  <span id="festShadeHexLabel" class="text-[9px] font-mono font-bold text-[#F3E5AB]">#B91C1C</span>
+                </button>
+                <input id="festProdShadeName" type="text"
+                  oninput="handleAutoShadeNameInput(this.value, 'festival')"
+                  placeholder="e.g. Puja Red / Rani Pink / Gold"
                   class="flex-1 bg-[#16050A] border border-[#D4AF37]/30 rounded-xl px-3 py-1.5 text-xs text-white" />
               </div>
             </div>
@@ -1032,6 +1074,80 @@
         </div>
       </div>
 
+  <!-- Advanced Color Picker Modal (Spectrum + Hue + HEX/RGB + Eyedropper + Luxury Swatches) -->
+  <div id="advancedColorPickerModal" onclick="closeAdvancedColorPicker()" class="fixed inset-0 z-[70] bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden border border-[#D4AF37]/45 shadow-2xl">
+      <div class="p-3.5 bg-[#340917] border-b border-[#D4AF37]/30 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="brand-serif text-xl font-bold text-[#F3E5AB]">Advanced Color &amp; Shade Studio</h3>
+          <p id="advPickerTargetHint" class="text-[10px] text-rose-200/75">2D Spectrum, Hue Bar, HEX/RGB &amp; One-Tap Swatches</p>
+        </div>
+        <button type="button" onclick="closeAdvancedColorPicker()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="p-4 space-y-3.5 text-xs">
+        <!-- 2D Saturation / Value Canvas -->
+        <div class="relative rounded-2xl overflow-hidden border border-[#D4AF37]/40 shadow-inner select-none touch-none" style="height: 175px;">
+          <canvas id="advColorSvCanvas" width="360" height="175" class="w-full h-full block cursor-crosshair"></canvas>
+          <span id="advColorSvCursor" class="pointer-events-none absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_#240710]" style="left:85%; top:25%;"></span>
+        </div>
+
+        <!-- Hue Slider + Eyedropper -->
+        <div class="flex items-center gap-2.5">
+          <div id="advColorLiveCircle" class="w-10 h-10 rounded-xl border-2 border-white/60 shrink-0 shadow" style="background:#B91C1C"></div>
+          <div class="flex-1 space-y-1">
+            <div class="flex justify-between text-[10px] text-rose-200/75 font-bold">
+              <span>Hue Spectrum</span>
+              <span id="advHueDegLabel">0&deg;</span>
+            </div>
+            <input id="advHueRangeInput" type="range" min="0" max="360" value="0" oninput="handleAdvHueSliderChange(this.value)" class="w-full rhb-hue-slider" />
+          </div>
+          <button type="button" id="advEyedropperBtn" onclick="pickColorWithEyeDropper()" title="Pick Color from Screen"
+            class="hidden px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#D4AF37]/35 text-[#F3E5AB] text-xs font-extrabold shrink-0">
+            &#128065;&#65039;
+          </button>
+        </div>
+
+        <!-- HEX & RGB Direct Inputs -->
+        <div class="grid grid-cols-4 gap-2 bg-[#16050A] p-2.5 rounded-2xl border border-[#D4AF37]/25">
+          <div class="col-span-1">
+            <label class="text-[9px] font-bold uppercase text-rose-200/70 block">HEX</label>
+            <input id="advHexTextInput" type="text" maxlength="7" oninput="handleAdvHexTyped(this.value)" value="#B91C1C"
+              class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2 py-1 text-[11px] font-mono font-bold text-[#F3E5AB] uppercase" />
+          </div>
+          <div>
+            <label class="text-[9px] font-bold uppercase text-rose-200/70 block">R (Red)</label>
+            <input id="advRgbRInput" type="number" min="0" max="255" oninput="handleAdvRgbTyped()" value="185"
+              class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2 py-1 text-[11px] font-mono text-white" />
+          </div>
+          <div>
+            <label class="text-[9px] font-bold uppercase text-rose-200/70 block">G (Green)</label>
+            <input id="advRgbGInput" type="number" min="0" max="255" oninput="handleAdvRgbTyped()" value="28"
+              class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2 py-1 text-[11px] font-mono text-white" />
+          </div>
+          <div>
+            <label class="text-[9px] font-bold uppercase text-rose-200/70 block">B (Blue)</label>
+            <input id="advRgbBInput" type="number" min="0" max="255" oninput="handleAdvRgbTyped()" value="28"
+              class="w-full mt-0.5 bg-[#240710] border border-[#D4AF37]/30 rounded-lg px-2 py-1 text-[11px] font-mono text-white" />
+          </div>
+        </div>
+
+        <!-- Quick Bangle, Bridal & Cosmetic Palette Swatches -->
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200/75">Bridal, Bangles &amp; Cosmetics Quick Swatches</p>
+          <div id="advQuickPaletteGrid" class="grid grid-cols-8 gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeAdvancedColorPicker()"
+            class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-rose-200 font-bold text-xs">Cancel</button>
+          <button type="button" onclick="applyAdvancedPickedColor()"
+            class="py-2.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shadow">&#10003; Apply Selected Color</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Edit Total Revenue / Total Orders Modal -->
   <div id="statsAdjustModal" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#240710] text-[#F8EFE6] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden border border-[#D4AF37]/40 shadow-2xl">
@@ -1510,37 +1626,527 @@
       }
     };
 
-    let products = [];
-    let orders = [];
-    let adminOrderStatusFilter = "All";
-    let tempBrandImage = "";
-    let tempProductImage = "";
-    let tempProductImages = [];
-    let tempAdminShades = [];
-    let tempCustomSpecs = [];
-    let editingSlideIndex = 0;
+    // --- Universal Auto Shade / Color Name -> Hex Engine (Cosmetics, Bangles, Bridal, Jewellery, Hindi/English) ---
+    const RHB_SHADE_DICTIONARY = {
+      // Reds & Maroons (Bangles, Chooda, Lipsticks, Bridal)
+      "red": "#DC2626", "lal": "#DC2626", "laal": "#DC2626", "ruby": "#9B111E", "ruby red": "#9B111E",
+      "crimson": "#DC143C", "scarlet": "#FF2400", "cherry": "#990012", "cherry red": "#990012",
+      "blood red": "#8A0303", "bridal red": "#B91C1C", "dulhan red": "#B91C1C", "sindoor": "#E23D28",
+      "sindoori": "#E23D28", "vermilion": "#E34234", "tomato red": "#FF6347", "chili": "#C21807",
+      "chilli": "#C21807", "maroon": "#6B142F", "royal maroon": "#6B142F", "bridal maroon": "#5A0E24",
+      "dark maroon": "#4A0716", "burgundy": "#800020", "wine": "#722F37", "deep wine": "#581828",
+      "oxblood": "#4A0000", "garnet": "#733635", "mahogany": "#6E260E", "rust": "#B7410E",
+      "terracotta": "#C05A3C", "brick": "#9C3D2B", "brick red": "#9C3D2B", "alta": "#B11226",
 
-    let settings = {
-      shopName: "RHB Cosmatic & Bangles",
-      whatsapp: "919876543210",
-      upiId: "rhbcosmatic@upi",
-      qrImage: "",
-      adminPin: "1234",
-      freeDeliveryMin: 499,
-      deliveryFee: 30,
-      physicalAddress: "Main Market, Bhagalpur, Bihar",
-      shopHours: "10:00 AM &ndash; 9:00 PM (All Days)",
-      tagline: "BHAGALPUR &bull; BRIDAL & BEAUTY STORE",
-      instagramUrl: "https://instagram.com",
-      facebookUrl: "https://facebook.com",
-      subTypes: structuredClone(DEFAULT_SUBTYPES),
-      banners: structuredClone(DEFAULT_BANNERS),
-      brands: structuredClone(DEFAULT_BRANDS)
+      // Pinks & Roses
+      "pink": "#EC4899", "gulabi": "#EC4899", "rani": "#D91A60", "rani pink": "#D91A60",
+      "magenta": "#DB2777", "hot pink": "#FF1493", "fuchsia": "#E0115F", "rose": "#F43F5E",
+      "dusty rose": "#C08081", "blush": "#DE5D83", "blush pink": "#F4A4B8", "baby pink": "#F9A8D4",
+      "pastel pink": "#FBCFE8", "light pink": "#F9A8D4", "dark pink": "#BE185D", "deep pink": "#BE185D",
+      "bubblegum": "#FF69B4", "flamingo": "#FC8EAC", "berry": "#8E244D", "raspberry": "#E30B5D",
+      "strawberry": "#FC5A8D", "carnation": "#FFA6C9", "mauve": "#A66A82", "orchid": "#DA70D6",
+
+      // Oranges, Peaches & Corals
+      "orange": "#EA580C", "narangi": "#EA580C", "kesari": "#FF7722", "saffron": "#F48024",
+      "bhagwa": "#FF6F00", "tangerine": "#F28500", "coral": "#FF6F61", "peach": "#FDBA74",
+      "soft peach": "#FED7AA", "apricot": "#FBCEB1", "salmon": "#FA8072", "amber": "#D97706",
+      "mustard": "#CA8A04", "haldi": "#EAB308", "turmeric": "#EAB308", "marigold": "#F59E0B", "genda": "#F59E0B",
+
+      // Golds, Silvers, Metallics & Neutrals (Bangles & Jewellery)
+      "gold": "#D4AF37", "golden": "#D4AF37", "sunehra": "#D4AF37", "antique gold": "#B8860B",
+      "rose gold": "#E0A99A", "champagne": "#F7E7CE", "champagne gold": "#E6CFA7",
+      "copper": "#B87333", "tamba": "#B87333", "bronze": "#CD7F32", "brass": "#B5A642",
+      "silver": "#C0C0C0", "chandi": "#C0C0C0", "oxidised": "#7A7D80", "oxidised silver": "#7A7D80",
+      "platinum": "#E5E4E2", "gunmetal": "#4B5563", "steel": "#71797E", "pearl": "#F8F6F0",
+      "moti": "#F8F6F0", "kundan": "#F3E5AB", "white": "#FFFFFF", "safed": "#FFFFFF",
+      "off white": "#FAF9F6", "cream": "#FFFDD0", "ivory": "#FFFFF0", "kundan ivory": "#F6EEDB",
+      "black": "#171717", "kala": "#171717", "kaala": "#171717", "jet black": "#0A0A0A",
+      "charcoal": "#36454F", "grey": "#6B7280", "gray": "#6B7280", "ash": "#9CA3AF",
+
+      // Foundation, Compact & Nude Skin Shades
+      "nude": "#C68B6B", "nude brown": "#9E6B55", "nude pink": "#D2918C", "bare": "#D8A48F",
+      "fair": "#F5D7C3", "porcelain": "#F8E2D4", "alabaster": "#F7E7DC", "light": "#F1CBB5",
+      "natural": "#E2B293", "natural beige": "#DFB18D", "beige": "#D8B38C", "warm beige": "#D4A373",
+      "sand": "#D6B089", "buff": "#D9AE88", "shell": "#ECC3AE", "vanilla": "#F3DEC8",
+      "honey": "#C68642", "golden honey": "#C17E38", "caramel": "#AF6E4D", "warm caramel": "#A8643E",
+      "toffee": "#9A5B3A", "almond": "#B57C56", "hazelnut": "#8E583E", "tan": "#B67B50",
+      "bronze tan": "#9A5D36", "chestnut": "#7B3F28", "cinnamon": "#8B4513", "mocha": "#6F4E37",
+      "chocolate": "#5C3317", "cocoa": "#4E2A1E", "espresso": "#3B2219", "coffee": "#4B3621",
+      "brown": "#78350F", "bhura": "#78350F", "dark brown": "#451A03", "taupe": "#8B7D7B",
+
+      // Greens (Mehendi, Emerald, Rama, Sea Green Bangles)
+      "green": "#16A34A", "hara": "#16A34A", "mehendi": "#4D6B2A", "mehndi": "#4D6B2A",
+      "mehendi green": "#4D6B2A", "emerald": "#047857", "emerald green": "#047857",
+      "bottle green": "#064E3B", "dark green": "#14532D", "forest green": "#166534",
+      "parrot green": "#65A30D", "tota": "#65A30D", "lime": "#84CC16", "olive": "#556B2F",
+      "mint": "#6EE7B7", "mint green": "#6EE7B7", "pastel green": "#A7F3D0",
+      "sea green": "#2E8B57", "rama": "#0D9488", "rama green": "#0D9488", "teal": "#0F766E",
+      "pista": "#93C572", "pistachio": "#93C572", "sage": "#8A9A5B",
+
+      // Blues (Peacock, Royal, Navy, Firozi, Sky)
+      "blue": "#2563EB", "neela": "#2563EB", "nila": "#2563EB", "royal blue": "#1D4ED8",
+      "navy": "#1E3A8A", "navy blue": "#1E3A8A", "midnight blue": "#172554",
+      "sky blue": "#38BDF8", "aasmani": "#38BDF8", "light blue": "#7DD3FC", "baby blue": "#93C5FD",
+      "firozi": "#06B6D4", "ferozi": "#06B6D4", "turquoise": "#06B6D4", "aqua": "#22D3EE",
+      "cyan": "#0891B2", "peacock": "#0369A1", "peacock blue": "#0369A1", "morpankhi": "#0284C7",
+      "cobalt": "#1E40AF", "indigo": "#4338CA", "denim": "#3B5998",
+
+      // Purples, Violets & Plums
+      "purple": "#7E22CE", "baingani": "#581C87", "jamuni": "#5B21B6", "jamun": "#5B21B6",
+      "violet": "#8B5CF6", "lavender": "#C4B5FD", "lilac": "#D8B4FE",
+      "plum": "#6B214A", "deep plum": "#581845", "grape": "#6F2DA8", "mauve plum": "#7A3B69",
+
+      // Yellows
+      "yellow": "#EAB308", "peela": "#EAB308", "pila": "#EAB308", "lemon": "#FACC15",
+      "lemon yellow": "#FACC15", "canary": "#FDE047", "butter": "#FEF08A", "sunflower": "#F59E0B",
+      "basanti": "#F59E0B",
+
+      // Multi-color / Rainbow
+      "multicolor": "#E11D48", "multi": "#E11D48", "navratna": "#D97706", "rainbow": "#EC4899"
     };
 
-    function escAttr(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    const ADV_PICKER_QUICK_SWATCHES = [
+      { name: "Bridal Red", hex: "#B91C1C" },
+      { name: "Royal Maroon", hex: "#6B142F" },
+      { name: "Rani Pink", hex: "#D91A60" },
+      { name: "Baby Pink", hex: "#F9A8D4" },
+      { name: "Ruby Red", hex: "#9B111E" },
+      { name: "Deep Wine", hex: "#581828" },
+      { name: "Terracotta", hex: "#C05A3C" },
+      { name: "Coral Peach", hex: "#FF6F61" },
+      { name: "Antique Gold", hex: "#D4AF37" },
+      { name: "Rose Gold", hex: "#E0A99A" },
+      { name: "Silver", hex: "#C0C0C0" },
+      { name: "Pearl Ivory", hex: "#F6EEDB" },
+      { name: "Mehendi Green", hex: "#4D6B2A" },
+      { name: "Emerald", hex: "#047857" },
+      { name: "Rama Green", hex: "#0D9488" },
+      { name: "Pista Green", hex: "#93C572" },
+      { name: "Royal Blue", hex: "#1D4ED8" },
+      { name: "Firozi", hex: "#06B6D4" },
+      { name: "Peacock Blue", hex: "#0369A1" },
+      { name: "Jamuni Plum", hex: "#5B21B6" },
+      { name: "Haldi Yellow", hex: "#EAB308" },
+      { name: "Fair Ivory", hex: "#F5D7C3" },
+      { name: "Natural Beige", hex: "#DFB18D" },
+      { name: "Warm Honey", hex: "#C68642" },
+      { name: "Caramel", hex: "#AF6E4D" },
+      { name: "Mocha", hex: "#6F4E37" },
+      { name: "Espresso", hex: "#3B2219" },
+      { name: "Jet Black", hex: "#171717" },
+      { name: "Pure White", hex: "#FFFFFF" },
+      { name: "Lavender", hex: "#C4B5FD" },
+      { name: "Saffron Orange", hex: "#EA580C" },
+      { name: "Oxidised", hex: "#7A7D80" }
+    ];
+
+    function clampNum(v, min, max) {
+      return Math.max(min, Math.min(max, v));
     }
+
+    function hexToRgbObj(hex) {
+      const clean = String(hex || "").replace(/[^0-9a-fA-F]/g, "");
+      if (clean.length === 3) {
+        return {
+          r: parseInt(clean[0] + clean[0], 16),
+          g: parseInt(clean[1] + clean[1], 16),
+          b: parseInt(clean[2] + clean[2], 16)
+        };
+      }
+      if (clean.length === 6) {
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+      return { r: 185, g: 28, b: 28 };
+    }
+
+    function rgbToHexStr(r, g, b) {
+      const toHex = (n) => clampNum(Math.round(n), 0, 255).toString(16).padStart(2, "0").toUpperCase();
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function rgbToHsvObj(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      const d = max - min;
+      let h = 0;
+      const s = max === 0 ? 0 : d / max;
+      const v = max;
+      if (d !== 0) {
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(h * 360), s, v };
+    }
+
+    function hsvToRgbObj(h, s, v) {
+      h = ((h % 360) + 360) % 360;
+      const c = v * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = v - c;
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (h < 60) { r1 = c; g1 = x; b1 = 0; }
+      else if (h < 120) { r1 = x; g1 = c; b1 = 0; }
+      else if (h < 180) { r1 = 0; g1 = c; b1 = x; }
+      else if (h < 240) { r1 = 0; g1 = x; b1 = c; }
+      else if (h < 300) { r1 = x; g1 = 0; b1 = c; }
+      else { r1 = c; g1 = 0; b1 = x; }
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    function adjustShadeToneByModifiers(hex, rawLower) {
+      const rgb = hexToRgbObj(hex);
+      const hsv = rgbToHsvObj(rgb.r, rgb.g, rgb.b);
+      let { h, s, v } = hsv;
+      if (/\b(dark|deep|night|midnight|intense|bold|rich|burnt)\b/.test(rawLower)) {
+        v = clampNum(v * 0.68, 0.12, 1);
+        s = clampNum(s * 1.12, 0, 1);
+      } else if (/\b(light|soft|pastel|baby|pale|milky|sheer|mist|dew|ice|icy)\b/.test(rawLower)) {
+        v = clampNum(v + (1 - v) * 0.55, 0, 1);
+        s = clampNum(s * 0.55, 0.08, 1);
+      } else if (/\b(bright|neon|vivid|electric|hot|radiant|vibrant)\b/.test(rawLower)) {
+        v = clampNum(Math.max(v, 0.92), 0, 1);
+        s = clampNum(Math.max(s, 0.85), 0, 1);
+      } else if (/\b(dusty|muted|matte|antique|vintage|earthy|smoky|ash)\b/.test(rawLower)) {
+        s = clampNum(s * 0.72, 0.1, 1);
+        v = clampNum(v * 0.88, 0.18, 1);
+      }
+      const adj = hsvToRgbObj(h, s, v);
+      return rgbToHexStr(adj.r, adj.g, adj.b);
+    }
+
+    function resolveAutoHexFromShadeName(inputName) {
+      const raw = String(inputName || "").trim();
+      if (!raw) return null;
+
+      // 1. Direct hex typed by user (e.g. #FF5733)
+      const directHex = raw.match(/^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/);
+      if (directHex) {
+        const c = directHex[1];
+        return c.length === 3
+          ? `#${c[0]}${c[0]}${c[1]}${c[1]}${c[2]}${c[2]}`.toUpperCase()
+          : `#${c}`.toUpperCase();
+      }
+
+      const clean = raw
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/[-_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!clean) return null;
+
+      // 2. Exact dictionary match
+      if (RHB_SHADE_DICTIONARY[clean]) {
+        return RHB_SHADE_DICTIONARY[clean];
+      }
+
+      // 3. Longest multi-word / keyword phrase match inside the shade name (e.g. "Lakme 9to5 Bridal Maroon 04")
+      const keysByLength = Object.keys(RHB_SHADE_DICTIONARY).sort((a, b) => b.length - a.length);
+      for (const key of keysByLength) {
+        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(?:^|\\s)${escapedKey}(?:$|\\s)`);
+        if (re.test(clean)) {
+          return adjustShadeToneByModifiers(RHB_SHADE_DICTIONARY[key], clean);
+        }
+      }
+
+      // 4. Token-level substring fallback (e.g. "reddish", "pinkish", "goldish")
+      const tokens = clean.split(" ");
+      for (const tok of tokens) {
+        if (tok.length < 3) continue;
+        for (const key of keysByLength) {
+          if (key.length >= 3 && (tok.startsWith(key) || key.startsWith(tok))) {
+            return adjustShadeToneByModifiers(RHB_SHADE_DICTIONARY[key], clean);
+          }
+        }
+      }
+
+      // 5. Try browser CSS named color parser via offscreen canvas
+      try {
+        const probe = document.createElement("canvas").getContext("2d");
+        probe.fillStyle = "#010203";
+        probe.fillStyle = clean.replace(/\s+/g, "");
+        if (probe.fillStyle !== "#010203") {
+          return adjustShadeToneByModifiers(probe.fillStyle.toUpperCase(), clean);
+        }
+      } catch (_) {}
+
+      // 6. Deterministic cosmetic/bangle rich color fallback so ANY custom shade name still gets a clean harmonious color
+      let hash = 0;
+      for (let i = 0; i < clean.length; i++) {
+        hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+        hash |= 0;
+      }
+      const hue = Math.abs(hash) % 360;
+      const rgb = hsvToRgbObj(hue, 0.72, 0.78);
+      return adjustShadeToneByModifiers(rgbToHexStr(rgb.r, rgb.g, rgb.b), clean);
+    }
+
+    function setShadeTargetHex(target, hex) {
+      const upperHex = String(hex || "#B91C1C").toUpperCase();
+      if (target === "festival") {
+        const inp = document.getElementById("festProdShadeColor");
+        const prev = document.getElementById("festShadeSwatchPreview");
+        const lbl = document.getElementById("festShadeHexLabel");
+        if (inp) inp.value = upperHex;
+        if (prev) prev.style.background = upperHex;
+        if (lbl) lbl.textContent = upperHex;
+      } else {
+        const inp = document.getElementById("shadeColorPicker");
+        const prev = document.getElementById("shadeColorSwatchPreview");
+        const lbl = document.getElementById("shadeHexDisplayLabel");
+        if (inp) inp.value = upperHex;
+        if (prev) prev.style.background = upperHex;
+        if (lbl) lbl.textContent = upperHex;
+      }
+    }
+
+    function renderShadeSmartSuggestions() {
+      const box = document.getElementById("shadeSmartSuggestionsBar");
+      if (!box) return;
+      const cat = (document.getElementById("prodCategory")?.value || "").toLowerCase();
+      let picks = [
+        { name: "Bridal Maroon", hex: "#6B142F" },
+        { name: "Bridal Red", hex: "#B91C1C" },
+        { name: "Rani Pink", hex: "#D91A60" },
+        { name: "Antique Gold", hex: "#D4AF37" },
+        { name: "Rose Gold", hex: "#E0A99A" },
+        { name: "Mehendi Green", hex: "#4D6B2A" }
+      ];
+      if (cat.includes("lipstick") || cat.includes("nail")) {
+        picks = [
+          { name: "Ruby Red", hex: "#9B111E" },
+          { name: "Nude Brown", hex: "#9E6B55" },
+          { name: "Deep Wine", hex: "#581828" },
+          { name: "Rani Pink", hex: "#D91A60" },
+          { name: "Coral Peach", hex: "#FF6F61" },
+          { name: "Terracotta", hex: "#C05A3C" }
+        ];
+      } else if (cat.includes("face") || cat.includes("foundation")) {
+        picks = [
+          { name: "Porcelain Ivory", hex: "#F8E2D4" },
+          { name: "Natural Beige", hex: "#DFB18D" },
+          { name: "Warm Honey", hex: "#C68642" },
+          { name: "Golden Caramel", hex: "#AF6E4D" },
+          { name: "Almond Tan", hex: "#B57C56" },
+          { name: "Mocha", hex: "#6F4E37" }
+        ];
+      }
+      box.innerHTML = picks.map(s => `
+        <button type="button" onclick="quickSelectSuggestedShade('${escAttr(s.name)}', '${s.hex}')"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#240710] hover:bg-[#340917] border border-[#D4AF37]/30 text-[10px] text-rose-100">
+          <span class="w-2.5 h-2.5 rounded-full border border-white/40" style="background:${s.hex}"></span>
+          <span>${s.name}</span>
+        </button>
+      `).join("");
+    }
+
+    window.quickSelectSuggestedShade = function (name, hex) {
+      const inp = document.getElementById("shadeNameInput");
+      if (inp) inp.value = name;
+      setShadeTargetHex("regular", hex);
+      const hint = document.getElementById("shadeAutoStatusHint");
+      if (hint) hint.innerHTML = `&#10024; Auto-matched: <b>${name}</b> (${hex})`;
+    };
+
+    window.handleAutoShadeNameInput = function (val, target = "regular") {
+      const autoHex = resolveAutoHexFromShadeName(val);
+      const hint = document.getElementById("shadeAutoStatusHint");
+      if (!autoHex) {
+        if (target === "regular" && hint) hint.innerHTML = "&#10024; Auto-Color Active";
+        return;
+      }
+      setShadeTargetHex(target, autoHex);
+      if (target === "regular" && hint) {
+        hint.innerHTML = `&#10024; Auto-Color: <b>${autoHex}</b>`;
+      }
+    };
+
+    // --- Advanced Color Picker State & Canvas ---
+    let advPickerTarget = "regular";
+    let advHue = 0;
+    let advSat = 0.85;
+    let advVal = 0.73;
+    let advDraggingSv = false;
+
+    function renderAdvSvCanvas() {
+      const canvas = document.getElementById("advColorSvCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const pure = hsvToRgbObj(advHue, 1, 1);
+      ctx.fillStyle = rgbToHexStr(pure.r, pure.g, pure.b);
+      ctx.fillRect(0, 0, w, h);
+
+      const whiteGrad = ctx.createLinearGradient(0, 0, w, 0);
+      whiteGrad.addColorStop(0, "rgba(255,255,255,1)");
+      whiteGrad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = whiteGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const blackGrad = ctx.createLinearGradient(0, 0, 0, h);
+      blackGrad.addColorStop(0, "rgba(0,0,0,0)");
+      blackGrad.addColorStop(1, "rgba(0,0,0,1)");
+      ctx.fillStyle = blackGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const cursor = document.getElementById("advColorSvCursor");
+      if (cursor) {
+        cursor.style.left = `${clampNum(advSat * 100, 0, 100)}%`;
+        cursor.style.top = `${clampNum((1 - advVal) * 100, 0, 100)}%`;
+      }
+    }
+
+    function syncAdvPickerAllUI() {
+      const rgb = hsvToRgbObj(advHue, advSat, advVal);
+      const hex = rgbToHexStr(rgb.r, rgb.g, rgb.b);
+      renderAdvSvCanvas();
+      const hueInp = document.getElementById("advHueRangeInput");
+      if (hueInp) hueInp.value = String(advHue);
+      const degLbl = document.getElementById("advHueDegLabel");
+      if (degLbl) degLbl.textContent = `${advHue}°`;
+      const circle = document.getElementById("advColorLiveCircle");
+      if (circle) circle.style.background = hex;
+      const hexInp = document.getElementById("advHexTextInput");
+      if (hexInp && document.activeElement !== hexInp) hexInp.value = hex;
+      const rInp = document.getElementById("advRgbRInput");
+      const gInp = document.getElementById("advRgbGInput");
+      const bInp = document.getElementById("advRgbBInput");
+      if (rInp && document.activeElement !== rInp) rInp.value = rgb.r;
+      if (gInp && document.activeElement !== gInp) gInp.value = rgb.g;
+      if (bInp && document.activeElement !== bInp) bInp.value = rgb.b;
+    }
+
+    function setAdvFromHex(hex) {
+      const rgb = hexToRgbObj(hex);
+      const hsv = rgbToHsvObj(rgb.r, rgb.g, rgb.b);
+      advHue = hsv.h;
+      advSat = hsv.s;
+      advVal = hsv.v;
+      syncAdvPickerAllUI();
+    }
+
+    function updateAdvSvFromPointer(ev) {
+      const canvas = document.getElementById("advColorSvCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      advSat = clampNum((clientX - rect.left) / rect.width, 0, 1);
+      advVal = clampNum(1 - (clientY - rect.top) / rect.height, 0, 1);
+      syncAdvPickerAllUI();
+    }
+
+    function initAdvancedColorPickerEvents() {
+      const canvas = document.getElementById("advColorSvCanvas");
+      if (canvas && !canvas.dataset.bound) {
+        canvas.dataset.bound = "1";
+        canvas.addEventListener("mousedown", (e) => { advDraggingSv = true; updateAdvSvFromPointer(e); });
+        window.addEventListener("mousemove", (e) => { if (advDraggingSv) updateAdvSvFromPointer(e); });
+        window.addEventListener("mouseup", () => { advDraggingSv = false; });
+        canvas.addEventListener("touchstart", (e) => { advDraggingSv = true; updateAdvSvFromPointer(e); }, { passive: true });
+        window.addEventListener("touchmove", (e) => { if (advDraggingSv) updateAdvSvFromPointer(e); }, { passive: true });
+        window.addEventListener("touchend", () => { advDraggingSv = false; });
+      }
+      const grid = document.getElementById("advQuickPaletteGrid");
+      if (grid && !grid.dataset.bound) {
+        grid.dataset.bound = "1";
+        grid.innerHTML = ADV_PICKER_QUICK_SWATCHES.map(sw => `
+          <button type="button" title="${sw.name} (${sw.hex})" onclick="selectAdvQuickSwatch('${sw.hex}')"
+            class="w-full aspect-square rounded-lg border border-white/30 hover:scale-110 transition shadow-xs"
+            style="background:${sw.hex}"></button>
+        `).join("");
+      }
+      const eyeBtn = document.getElementById("advEyedropperBtn");
+      if (eyeBtn && typeof window.EyeDropper === "function") {
+        eyeBtn.classList.remove("hidden");
+      }
+    }
+
+    window.selectAdvQuickSwatch = function (hex) {
+      setAdvFromHex(hex);
+    };
+
+    window.handleAdvHueSliderChange = function (val) {
+      advHue = clampNum(Number(val) || 0, 0, 360);
+      syncAdvPickerAllUI();
+    };
+
+    window.handleAdvHexTyped = function (val) {
+      const clean = String(val || "").trim();
+      if (/^#?[0-9a-fA-F]{6}$/.test(clean)) {
+        setAdvFromHex(clean.startsWith("#") ? clean : `#${clean}`);
+      }
+    };
+
+    window.handleAdvRgbTyped = function () {
+      const r = clampNum(Number(document.getElementById("advRgbRInput")?.value || 0), 0, 255);
+      const g = clampNum(Number(document.getElementById("advRgbGInput")?.value || 0), 0, 255);
+      const b = clampNum(Number(document.getElementById("advRgbBInput")?.value || 0), 0, 255);
+      setAdvFromHex(rgbToHexStr(r, g, b));
+    };
+
+    window.pickColorWithEyeDropper = async function () {
+      if (typeof window.EyeDropper !== "function") return;
+      try {
+        const dropper = new window.EyeDropper();
+        const res = await dropper.open();
+        if (res && res.sRGBHex) setAdvFromHex(res.sRGBHex);
+      } catch (_) {}
+    };
+
+    window.openAdvancedColorPicker = function (target = "regular") {
+      advPickerTarget = target === "festival" ? "festival" : "regular";
+      initAdvancedColorPickerEvents();
+      const curHex = advPickerTarget === "festival"
+        ? (document.getElementById("festProdShadeColor")?.value || "#B91C1C")
+        : (document.getElementById("shadeColorPicker")?.value || "#B91C1C");
+      const namePreview = advPickerTarget === "festival"
+        ? (document.getElementById("festProdShadeName")?.value || "").trim()
+        : (document.getElementById("shadeNameInput")?.value || "").trim();
+      const hintEl = document.getElementById("advPickerTargetHint");
+      if (hintEl) {
+        hintEl.textContent = namePreview
+          ? `Adjusting shade color for "${namePreview}"`
+          : "2D Spectrum, Hue Bar, HEX/RGB & One-Tap Swatches";
+      }
+      setAdvFromHex(curHex);
+      const modal = document.getElementById("advancedColorPickerModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    };
+
+    window.closeAdvancedColorPicker = function () {
+      const modal = document.getElementById("advancedColorPickerModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    };
+
+    window.applyAdvancedPickedColor = function () {
+      const rgb = hsvToRgbObj(advHue, advSat, advVal);
+      const hex = rgbToHexStr(rgb.r, rgb.g, rgb.b);
+      setShadeTargetHex(advPickerTarget, hex);
+      if (advPickerTarget === "regular") {
+        const hint = document.getElementById("shadeAutoStatusHint");
+        if (hint) hint.innerHTML = `&#127912; Custom Picked: <b>${hex}</b>`;
+      }
+      closeAdvancedColorPicker();
+    };
 
     function getDeliveryPartnersList() {
       if (Array.isArray(settings.deliveryPartners) && settings.deliveryPartners.length > 0) {
@@ -2058,6 +2664,7 @@
         if (schema.sizeLabel) document.getElementById("prodSizesLabel").textContent = schema.sizeLabel;
         if (schema.shadeLabel) document.getElementById("prodShadesLabel").textContent = schema.shadeLabel;
       }
+      renderShadeSmartSuggestions();
 
       const currentValues = { ...existingSpecs };
       document.querySelectorAll(".dyn-spec-input").forEach(inp => {
@@ -2237,11 +2844,19 @@
     };
 
     window.addAdminShade = function () {
-      const hex = document.getElementById("shadeColorPicker").value;
-      const name = document.getElementById("shadeNameInput").value.trim();
+      const nameInp = document.getElementById("shadeNameInput");
+      const name = (nameInp ? nameInp.value : "").trim();
       if (!name) return alert("Enter shade name first.");
+      let hex = document.getElementById("shadeColorPicker").value;
+      const autoHex = resolveAutoHexFromShadeName(name);
+      if (autoHex && hex === "#B91C1C") {
+        hex = autoHex;
+        setShadeTargetHex("regular", hex);
+      }
       tempAdminShades.push({ name, hex });
-      document.getElementById("shadeNameInput").value = "";
+      if (nameInp) nameInp.value = "";
+      const hint = document.getElementById("shadeAutoStatusHint");
+      if (hint) hint.innerHTML = "&#10024; Auto-Color Active";
       renderAdminShades();
     };
 
@@ -2250,7 +2865,7 @@
       if (!box) return;
       box.innerHTML = tempAdminShades.map((s, idx) => `
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#240710] border border-[#D4AF37]/30 text-[11px]">
-          <span class="w-3 h-3 rounded-full" style="background:${s.hex}"></span>${s.name}
+          <span class="w-3 h-3 rounded-full border border-white/40" style="background:${s.hex}"></span>${s.name}
           <button type="button" onclick="removeAdminShade(${idx})" class="text-rose-400 font-bold">&times;</button>
         </span>
       `).join("");
@@ -2379,7 +2994,7 @@
       document.getElementById("festProdName").value = "";
       if (document.getElementById("festProdSizesInput")) document.getElementById("festProdSizesInput").value = "";
       if (document.getElementById("festProdShadeName")) document.getElementById("festProdShadeName").value = "";
-      if (document.getElementById("festProdShadeColor")) document.getElementById("festProdShadeColor").value = "#B91C1C";
+      setShadeTargetHex("festival", "#B91C1C");
       document.getElementById("festProdPrice").value = "";
       document.getElementById("festProdMrp").value = "";
       document.getElementById("festProdStock").value = "15";
@@ -2405,7 +3020,7 @@
       if (document.getElementById("festProdSizesInput")) document.getElementById("festProdSizesInput").value = Array.isArray(p.sizes) ? p.sizes.join(", ") : "";
       const firstShade = Array.isArray(p.shades) && p.shades[0] ? p.shades[0] : null;
       if (document.getElementById("festProdShadeName")) document.getElementById("festProdShadeName").value = firstShade ? (firstShade.name || "") : "";
-      if (document.getElementById("festProdShadeColor")) document.getElementById("festProdShadeColor").value = firstShade ? (firstShade.hex || "#B91C1C") : "#B91C1C";
+      setShadeTargetHex("festival", firstShade ? (firstShade.hex || "#B91C1C") : "#B91C1C");
       document.getElementById("festProdCategory").value = p.category || "Bridal Special";
       document.getElementById("festProdPrice").value = p.price || "";
       document.getElementById("festProdMrp").value = p.mrp || "";
@@ -2447,7 +3062,7 @@
       const sizesRaw = (document.getElementById("festProdSizesInput")?.value || "").trim();
       const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
       const shadeName = (document.getElementById("festProdShadeName")?.value || "").trim();
-      const shadeHex = document.getElementById("festProdShadeColor")?.value || "#B91C1C";
+      const shadeHex = document.getElementById("festProdShadeColor")?.value || resolveAutoHexFromShadeName(shadeName) || "#B91C1C";
       const shades = shadeName ? [{ name: shadeName, hex: shadeHex }] : [];
 
       const payload = {
@@ -2577,6 +3192,10 @@
       document.getElementById("prodSizesInput").value = "";
       document.getElementById("specBrand").value = "";
       if (document.getElementById("specBrandSelect")) document.getElementById("specBrandSelect").value = "";
+      if (document.getElementById("shadeNameInput")) document.getElementById("shadeNameInput").value = "";
+      setShadeTargetHex("regular", "#B91C1C");
+      const hint = document.getElementById("shadeAutoStatusHint");
+      if (hint) hint.innerHTML = "&#10024; Auto-Color Active";
       tempAdminShades = [];
       tempCustomSpecs = [];
       renderAdminShades();
@@ -4040,7 +4659,7 @@
       const itemName = document.getElementById("manOrdItemName").value.trim();
       const total = Number(document.getElementById("manOrdTotal").value || 0);
       const status = document.getElementById("manOrdStatus").value || "Delivered";
-      const address = document.getElementById("manOrdAddress").value.trim() || "Bhagalpur Store";
+      const address = document.getElementById("manOrdAddress").value.trim() || "Bhagalpur Shop";
 
       if (!name || phone.length < 10 || !itemName || total <= 0) {
         return alert("Please fill Customer Name, 10-digit Mobile, Item Name and valid Amount.");
@@ -4579,11 +5198,14 @@
       if (wasHidden) pushAdminModalHistory("notifDrawer");
       origToggleNotif();
     };
+    const origOpenAdvPicker = window.openAdvancedColorPicker;
+    window.openAdvancedColorPicker = function (target) { pushAdminModalHistory("advColorPicker"); origOpenAdvPicker(target); };
 
     try { window.history.replaceState({ adminRoot: true, adminTab: "orders" }, ""); } catch (_) {}
 
     window.addEventListener("popstate", (ev) => {
       const openModals = [
+        { id: "advancedColorPickerModal", close: closeAdvancedColorPicker },
         { id: "paymentScreenshotModal", close: closePaymentScreenshotModal },
         { id: "adminInvoiceModal", close: closeAdminInvoiceModal },
         { id: "orderItemDetailModal", close: closeOrderItemModal },
