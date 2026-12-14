@@ -1636,28 +1636,72 @@
       }
     };
 
-    window.requestAdminPhonePush = function () {
+    window.requestAdminPhonePush = async function () {
       if (!("Notification" in window)) {
         alert("Is browser mein Push Notifications support nahi hai. Chrome ya Safari use karein.");
         return;
       }
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function (OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          await OneSignal.User.addTag("role", "admin");
-          if (OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
-            await OneSignal.User.PushSubscription.optIn();
+      const statusText = document.getElementById("oneSignalPushStatusText");
+      const cardSub = document.getElementById("adminPushCardSub");
+      if (statusText) statusText.textContent = "Requesting permission...";
+      if (cardSub) cardSub.textContent = "Permission prompt check ho raha hai...";
+
+      try {
+        if (Notification.permission !== "granted") {
+          const permResult = await Notification.requestPermission();
+          if (permResult !== "granted") {
+            window.updateOneSignalPushStatusUI();
+            alert(
+              permResult === "denied"
+                ? "Notifications block hain. Chrome Settings > Site settings > Notifications mein is site ko Allow karein."
+                : "Notification permission allow nahi ki gayi. Dubara tap karke Allow chunein."
+            );
+            return;
           }
-          window.updateOneSignalPushStatusUI();
-          if (Notification.permission === "granted") {
-            alert("Phone Push Notifications ON ho gayi hain! Ab naye order aate hi phone par alert aayega.");
-          }
-        } catch (err) {
-          console.error("OneSignal permission error:", err);
-          alert("Notification permission nahi mil payi. Browser settings check karein.");
         }
-      });
+      } catch (directErr) {
+        console.warn("Direct Notification.requestPermission error:", directErr);
+      }
+
+      window.updateOneSignalPushStatusUI();
+
+      let oneSignalSynced = false;
+      try {
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => {
+            if (!done) {
+              done = true;
+              resolve();
+            }
+          };
+          setTimeout(finish, 2500);
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          window.OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              if (OneSignal && OneSignal.User && typeof OneSignal.User.addTag === "function") {
+                await OneSignal.User.addTag("role", "admin");
+              }
+              if (OneSignal && OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === "function") {
+                await OneSignal.User.PushSubscription.optIn();
+              }
+              oneSignalSynced = true;
+            } catch (osErr) {
+              console.warn("OneSignal subscription sync note:", osErr);
+            }
+            finish();
+          });
+        });
+      } catch (_) {}
+
+      window.updateOneSignalPushStatusUI();
+      if (Notification.permission === "granted") {
+        if (oneSignalSynced) {
+          alert("Phone Push Notifications ON aur OneSignal se link ho gayi hain! Ab naye order aate hi phone par alert aayega.");
+        } else {
+          alert("Phone notification permission ON ho gayi hai! (Note: OneSignal SDK load hone par subscription bhi sync ho jayegi).");
+        }
+      }
     };
 
     if ("Notification" in window) {
