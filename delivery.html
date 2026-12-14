@@ -11,26 +11,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RHB Delivery" />
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "4bddf05f-888c-451b-b09e-6322346e7a08",
-        allowLocalhostAsSecureOrigin: true,
-        notifyButton: { enable: false }
-      });
-      try {
-        await OneSignal.User.addTag("role", "delivery");
-        if (window.updateDelPushStatusUI) window.updateDelPushStatusUI();
-        OneSignal.User.PushSubscription.addEventListener("change", () => {
-          if (window.updateDelPushStatusUI) window.updateDelPushStatusUI();
-        });
-      } catch (e) {
-        console.warn("OneSignal delivery init note:", e);
-      }
-    });
-  </script>
   <script>
     (function setupDeliveryPwa() {
       const svgIcon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#1e3a8a"/><circle cx="96" cy="96" r="72" fill="none" stroke="#FDE047" stroke-width="5"/><text x="96" y="106" font-family="sans-serif" font-size="38" font-weight="800" fill="#ffffff" text-anchor="middle">RHB</text><text x="96" y="136" font-family="sans-serif" font-size="16" font-weight="700" fill="#FDE047" text-anchor="middle">DELIVERY</text></svg>');
@@ -141,18 +121,6 @@
         </div>
       </div>
 
-      <!-- Rider Background Push Permission Card -->
-      <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <p class="text-[11px] font-extrabold text-amber-300">&#128242; Rider Background Push</p>
-          <p id="delOneSignalStatusText" class="text-[10px] text-slate-300 truncate">Checking push status...</p>
-        </div>
-        <button type="button" id="enableDelPhonePushBtn" onclick="requestDeliveryPhonePush()"
-          class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[10px] shrink-0 shadow">
-          Enable Push
-        </button>
-      </div>
-
       <div id="delNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
     </div>
   </div>
@@ -179,21 +147,6 @@
 
     <!-- Main Delivery Workspace -->
     <div id="deliveryDashboard" class="hidden space-y-4">
-      <!-- OneSignal Background Push Activation Banner (Auto-hides once enabled) -->
-      <div id="delPushSetupCard" class="bg-slate-900 border border-amber-400/50 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1">
-          <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-base flex items-center justify-center shrink-0">&#128276;</span>
-          <div class="min-w-0">
-            <p class="text-xs font-extrabold text-amber-300">Turn On Rider Delivery Push Alerts</p>
-            <p id="delPushCardSub" class="text-[11px] text-slate-300">App band hone par bhi naye local order ka alert phone par aayega</p>
-          </div>
-        </div>
-        <button type="button" id="delPushCardBtn" onclick="requestDeliveryPhonePush()"
-          class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shrink-0 shadow">
-          Allow Notifications
-        </button>
-      </div>
-
       <!-- Quick Counters -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
@@ -290,61 +243,6 @@
     const DEL_SESSION_KEY = "rhb_delivery_unlocked_v1";
     const RIDER_NAME_KEY = "rhb_rider_name_v1";
 
-    // --- OneSignal Rider Background Push Helpers ---
-    window.updateDelPushStatusUI = function () {
-      const statusText = document.getElementById("delOneSignalStatusText");
-      const enableBtn = document.getElementById("enableDelPhonePushBtn");
-      const card = document.getElementById("delPushSetupCard");
-      const cardSub = document.getElementById("delPushCardSub");
-      const cardBtn = document.getElementById("delPushCardBtn");
-      const perm = ("Notification" in window) ? Notification.permission : "unsupported";
-
-      if (perm === "granted") {
-        if (statusText) statusText.textContent = "Active \u2022 Rider notifications ON";
-        if (enableBtn) {
-          enableBtn.textContent = "Enabled \u2713";
-          enableBtn.className = "px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-[10px] shrink-0";
-        }
-        if (card) card.classList.add("hidden");
-      } else if (perm === "denied") {
-        if (statusText) statusText.textContent = "Blocked in browser settings";
-        if (enableBtn) enableBtn.textContent = "Blocked";
-        if (cardSub) cardSub.textContent = "Browser settings mein is site ke liye Notifications Allow karein";
-        if (cardBtn) cardBtn.textContent = "Blocked";
-      } else {
-        if (statusText) statusText.textContent = "Tap Enable Push to get background alerts";
-        if (enableBtn) enableBtn.textContent = "Enable Push";
-      }
-    };
-
-    window.requestDeliveryPhonePush = function () {
-      if (!("Notification" in window)) {
-        alert("Is browser mein Push Notifications support nahi hai. Chrome ya Safari use karein.");
-        return;
-      }
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function (OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          await OneSignal.User.addTag("role", "delivery");
-          if (OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
-            await OneSignal.User.PushSubscription.optIn();
-          }
-          window.updateDelPushStatusUI();
-          if (Notification.permission === "granted") {
-            alert("Rider Push Notifications ON ho gayi hain! Ab naye Bhagalpur local order aate hi phone par alert aayega.");
-          }
-        } catch (err) {
-          console.error("OneSignal delivery permission error:", err);
-          alert("Notification permission nahi mil payi. Browser settings check karein.");
-        }
-      });
-    };
-
-    if ("Notification" in window) {
-      window.updateDelPushStatusUI();
-    }
-
     const DEFAULT_LOCAL_PINCODES = ["812001", "812002", "812003", "812004", "812005", "812006", "812007", "812010", "813210"];
     const DEFAULT_LOCAL_AREAS = [
       "adampur", "khalifabagh", "tilkamanjhi", "zero mile", "nathnagar",
@@ -435,7 +333,6 @@
       if (unlocked) {
         renderDeliveryStats();
         renderDeliveryOrders();
-        if (window.updateDelPushStatusUI) window.updateDelPushStatusUI();
       }
     }
 
