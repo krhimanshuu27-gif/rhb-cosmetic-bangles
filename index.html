@@ -36,24 +36,6 @@
         const linkEl = document.getElementById("pwaManifestLink");
         if (linkEl) linkEl.href = manifestUrl;
       } catch (_) {}
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          const swCode = `
-            self.addEventListener("install", (e) => self.skipWaiting());
-            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
-            self.addEventListener("fetch", (e) => {
-              if (e.request.method !== "GET") return;
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            });
-          `;
-          try {
-            const swBlob = new Blob([swCode], { type: "application/javascript" });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          } catch (_) {}
-        });
-      }
     })();
   </script>
   <style>
@@ -866,6 +848,41 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    // --- OneSignal Push Trigger Helper (Fires Silently When Order Is Placed) ---
+    const ONESIGNAL_APP_ID = "4bddf05f-888c-451b-b09e-6322346e7a08";
+    const ONESIGNAL_REST_API_KEY = "os_v2_app_jpo7ax4irrcrxme6mmrdi3t2bd4tetr23tfem7mbemv7soog3akejchupc2fb5ua7zuqtu7eb55nkgstfd3sp3rfocewvbonvrse3ii";
+
+    async function sendOneSignalPushAlert({ heading, content, targetRoles = ["admin"], launchUrl = "" }) {
+      if (!ONESIGNAL_REST_API_KEY || ONESIGNAL_REST_API_KEY === "PASTE_YOUR_ONESIGNAL_REST_API_KEY_HERE") {
+        console.warn("OneSignal REST API Key not configured yet.");
+        return;
+      }
+      const filters = [];
+      targetRoles.forEach((roleName, idx) => {
+        if (idx > 0) filters.push({ operator: "OR" });
+        filters.push({ field: "tag", key: "role", relation: "=", value: roleName });
+      });
+      const payload = {
+        app_id: ONESIGNAL_APP_ID,
+        headings: { en: heading },
+        contents: { en: content },
+        filters
+      };
+      if (launchUrl) payload.url = launchUrl;
+      try {
+        await fetch("https://api.onesignal.com/notifications", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Authorization": "Key " + ONESIGNAL_REST_API_KEY
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("OneSignal push trigger skipped:", err);
+      }
+    }
 
     const CATEGORIES = [
       { id: "All", name: "All Items", icon: "&#10024;" },
@@ -3186,6 +3203,15 @@
           deliveryType: isLocalCart ? "local" : "parcel",
           status: "Order Placed",
           createdAt: serverTimestamp()
+        });
+
+        // Silently alert Admin phone in background via OneSignal
+        const adminPageUrl = new URL("./admin.html", window.location.href).href;
+        sendOneSignalPushAlert({
+          heading: `New Order ${orderCode} • ₹${grandTotal}`,
+          content: `${name} (${phone}) placed a ${selectedPaymentMethod} order.`,
+          targetRoles: ["admin"],
+          launchUrl: adminPageUrl
         });
 
         for (const item of cart) {
