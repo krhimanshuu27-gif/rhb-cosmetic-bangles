@@ -6,11 +6,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RHB Cosmatic &amp; Bangles | Owner Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" id="adminPwaManifestLink" />
+  <link rel="manifest" id="adminPwaManifestLink" />
   <meta name="theme-color" content="#3B0918" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RHB Admin" />
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "4bddf05f-888c-451b-b09e-6322346e7a08",
+        allowLocalhostAsSecureOrigin: true,
+        notifyButton: { enable: false }
+      });
+      try {
+        await OneSignal.User.addTag("role", "admin");
+        if (window.updateOneSignalPushStatusUI) window.updateOneSignalPushStatusUI();
+        OneSignal.User.PushSubscription.addEventListener("change", () => {
+          if (window.updateOneSignalPushStatusUI) window.updateOneSignalPushStatusUI();
+        });
+      } catch (e) {
+        console.warn("OneSignal admin init note:", e);
+      }
+    });
+  </script>
   <script>
     (function setupAdminPwa() {
       const svgIcon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#240710"/><circle cx="96" cy="96" r="74" fill="none" stroke="#D4AF37" stroke-width="5"/><text x="96" y="108" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#F3E5AB" text-anchor="middle">RHB</text></svg>');
@@ -35,24 +55,6 @@
         const linkEl = document.getElementById("adminPwaManifestLink");
         if (linkEl) linkEl.href = manifestUrl;
       } catch (_) {}
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          const swCode = `
-            self.addEventListener("install", (e) => self.skipWaiting());
-            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
-            self.addEventListener("fetch", (e) => {
-              if (e.request.method !== "GET") return;
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            });
-          `;
-          try {
-            const swBlob = new Blob([swCode], { type: "application/javascript" });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          } catch (_) {}
-        });
-      }
     })();
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -177,6 +179,18 @@
         </div>
       </div>
 
+      <!-- Mobile Background Push Permission Card -->
+      <div class="px-4 py-2.5 bg-[#2B0813] border-b border-[#D4AF37]/25 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-extrabold text-[#F3E5AB]">&#128242; Phone Background Push</p>
+          <p id="oneSignalPushStatusText" class="text-[10px] text-rose-200/80 truncate">Checking push status...</p>
+        </div>
+        <button type="button" id="enablePhonePushBtn" onclick="requestAdminPhonePush()"
+          class="px-3 py-1.5 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-[10px] shrink-0 shadow">
+          Enable Push
+        </button>
+      </div>
+
       <div id="adminNotifInboxList" class="p-3.5 overflow-y-auto flex-1 space-y-2.5 text-xs"></div>
     </div>
   </div>
@@ -199,6 +213,21 @@
 
     <!-- Admin Dashboard Container -->
     <div id="adminDashboard" class="hidden space-y-5">
+      <!-- OneSignal Background Push Activation Banner (Auto-hides once enabled) -->
+      <div id="adminPushSetupCard" class="bg-[#240710] border border-amber-400/45 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span class="w-9 h-9 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-base flex items-center justify-center shrink-0">&#128276;</span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-[#F3E5AB]">Turn On Phone Order Push Alerts</p>
+            <p id="adminPushCardSub" class="text-[11px] text-rose-200/80">App band hone par bhi naye order ka notification phone par aayega</p>
+          </div>
+        </div>
+        <button type="button" id="adminPushCardBtn" onclick="requestAdminPhonePush()"
+          class="px-3.5 py-2 rounded-xl gold-gradient text-[#2A0711] font-extrabold text-xs shrink-0 shadow">
+          Allow Notifications
+        </button>
+      </div>
+
       <div class="space-y-2">
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-[#240710] p-3 rounded-2xl border border-[#D4AF37]/25 flex flex-col justify-between">
@@ -1580,6 +1609,61 @@
       }
     };
 
+    // --- OneSignal Mobile Background Push Helpers ---
+    window.updateOneSignalPushStatusUI = function () {
+      const statusText = document.getElementById("oneSignalPushStatusText");
+      const enableBtn = document.getElementById("enablePhonePushBtn");
+      const card = document.getElementById("adminPushSetupCard");
+      const cardSub = document.getElementById("adminPushCardSub");
+      const cardBtn = document.getElementById("adminPushCardBtn");
+      const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+
+      if (perm === "granted") {
+        if (statusText) statusText.textContent = "Active \u2022 Phone notifications ON";
+        if (enableBtn) {
+          enableBtn.textContent = "Enabled \u2713";
+          enableBtn.className = "px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-[10px] shrink-0";
+        }
+        if (card) card.classList.add("hidden");
+      } else if (perm === "denied") {
+        if (statusText) statusText.textContent = "Blocked in browser settings";
+        if (enableBtn) enableBtn.textContent = "Blocked";
+        if (cardSub) cardSub.textContent = "Browser settings mein is site ke liye Notifications Allow karein";
+        if (cardBtn) cardBtn.textContent = "Blocked";
+      } else {
+        if (statusText) statusText.textContent = "Tap Enable Push to get background alerts";
+        if (enableBtn) enableBtn.textContent = "Enable Push";
+      }
+    };
+
+    window.requestAdminPhonePush = function () {
+      if (!("Notification" in window)) {
+        alert("Is browser mein Push Notifications support nahi hai. Chrome ya Safari use karein.");
+        return;
+      }
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          await OneSignal.User.addTag("role", "admin");
+          if (OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optIn) {
+            await OneSignal.User.PushSubscription.optIn();
+          }
+          window.updateOneSignalPushStatusUI();
+          if (Notification.permission === "granted") {
+            alert("Phone Push Notifications ON ho gayi hain! Ab naye order aate hi phone par alert aayega.");
+          }
+        } catch (err) {
+          console.error("OneSignal permission error:", err);
+          alert("Notification permission nahi mil payi. Browser settings check karein.");
+        }
+      });
+    };
+
+    if ("Notification" in window) {
+      window.updateOneSignalPushStatusUI();
+    }
+
     let products = [];
     let orders = [];
     let adminOrderStatusFilter = "All";
@@ -1843,6 +1927,7 @@
       renderAdminOrders();
       updateAdminStats();
       switchAdminTab("orders");
+      if (window.updateOneSignalPushStatusUI) window.updateOneSignalPushStatusUI();
     }
 
     window.unlockAdminPanel = function () {
