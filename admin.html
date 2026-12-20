@@ -1145,19 +1145,106 @@
     </div>
   </div>
 
+  <script>
+    // --- Advance Admin ID + Password Credentials (Standalone Immediate Handler) ---
+    const ADMIN_ID_KEY = "RHB-ADMIN";
+    const ADMIN_PASSWORD_KEY = "1625@rhbkaveri";
+    const SESSION_KEY = "rhb_admin_unlocked_v2";
+    const LOCK_ATTEMPTS_KEY = "rhb_admin_fail_attempts";
+    const LOCK_UNTIL_KEY = "rhb_admin_lock_until";
+
+    window.toggleAdminPasswordVisibility = function () {
+      const inp = document.getElementById("adminPasswordInput");
+      const btn = document.getElementById("togglePassBtn");
+      if (!inp || !btn) return;
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      btn.textContent = isPass ? "Hide" : "Show";
+    };
+
+    function applySessionVisibility() {
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
+      document.getElementById("adminLockScreen")?.classList.toggle("hidden", unlocked);
+      document.getElementById("adminDashboard")?.classList.toggle("hidden", !unlocked);
+      document.getElementById("bottomNavBar")?.classList.toggle("hidden", !unlocked);
+      document.getElementById("lockAdminBtn")?.classList.toggle("hidden", !unlocked);
+    }
+
+    function openDashboardAfterUnlock() {
+      applySessionVisibility();
+      if (typeof window.populateAdminCategoryDropdowns === "function") window.populateAdminCategoryDropdowns();
+      if (typeof window.populateAdminBrandDropdown === "function") window.populateAdminBrandDropdown();
+      if (typeof window.renderAdminBrands === "function") window.renderAdminBrands();
+      if (typeof window.renderAdminBannerEditor === "function") window.renderAdminBannerEditor();
+      if (typeof window.renderAdminProducts === "function") window.renderAdminProducts();
+      if (typeof window.renderAdminOrders === "function") window.renderAdminOrders();
+      if (typeof window.updateAdminStats === "function") window.updateAdminStats();
+      if (typeof window.switchAdminTab === "function") window.switchAdminTab("dashboard");
+    }
+
+    window.unlockAdminPanel = function () {
+      const errEl = document.getElementById("adminLockError");
+      const now = Date.now();
+      const lockUntil = Number(localStorage.getItem(LOCK_UNTIL_KEY) || 0);
+      if (lockUntil > now) {
+        const secs = Math.ceil((lockUntil - now) / 1000);
+        if (errEl) {
+          errEl.textContent = `Too many failed attempts. Please wait ${secs}s.`;
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      const idVal = (document.getElementById("adminIdInput")?.value || "").trim().toUpperCase();
+      const passVal = (document.getElementById("adminPasswordInput")?.value || "").trim();
+
+      if (idVal === ADMIN_ID_KEY && passVal === ADMIN_PASSWORD_KEY) {
+        localStorage.removeItem(LOCK_ATTEMPTS_KEY);
+        localStorage.removeItem(LOCK_UNTIL_KEY);
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
+        if (errEl) errEl.classList.add("hidden");
+        openDashboardAfterUnlock();
+      } else {
+        const fails = Number(localStorage.getItem(LOCK_ATTEMPTS_KEY) || 0) + 1;
+        localStorage.setItem(LOCK_ATTEMPTS_KEY, String(fails));
+        if (fails >= 5) {
+          localStorage.setItem(LOCK_UNTIL_KEY, String(now + 30000));
+          localStorage.setItem(LOCK_ATTEMPTS_KEY, "0");
+          if (errEl) {
+            errEl.textContent = "5 galat attempts! Security lock 30 seconds ke liye ON hai.";
+            errEl.classList.remove("hidden");
+          }
+        } else {
+          if (errEl) {
+            errEl.textContent = `Invalid Admin ID or Password (${5 - fails} attempts left).`;
+            errEl.classList.remove("hidden");
+          }
+        }
+      }
+    };
+
+    window.lockAdminSession = function () {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      const pInp = document.getElementById("adminPasswordInput");
+      if (pInp) pInp.value = "";
+      applySessionVisibility();
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applySessionVisibility();
+      if (sessionStorage.getItem(SESSION_KEY) === "1") openDashboardAfterUnlock();
+      const btn = document.getElementById("adminLoginSubmitBtn");
+      if (btn) btn.addEventListener("click", () => window.unlockAdminPanel());
+      const form = document.getElementById("adminLoginForm");
+      if (form) form.addEventListener("submit", (e) => { e.preventDefault(); window.unlockAdminPanel(); });
+    });
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
       onSnapshot, query, orderBy
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    // --- Advance Admin ID + Password Credentials ---
-    const ADMIN_ID_KEY = "RHB-ADMIN";
-    const ADMIN_PASSWORD_KEY = "1625@rhbkaveri";
-    const SESSION_KEY = "rhb_admin_unlocked_v2";
-    const LOCK_ATTEMPTS_KEY = "rhb_admin_fail_attempts";
-    const LOCK_UNTIL_KEY = "rhb_admin_lock_until";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-MNbTOsUyG8y5Uwq1DmQJgL24AjRMrBw",
@@ -1411,84 +1498,6 @@
       return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
     }
 
-    // --- Advance Admin ID + Password Login ---
-    window.toggleAdminPasswordVisibility = function () {
-      const inp = document.getElementById("adminPasswordInput");
-      const btn = document.getElementById("togglePassBtn");
-      if (!inp || !btn) return;
-      const isPass = inp.type === "password";
-      inp.type = isPass ? "text" : "password";
-      btn.textContent = isPass ? "Hide" : "Show";
-    };
-
-    function applySessionVisibility() {
-      const unlocked = sessionStorage.getItem(SESSION_KEY) === "1";
-      document.getElementById("adminLockScreen")?.classList.toggle("hidden", unlocked);
-      document.getElementById("adminDashboard")?.classList.toggle("hidden", !unlocked);
-      document.getElementById("bottomNavBar")?.classList.toggle("hidden", !unlocked);
-      document.getElementById("lockAdminBtn")?.classList.toggle("hidden", !unlocked);
-    }
-
-    function openDashboardAfterUnlock() {
-      applySessionVisibility();
-      populateAdminCategoryDropdowns();
-      populateAdminBrandDropdown();
-      renderAdminBrands();
-      renderAdminBannerEditor();
-      renderAdminProducts();
-      renderAdminOrders();
-      updateAdminStats();
-      switchAdminTab("dashboard");
-    }
-
-    window.unlockAdminPanel = function () {
-      const errEl = document.getElementById("adminLockError");
-      const now = Date.now();
-      const lockUntil = Number(localStorage.getItem(LOCK_UNTIL_KEY) || 0);
-      if (lockUntil > now) {
-        const secs = Math.ceil((lockUntil - now) / 1000);
-        if (errEl) {
-          errEl.textContent = `Too many failed attempts. Please wait ${secs}s.`;
-          errEl.classList.remove("hidden");
-        }
-        return;
-      }
-      const idVal = (document.getElementById("adminIdInput")?.value || "").trim().toUpperCase();
-      const passVal = (document.getElementById("adminPasswordInput")?.value || "").trim();
-
-      if (idVal === ADMIN_ID_KEY && passVal === ADMIN_PASSWORD_KEY) {
-        localStorage.removeItem(LOCK_ATTEMPTS_KEY);
-        localStorage.removeItem(LOCK_UNTIL_KEY);
-        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
-        if (errEl) errEl.classList.add("hidden");
-        openDashboardAfterUnlock();
-      } else {
-        const fails = Number(localStorage.getItem(LOCK_ATTEMPTS_KEY) || 0) + 1;
-        localStorage.setItem(LOCK_ATTEMPTS_KEY, String(fails));
-        if (fails >= 5) {
-          localStorage.setItem(LOCK_UNTIL_KEY, String(now + 30000));
-          localStorage.setItem(LOCK_ATTEMPTS_KEY, "0");
-          if (errEl) {
-            errEl.textContent = "5 galat attempts! Security lock 30 seconds ke liye ON hai.";
-            errEl.classList.remove("hidden");
-          }
-        } else {
-          if (errEl) {
-            errEl.textContent = `Invalid Admin ID or Password (${5 - fails} attempts left).`;
-            errEl.classList.remove("hidden");
-          }
-        }
-      }
-    };
-
-    window.lockAdminSession = function () {
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-      const pInp = document.getElementById("adminPasswordInput");
-      if (pInp) pInp.value = "";
-      applySessionVisibility();
-    };
-
-    // --- Tab Navigation (Zepio 5-Tab Bottom Bar + Upload) ---
     const TAB_TITLES = {
       dashboard: "Dashboard",
       catalog: "Catalog & Brands",
@@ -1518,7 +1527,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // --- Image Compression & Cloudinary ---
     function compressImage(file, maxWidth = 550, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1552,7 +1560,6 @@
       return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
     }
 
-    // --- Dual Upload Mode ---
     window.switchUploadInnerMode = function (mode) {
       const isFest = mode === "festival";
       document.getElementById("uploadModeRegularWrap")?.classList.toggle("hidden", isFest);
@@ -1564,7 +1571,6 @@
       if (isFest) renderFestivalSeasonProductList();
     };
 
-    // --- Categories & Sub-Types ---
     function getAllAdminCategories() {
       const customCats = Array.isArray(settings.customCategories) ? settings.customCategories : [];
       const existingIds = new Set(CATEGORIES.map(c => c.id.toLowerCase()));
@@ -1769,7 +1775,6 @@
       renderSubTypesManager();
     };
 
-    // --- Photos & Shades ---
     function renderAdminMultiImgPreviews() {
       const box = document.getElementById("prodImgPreviewBox");
       const strip = document.getElementById("prodMultiImgStrip");
@@ -1849,7 +1854,6 @@
     }
     window.removeAdminShade = function (idx) { tempAdminShades.splice(idx, 1); renderAdminShades(); };
 
-    // --- Festival Products ---
     window.toggleFestProdUploadStatus = function () {
       const hid = document.getElementById("festProdEnabledVal");
       const btn = document.getElementById("festProdActiveToggleBtn");
@@ -1973,7 +1977,6 @@
         }).join("");
     }
 
-    // --- Save / Edit / Delete Store Products ---
     window.saveProduct = async function (e) {
       e.preventDefault();
       const editId = document.getElementById("editProdId").value;
@@ -2050,7 +2053,6 @@
       await deleteDoc(doc(db, "products", id));
     };
 
-    // --- Catalog Rendering ---
     window.setAdminCatalogStockFilter = function (f) { adminCatalogStockFilter = f || "all"; renderAdminProducts(); };
     window.setAdminCatalogBrandFilter = function (b) { adminCatalogBrandFilter = b || "All"; renderAdminProducts(); };
     window.resetCatalogFilters = function () { adminCatalogStockFilter = "all"; adminCatalogBrandFilter = "All"; document.getElementById("adminCatalogSearchInput").value = ""; renderAdminProducts(); };
@@ -2132,7 +2134,6 @@
       renderFestivalSeasonProductList();
     }
 
-    // --- Brands ---
     function getStoreBrands() { return Array.isArray(settings.brands) && settings.brands.length ? settings.brands : DEFAULT_BRANDS; }
     window.populateAdminBrandDropdown = function () {
       const sel = document.getElementById("specBrandSelect"); if (!sel) return;
@@ -2173,7 +2174,6 @@
       </div>`).join("");
     };
 
-    // --- Banners & Slim Offer Strip ---
     function getActiveBanners() { if (!Array.isArray(settings.banners) || !settings.banners.length) settings.banners = structuredClone(DEFAULT_BANNERS); return settings.banners; }
     window.addNewBannerSlide = function () { getActiveBanners().push({ enabled: true, theme: "maroon-gradient", badge: "NEW LAUNCH", title: `Special Banner ${getActiveBanners().length + 1}`, subtitle: "Explore latest bridal & cosmetic deals", btnText: "Shop Now →", action: "catalog" }); editingSlideIndex = getActiveBanners().length - 1; renderAdminBannerEditor(); };
     window.deleteCurrentBannerSlide = function () { const s = getActiveBanners(); if (s.length <= 1) return alert("Need at least 1 slide."); if (!confirm("Delete slide?")) return; s.splice(editingSlideIndex, 1); editingSlideIndex = Math.max(0, editingSlideIndex - 1); renderAdminBannerEditor(); };
@@ -2243,7 +2243,6 @@
     }
     window.saveSlimOfferStripConfig = async function () { syncSlimStripPreviewFromInputs(); await setDoc(doc(db, "config", "storeSettings"), settings); alert("Slim Offer Strip saved!"); };
 
-    // --- Orders & Invoices ---
     window.openOrdersWithFilter = function (k) { adminOrderStatusFilter = k || "All"; switchAdminTab("orders"); renderAdminOrders(); };
     window.setAdminOrderStatusFilter = function (k) { adminOrderStatusFilter = k; renderAdminOrders(); };
     function matchesAdminOrderStatus(o, k) {
@@ -2378,7 +2377,6 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Invoice-${ord.orderCode || "ORDER"}.html`; a.click();
     };
 
-    // --- Stats & Manual Order ---
     function getRawRev() { return orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0); }
     function updateAdminStats() {
       const rawRev = getRawRev(), revOff = Number(settings.revenueAdjustment || 0), ordOff = Number(settings.ordersAdjustment || 0);
@@ -2433,7 +2431,6 @@
     };
     window.deleteSingleOrderFromModal = async function () { const id = document.getElementById("editOrdDocId").value; if (!id || !confirm("Delete order?")) return; await deleteDoc(doc(db, "orders", id)); closeEditOrderModal(); };
 
-    // --- Settings & Delivery Boy ---
     window.handleQrPhotoUpload = async function (e) { const f = e.target.files[0]; if (!f) return; settings.qrImage = await compressImage(f, 450, 0.75); document.getElementById("settingsQrPreview").src = settings.qrImage; document.getElementById("settingsQrPreviewBox").classList.remove("hidden"); };
     window.removeCustomQr = function () { settings.qrImage = ""; document.getElementById("settingsQrPreviewBox").classList.add("hidden"); };
     function getDeliveryPartnersList() { return Array.isArray(settings.deliveryPartners) ? settings.deliveryPartners : (settings.deliveryBoy ? [settings.deliveryBoy] : []); }
@@ -2500,7 +2497,6 @@
       alert("Settings saved to live cloud!");
     };
 
-    // --- Notifications (Sound Chime + Toast + Drawer) ---
     let notifPrefs = { alertsEnabled: true, soundEnabled: true }, notifHistory = [], unreadCount = 0, knownOrders = new Map(), initialSeen = false, audioCtx = null;
     function playChime() {
       if (!notifPrefs.alertsEnabled || !notifPrefs.soundEnabled) return;
@@ -2537,9 +2533,6 @@
     window.clearAdminNotifications = () => { notifHistory = []; unreadCount = 0; syncNotifUI(); };
     window.triggerTestAdminOrderAlert = () => pushNotif("New Order • RHB-TEST", "Demo Customer (₹399 • COD)");
 
-    // --- Firebase Real-time Sync ---
-    applySessionVisibility();
-    if (sessionStorage.getItem(SESSION_KEY) === "1") openDashboardAfterUnlock();
     populateAdminCategoryDropdowns();
 
     onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
@@ -2566,7 +2559,6 @@
     };
     onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), handleOrdersSnap, () => onSnapshot(collection(db, "orders"), handleOrdersSnap));
 
-    // --- Step-by-Step Back Button Navigation ---
     let currentAdminTabName = "dashboard";
     const origSwitchAdminTab = window.switchAdminTab;
     window.switchAdminTab = function (tab, fromPop = false) {
@@ -2593,7 +2585,6 @@
       if (targetTab !== currentAdminTabName) window.switchAdminTab(targetTab, true);
     });
 
-    // Subtle tap ripple feedback
     document.addEventListener("pointerdown", (e) => {
       const target = e.target && e.target.closest("button, a, [onclick]");
       if (!target || target.disabled) return;
