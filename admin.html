@@ -38,6 +38,17 @@
       }
     }
 
+    
+    window.toggleManageStoreExtras = function (forceOpen = false) {
+      const sec = document.getElementById("manageStoreBgAndCredsSection");
+      const btn = document.getElementById("manageStoreExtrasBtn");
+      if (!sec) return;
+      const shouldShow = forceOpen ? true : sec.classList.contains("hidden");
+      sec.classList.toggle("hidden", !shouldShow);
+      if (btn) btn.innerHTML = shouldShow ? "BG &amp; ID/Pass &#9652;" : "BG &amp; ID/Pass &#9662;";
+      if (shouldShow) sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
     function syncAdminIdHintUI() {
       const activeId = getActiveAdminId();
       const badge = document.getElementById("currentAdminIdBadge");
@@ -427,7 +438,13 @@
         </div>
 
         <div class="zepio-card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-gray-900">Manage Store</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-gray-900">Manage Store</h3>
+            <button type="button" onclick="toggleManageStoreExtras()" id="manageStoreExtrasBtn"
+              class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold">
+              BG &amp; ID/Pass &#9662;
+            </button>
+          </div>
           <div class="grid grid-cols-4 gap-2.5 text-center">
             <button type="button" onclick="switchAdminTab('upload')" class="flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-gray-50">
               <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg">&#10133;</span>
@@ -461,6 +478,80 @@
               <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg">&#128276;</span>
               <span class="text-[11px] font-bold text-gray-700">Test Alert</span>
             </button>
+          </div>
+
+          <!-- Inside Manage Store: Store Background & ID/Pass Section (hidden by default until toggled) -->
+          <div id="manageStoreBgAndCredsSection" class="hidden pt-3 mt-2 border-t border-gray-200 space-y-4">
+            <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold text-gray-900">Customer Store Background &amp; Theme</h4>
+                  <p class="text-[10px] text-gray-500">Change customer storefront (index.html) background &amp; accent</p>
+                </div>
+                <span id="storeThemeBadge" class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 text-[10px] font-extrabold">Aura Blush</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="applyStoreThemePreset('aura','#FAF1F3','#6B142F','Aura Blush')" class="p-2 rounded-xl border border-pink-200 bg-[#FAF1F3] text-left">
+                  <p class="text-[11px] font-extrabold text-gray-900">Aura Blush</p>
+                  <p class="text-[9px] text-gray-600">#FAF1F3</p>
+                </button>
+                <button type="button" onclick="applyStoreThemePreset('lush','#ECFDF5','#065F46','Lush Mint')" class="p-2 rounded-xl border border-emerald-200 bg-[#ECFDF5] text-left">
+                  <p class="text-[11px] font-extrabold text-gray-900">Lush Mint</p>
+                  <p class="text-[9px] text-gray-600">#ECFDF5</p>
+                </button>
+                <button type="button" onclick="applyStoreThemePreset('plum','#FDF2F8','#5B1449','Royal Plum')" class="p-2 rounded-xl border border-fuchsia-200 bg-[#FDF2F8] text-left">
+                  <p class="text-[11px] font-extrabold text-gray-900">Royal Plum</p>
+                  <p class="text-[9px] text-gray-600">#FDF2F8</p>
+                </button>
+                <button type="button" onclick="applyStoreThemePreset('clean','#F5F7FA','#111827','Classic Ivory')" class="p-2 rounded-xl border border-gray-200 bg-[#F5F7FA] text-left">
+                  <p class="text-[11px] font-extrabold text-gray-900">Classic Ivory</p>
+                  <p class="text-[9px] text-gray-600">#F5F7FA</p>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[10px] font-bold text-gray-700">Background Color (Hex)</label>
+                  <div class="flex gap-1.5 items-center mt-1">
+                    <input id="storeBgColorPicker" type="color" value="#FAF1F3" oninput="document.getElementById('storeBgHexInput').value=this.value" class="w-8 h-8 rounded-lg border border-gray-200 bg-white shrink-0" />
+                    <input id="storeBgHexInput" type="text" value="#FAF1F3" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('storeBgColorPicker').value=this.value" class="zepio-input bg-white font-mono py-1.5 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold text-gray-700">Accent Color (Hex)</label>
+                  <div class="flex gap-1.5 items-center mt-1">
+                    <input id="storeAccentColorPicker" type="color" value="#6B142F" oninput="document.getElementById('storeAccentHexInput').value=this.value" class="w-8 h-8 rounded-lg border border-gray-200 bg-white shrink-0" />
+                    <input id="storeAccentHexInput" type="text" value="#6B142F" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('storeAccentColorPicker').value=this.value" class="zepio-input bg-white font-mono py-1.5 text-xs" />
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="saveStoreThemeConfig()" class="w-full zepio-btn-dark py-2.5 text-xs">
+                Save Customer Store Theme
+              </button>
+            </div>
+
+            <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold text-gray-900">Change Admin ID &amp; Password</h4>
+                  <p class="text-[10px] text-gray-500">Update login ID or password anytime</p>
+                </div>
+                <span id="currentAdminIdBadge" class="px-2 py-0.5 rounded-full bg-white text-gray-800 border border-gray-200 text-[10px] font-mono font-extrabold">ID: RHB-ADMIN</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[10px] font-bold text-gray-700">New Admin ID</label>
+                  <input id="newAdminIdInput" type="text" placeholder="e.g. RHB-ADMIN" class="zepio-input mt-1 bg-white uppercase font-mono py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold text-gray-700">New Password</label>
+                  <input id="newAdminPassInput" type="password" placeholder="Enter new password" class="zepio-input mt-1 bg-white py-1.5 text-xs" />
+                </div>
+              </div>
+              <p id="adminCredChangeMsg" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
+              <button type="button" onclick="window.saveNewAdminCredentials()" class="w-full zepio-btn-dark py-2.5 text-xs">
+                Update Admin ID &amp; Password
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -971,54 +1062,6 @@
       </div>
 
       
-        <!-- Customer Store Background & Theme Preset (New Feature) -->
-        <div class="zepio-card p-4 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-base font-extrabold text-gray-900">Customer Store Background &amp; Theme</h4>
-              <p class="text-[11px] text-gray-500">Change customer storefront (index.html) background &amp; accent theme</p>
-            </div>
-            <span id="storeThemeBadge" class="px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200 text-[10px] font-extrabold">Aura Blush</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" onclick="applyStoreThemePreset('aura','#FAF1F3','#6B142F','Aura Blush')" class="p-2.5 rounded-xl border border-pink-200 bg-[#FAF1F3] text-left">
-              <p class="text-xs font-extrabold text-gray-900">Aura Blush</p>
-              <p class="text-[10px] text-gray-600">#FAF1F3</p>
-            </button>
-            <button type="button" onclick="applyStoreThemePreset('lush','#ECFDF5','#065F46','Lush Mint')" class="p-2.5 rounded-xl border border-emerald-200 bg-[#ECFDF5] text-left">
-              <p class="text-xs font-extrabold text-gray-900">Lush Mint</p>
-              <p class="text-[10px] text-gray-600">#ECFDF5</p>
-            </button>
-            <button type="button" onclick="applyStoreThemePreset('plum','#FDF2F8','#5B1449','Royal Plum')" class="p-2.5 rounded-xl border border-fuchsia-200 bg-[#FDF2F8] text-left">
-              <p class="text-xs font-extrabold text-gray-900">Royal Plum</p>
-              <p class="text-[10px] text-gray-600">#FDF2F8</p>
-            </button>
-            <button type="button" onclick="applyStoreThemePreset('clean','#F5F7FA','#111827','Classic Ivory')" class="p-2.5 rounded-xl border border-gray-200 bg-[#F5F7FA] text-left">
-              <p class="text-xs font-extrabold text-gray-900">Classic Ivory</p>
-              <p class="text-[10px] text-gray-600">#F5F7FA</p>
-            </button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50 p-3 rounded-xl border border-gray-200">
-            <div>
-              <label class="text-[11px] font-bold text-gray-700">Background Color (Hex)</label>
-              <div class="flex gap-2 items-center mt-1">
-                <input id="storeBgColorPicker" type="color" value="#FAF1F3" oninput="document.getElementById('storeBgHexInput').value=this.value" class="w-9 h-9 rounded-lg border border-gray-200 bg-white shrink-0" />
-                <input id="storeBgHexInput" type="text" value="#FAF1F3" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('storeBgColorPicker').value=this.value" class="zepio-input bg-white font-mono" />
-              </div>
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-gray-700">Accent Color (Hex)</label>
-              <div class="flex gap-2 items-center mt-1">
-                <input id="storeAccentColorPicker" type="color" value="#6B142F" oninput="document.getElementById('storeAccentHexInput').value=this.value" class="w-9 h-9 rounded-lg border border-gray-200 bg-white shrink-0" />
-                <input id="storeAccentHexInput" type="text" value="#6B142F" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('storeAccentColorPicker').value=this.value" class="zepio-input bg-white font-mono" />
-              </div>
-            </div>
-          </div>
-          <button type="button" onclick="saveStoreThemeConfig()" class="w-full zepio-btn-dark py-3 text-xs">
-            Save Customer Store Theme
-          </button>
-        </div>
-
       <!-- TAB 5: MENU / SETTINGS & DELIVERY BOY -->
       <div id="adminTabSettings" class="hidden space-y-4">
         <div class="zepio-card p-4 space-y-3.5">
@@ -1189,31 +1232,6 @@
   </main>
 
   
-        <!-- Change Admin ID & Password Option -->
-        <div class="zepio-card p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h4 class="text-base font-extrabold text-gray-900">Change Admin ID &amp; Password</h4>
-              <p class="text-[11px] text-gray-500">Update your login ID or password anytime</p>
-            </div>
-            <span id="currentAdminIdBadge" class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 border border-gray-200 text-[10px] font-mono font-extrabold">ID: RHB-ADMIN</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="text-[11px] font-bold text-gray-700">New Admin ID</label>
-              <input id="newAdminIdInput" type="text" placeholder="e.g. RHB-ADMIN or NEW-ID" class="zepio-input mt-1 uppercase font-mono" />
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-gray-700">New Password (Optional if keeping same)</label>
-              <input id="newAdminPassInput" type="password" placeholder="Enter new password" class="zepio-input mt-1" />
-            </div>
-          </div>
-          <p id="adminCredChangeMsg" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></p>
-          <button type="button" onclick="window.saveNewAdminCredentials()" class="w-full zepio-btn-dark py-3 text-xs">
-            Update Admin ID &amp; Password
-          </button>
-        </div>
-
     </div>
   </main>
 
