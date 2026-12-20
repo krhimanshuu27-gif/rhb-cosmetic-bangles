@@ -193,7 +193,7 @@
         <h2 class="text-xl font-extrabold text-gray-900">Owner Admin Login</h2>
         <p class="text-xs text-gray-500">Enter your Admin ID &amp; Password to manage your live store.</p>
       </div>
-      <form id="adminLoginForm" onsubmit="event.preventDefault(); unlockAdminPanel();" class="space-y-3">
+      <form id="adminLoginForm" onsubmit="event.preventDefault(); window.unlockAdminPanel();" class="space-y-3">
         <div>
           <label class="text-[11px] font-bold text-gray-700 block mb-1">Admin ID</label>
           <input id="adminIdInput" type="text" autocomplete="username" placeholder="e.g. RHB-ADMIN"
@@ -211,7 +211,7 @@
           </div>
         </div>
         <p id="adminLockError" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 font-semibold text-center"></p>
-        <button id="adminLoginSubmitBtn" type="submit" class="w-full zepio-btn-dark py-3 text-sm">
+        <button id="adminLoginSubmitBtn" type="button" onclick="window.unlockAdminPanel()" class="w-full zepio-btn-dark py-3 text-sm">
           Sign In to Admin Panel &rarr;
         </button>
       </form>
