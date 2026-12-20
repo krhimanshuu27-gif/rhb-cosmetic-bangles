@@ -1495,7 +1495,7 @@
     };
 
     function escAttr(str) {
-      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     const TAB_TITLES = {
