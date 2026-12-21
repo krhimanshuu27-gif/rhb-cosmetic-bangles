@@ -98,7 +98,6 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
-    /* Smooth Mobile Tap / Press Animation + Ripple Feedback */
     button, a[class*="rounded-"], [onclick] {
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease, filter 0.14s ease !important;
       touch-action: manipulation;
@@ -109,7 +108,6 @@
       transform: scale(0.95) !important;
       opacity: 0.9;
     }
-    /* Keep zoom stage & lightbox image unaffected by scale tap */
     #fkDetailStage:active, #fkDetailMainImg:active,
     #lightboxViewport:active, #lightboxMainImg:active {
       transform: none !important;
@@ -132,7 +130,6 @@
         opacity: 0;
       }
     }
-    /* Translucent Floating Bottom Dock + Active Glass Pill */
     .rhb-bottom-dock {
       background: rgba(252, 249, 246, 0.78);
       backdrop-filter: blur(18px) saturate(160%);
@@ -154,7 +151,6 @@
     .rhb-dock-btn:not(.is-active) {
       color: #57534e;
     }
-    /* Translucent Top Header Section (RHB Branding down to Offer Strip) */
     .rhb-top-glass {
       background: rgba(252, 249, 246, 0.70);
       backdrop-filter: blur(16px) saturate(155%);
@@ -175,7 +171,6 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    /* Flipkart-style Compact Scroll on Top Header (Phone / Mobile Only) */
     @media (max-width: 767px) {
       .rhb-top-glass.is-scrolled #rhbBrandRow {
         max-height: 0 !important;
@@ -221,7 +216,7 @@
       <!-- Search + Action Row -->
       <div class="mt-2.5 flex items-center gap-2">
         <div class="relative flex-1">
-          <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search bangles, lipstick, bridal chooda..."
+          <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search bangles, lipstick, bridal chooda, SKU..."
             class="w-full bg-white border border-[#DFCBB7] rounded-full pl-4 pr-10 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#6B142F] shadow-2xs" />
           <span class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#6B142F] text-white flex items-center justify-center text-xs">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -341,6 +336,10 @@
     <div class="text-center mb-2.5">
       <h2 id="activeHeading" class="brand-serif text-xl sm:text-3xl font-bold text-[#3B0918] leading-snug whitespace-nowrap overflow-x-auto no-scrollbar">Trending Now</h2>
       <p id="activeSubHeading" class="text-xs text-stone-500 whitespace-nowrap">Showing authentic items</p>
+      <button id="clearFestivalChipBtn" type="button" onclick="window.activeFestivalSeasonFilter=''; renderProducts();"
+        class="hidden mt-1.5 px-3 py-1 rounded-full bg-rose-100 text-[#6B142F] text-[11px] font-extrabold border border-rose-200">
+        Clear Festival &times;
+      </button>
     </div>
     <div class="flex items-center justify-between gap-2 mb-2.5">
       <div class="flex items-center gap-1.5 shrink-0">
@@ -967,6 +966,7 @@
     const SAMPLE_PRODUCTS = [
       {
         id: "demo-1",
+        sku: "RHB-101",
         name: "Royal Maroon Kundan Bridal Chooda Set",
         category: "Bangles & Chooda",
         subType: "Bridal Chooda Set",
@@ -980,6 +980,7 @@
       },
       {
         id: "demo-2",
+        sku: "RHB-099",
         name: "Rose Gold Butterfly Dangle Jhumka",
         category: "Earrings & Jhumka",
         subType: "Traditional Jhumka",
@@ -993,6 +994,7 @@
       },
       {
         id: "demo-3",
+        sku: "RHB-103",
         name: "Festive Bridal Makeup & Bangles Gift Hamper",
         category: "Gifts & Combos",
         subType: "Bridal Gift Hamper",
@@ -1067,6 +1069,8 @@
       physicalAddress: "Main Market, Bhagalpur, Bihar",
       shopHours: "10:00 AM - 9:00 PM (All Days)",
       tagline: "BHAGALPUR • BRIDAL & BEAUTY STORE",
+      localEtaText: "Same-Day / Tomorrow",
+      storeTheme: { bgColor: "#FCF9F6", accentColor: "#6B142F", label: "Classic Ivory" },
       instagramUrl: "https://instagram.com",
       facebookUrl: "https://facebook.com",
       subTypes: structuredClone(DEFAULT_SUBTYPES),
@@ -1074,10 +1078,22 @@
       brands: structuredClone(DEFAULT_BRANDS)
     };
 
+    function applyStoreThemeFromSettings() {
+      const th = settings.storeTheme || {};
+      if (th.bgColor) {
+        document.documentElement.style.setProperty("--ivory-bg", th.bgColor);
+        document.body.style.backgroundColor = th.bgColor;
+      }
+      if (th.accentColor) {
+        document.documentElement.style.setProperty("--maroon-rich", th.accentColor);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", th.accentColor);
+      }
+    }
+
     function escAttr(str) {
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, '\\\'');
     }
-
 
     const FESTIVAL_ARTWORKS = {
       durga_puja: {
@@ -1354,7 +1370,7 @@
       document.getElementById("modalShopTitle").textContent = settings.shopName || "RHB Cosmatic & Bangles";
       document.getElementById("modalShopAddress").textContent = settings.physicalAddress || "Bhagalpur, Bihar";
       document.getElementById("modalShopHours").textContent = settings.shopHours || "10:00 AM - 9:00 PM (All Days)";
-      document.getElementById("modalDeliveryPolicy").innerHTML = minFree > 0 ? `Free Above &#8377;${minFree}` : "Same-Day Bhagalpur Delivery";
+      document.getElementById("modalDeliveryPolicy").innerHTML = minFree > 0 ? `Free Above &#8377;${minFree}` : (settings.localEtaText || "Same-Day Bhagalpur Delivery");
       document.getElementById("modalCallBtn").href = `tel:+${waClean}`;
       document.getElementById("shopDetailsModal").classList.remove("hidden");
       document.getElementById("shopDetailsModal").classList.add("flex");
@@ -1413,6 +1429,7 @@
     }
 
     function applySettingsUI() {
+      applyStoreThemeFromSettings();
       document.getElementById("storeNameDisplay").textContent = (settings.shopName || "Cosmatic & Bangles").replace(/^RHB\s*/i, "") || "Cosmatic & Bangles";
       if (document.getElementById("storeTaglineDisplay")) {
         document.getElementById("storeTaglineDisplay").textContent = settings.tagline || "BHAGALPUR • BRIDAL & BEAUTY STORE";
@@ -1508,7 +1525,7 @@
         if (showWishlistOnly && !wishlist.includes(p.id)) return false;
         if (q) {
           const pBrand = (p.specs && p.specs.brand ? p.specs.brand : "").trim();
-          const hay = `${p.name} ${p.category} ${p.subType || ""} ${pBrand}`.toLowerCase();
+          const hay = `${p.name || ""} ${p.sku || ""} ${p.category || ""} ${p.subType || ""} ${pBrand}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2090,6 +2107,9 @@
         : titleLabel;
       document.getElementById("activeHeading").textContent = showWishlistOnly ? "Your Wishlist" : festHeading;
       document.getElementById("activeSubHeading").textContent = `Showing ${list.length} authentic item${list.length === 1 ? "" : "s"}`;
+
+      const festChipBtn = document.getElementById("clearFestivalChipBtn");
+      if (festChipBtn) festChipBtn.classList.toggle("hidden", !window.activeFestivalSeasonFilter);
 
       if (list.length === 0) {
         grid.classList.add("hidden");
@@ -2822,7 +2842,7 @@
             </div>
           </div>` : ""}
         <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
-          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128666;</span><p class="font-extrabold text-[#3B0918] mt-0.5">${price >= minFree || minFree === 0 ? "FREE Delivery" : `Free Above &#8377;${minFree}`}</p><p class="text-[9px] text-stone-500">Same-Day Bhagalpur</p></div>
+          <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128666;</span><p class="font-extrabold text-[#3B0918] mt-0.5">${price >= minFree || minFree === 0 ? "FREE Delivery" : `Free Above &#8377;${minFree}`}</p><p class="text-[9px] text-stone-500">${settings.localEtaText || "Same-Day Bhagalpur"}</p></div>
           <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128181;</span><p class="font-extrabold text-[#3B0918] mt-0.5">COD / UPI</p><p class="text-[9px] text-stone-500">Pay on Delivery</p></div>
           <div class="p-2.5 rounded-2xl bg-[#FBF4E9] border border-[#D4AF37]/40"><span class="text-base block">&#128737;&#65039;</span><p class="font-extrabold text-[#3B0918] mt-0.5">100% Original</p><p class="text-[9px] text-stone-500">Direct Store Guarantee</p></div>
         </div>
@@ -2844,6 +2864,7 @@
             <tr><td class="px-3.5 py-2 text-stone-500 w-2/5">Category</td><td class="px-3.5 py-2 font-semibold">${p.category}</td></tr>
             <tr><td class="px-3.5 py-2 text-stone-500">Type / Variety</td><td class="px-3.5 py-2 font-semibold">${p.subType || "Standard"}</td></tr>
             <tr><td class="px-3.5 py-2 text-stone-500">Brand</td><td class="px-3.5 py-2 font-semibold">${specs.brand || "RHB Authentic"}</td></tr>
+            ${p.sku ? `<tr><td class="px-3.5 py-2 text-stone-500">Product Code / SKU</td><td class="px-3.5 py-2 font-mono font-bold text-[#5A0E24]">${p.sku}</td></tr>` : ""}
             ${Object.entries(specs).filter(([k, v]) => k !== "brand" && k !== "custom" && v && typeof v === "string").map(([k, v]) => `<tr><td class="px-3.5 py-2 text-stone-500">${SPEC_LABEL_MAP[k] || k}</td><td class="px-3.5 py-2 font-semibold">${v}</td></tr>`).join("")}
             ${Array.isArray(specs.custom) ? specs.custom.map(c => `<tr><td class="px-3.5 py-2 text-stone-500">${c.key}</td><td class="px-3.5 py-2 font-semibold">${c.val}</td></tr>`).join("") : ""}
           </tbody></table>
@@ -3405,8 +3426,8 @@
       document.getElementById("trackModal").classList.add("hidden");
       document.getElementById("trackModal").classList.remove("flex");
     };
-    
-        function isBhagalpurLocalCustomerOrder(o) {
+
+    function isBhagalpurLocalCustomerOrder(o) {
       if (!o) return false;
       if (o.deliveryType === "parcel") return false;
       if (o.deliveryType === "local") return true;
@@ -3955,7 +3976,6 @@
       }).join("");
     }
 
-    // Flipkart-Style 5-Stage Order Timeline (Order Placed -> Packed -> Shipped -> Out for Delivery -> Delivered)
     function renderOrderStatusTimeline(statusStr) {
       const st = (statusStr || "Order Placed").trim();
       if (st === "Cancelled") {
@@ -4582,7 +4602,6 @@
     syncCustNotifBadgeAndControls();
     renderCustNotifInbox();
 
-    // Render initial UI immediately and ensure loadingState is cleared
     try {
       applySettingsUI();
       renderCustomerAccountUI();
@@ -4599,7 +4618,6 @@
       if (pg) pg.classList.remove("hidden");
     }
 
-    // Real-time Firestore Listeners
     onSnapshot(doc(db, "config", "storeSettings"), (snap) => {
       if (snap.exists()) {
         const data = snap.data();
@@ -4642,7 +4660,6 @@
       }
     }, (err) => console.error("Orders sync:", err));
 
-    // --- Normal Delivery Address & Bhagalpur Local vs. Parcel Zone Detection ---
     const DEFAULT_LOCAL_PINCODES = ["812001", "812002", "812003", "812004", "812005", "812006", "812007", "812010", "813210"];
     const DEFAULT_LOCAL_AREAS = [
       "adampur", "khalifabagh", "tilkamanjhi", "zero mile", "nathnagar",
@@ -4706,7 +4723,6 @@
       return origPlaceOrder();
     };
 
-    // --- Flipkart-Style Step-by-Step Back Button Navigation ---
     function pushStoreModalState(key) {
       try { window.history.pushState({ rhbStoreModal: key }, ""); } catch (_) {}
     }
@@ -4771,7 +4787,6 @@
       }
     });
 
-    // Subtle gold-maroon tap ripple feedback on buttons & interactive taps
     (function setupTapRippleFeedback() {
       const triggerRipple = (x, y) => {
         if (typeof x !== "number" || typeof y !== "number") return;
@@ -4797,7 +4812,6 @@
       });
     };
 
-    // Flipkart-style smart scroll: active on phone/mobile viewports only, disabled on desktop
     (function setupFlipkartHeaderScroll() {
       const hdr = document.querySelector("header.rhb-top-glass");
       if (!hdr) return;
